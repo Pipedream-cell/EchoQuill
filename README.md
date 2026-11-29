@@ -41,6 +41,8 @@ Compare your result with the [English sample](examples/team-review/notes/minutes
 
 ## See the results
 
+On an 11-second archival excerpt from Kennedy’s inaugural address, all 22 words matched the official transcript after normalization. [Historical audio test and sources](examples/jfk/README.md)
+
 The samples below use fictional meetings and lessons in Mandarin.
 
 | Sample | What to look for |

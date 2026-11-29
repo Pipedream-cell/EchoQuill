@@ -1,0 +1,17 @@
+{
+  "mode": "brief",
+  "title": "The call to public service",
+  "items": [
+    {
+      "kind": "finding",
+      "text": "Kennedy asks Americans to consider how they can serve their country.",
+      "evidence": [
+        {
+          "id": "S0001",
+          "quote": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country."
+        }
+      ]
+    }
+  ],
+  "corrections": []
+}
