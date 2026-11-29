@@ -94,6 +94,9 @@ def transcribe(path, args):
     elif args.second_model and not args.no_second_pass:
         meta["second_pass"] = relisten(rows, audio, info.language, args.second_model, load_model,
                                        args.term, args.second_pass_seconds)
+    if getattr(args, "diarize", None):
+        from speakers import diarize
+        meta["diarization"] = diarize(audio, rows, args.diarize, args.num_speakers)
     return rows, meta
 
 
@@ -136,6 +139,9 @@ def main():
     project_model = next((d / ".models/faster-whisper-base" for d in here.parents
                           if (d / ".models/faster-whisper-base/model.bin").is_file()), None)
     p.add_argument("--model", default=os.getenv("ECHOQUILL_MODEL") or str(project_model or "base"))
+    p.add_argument("--diarize", type=Path, nargs=2, metavar=("SEGMENTATION_ONNX", "EMBEDDING_ONNX"),
+                   help="使用两个本地模型分离说话人")
+    p.add_argument("--num-speakers", type=int, help="仅在已知人数时指定；默认自动聚类")
     p.add_argument("--task-ready", action="store_true", help="为草稿驱动复识保留首轮预算与音频指纹")
     p.add_argument("--second-model", default=os.getenv("ECHOQUILL_SECOND_MODEL"), help="复识模型名称或本地目录")
     p.add_argument("--no-second-pass", action="store_true", help="仅做首轮识别")
@@ -145,6 +151,10 @@ def main():
     p.add_argument("--offline", action="store_true", help="仅使用本地模型")
     p.add_argument("--reference", type=Path, action="append", default=[], help="用于勘误的 UTF-8 议程、术语表或人员名单，可重复")
     args = p.parse_args()
+    if args.diarize and args.input.suffix.lower() not in AUDIO:
+        p.error("--diarize 需要原始音视频输入")
+    if args.num_speakers is not None and (not args.diarize or args.num_speakers < 1):
+        p.error("--num-speakers 需要开启分离且人数为正整数")
     if args.second_pass_seconds < 0 or any(not term.strip() for term in args.term):
         p.error("复识时长须非负，重点词须为非空文本")
     if args.input.suffix.lower() in AUDIO and args.second_model and not args.no_second_pass:

@@ -44,3 +44,23 @@ python scripts/render.py task-source.json review.json notes --audio meeting.wav
 仅检查草稿引用的原文。用类别重要性乘以识别风险，默认阈值 0.60。批准事项、行动项及未决问题的重要性高于背景说明。识别风险来自引文对应词的置信度、关键字段、中英文粘连、异常重复。分值是启发式优先级。对同一来源的多条事实合并为一次重听，按分数降序选择。两端各补 0.6 秒语境，仅保留词中心位于目标段内的候选。原始文字始终保留。
 
 默认 `--audio-ratio 0.05`、`--time-ratio 0.15`，两者分别限制累计音频长度和相对首轮的额外推理时间。录音摘要、任务选择与模型启动也消耗时间预算，子进程到期终止；文件读写和进程回收可能使总耗时略长。超预算与失败在核对记录标明。可指定 `--model`（默认 small）、`--offline`、重复 `--term`。短录音可为对照实验显式放宽预算。重听与首轮是分开的进程，只在有可执行窗口时重新解码音频并加载一次模型。旧底稿缺少录音指纹与首轮时间，需重新使用 --task-ready。窗口本身不存在、事实被初稿遗漏或语义问题与听写无关时，该流程无法恢复证据。
+
+
+## 说话人分离与姓名确认
+
+音频流程可选用 sherpa-onnx 在本地运行 pyannote 分割模型与 WeSpeaker 声纹模型。先在同一 Python 环境安装下列依赖，下载分割压缩包中的 model.onnx 和声纹模型文件。模型路径需为本地文件。[分割模型](https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2) · [声纹模型](https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/wespeaker_en_voxceleb_resnet34.onnx)
+
+```sh
+python -m pip install sherpa-onnx==2.0.3
+python scripts/prepare.py meeting.wav source.json --diarize model.onnx wespeaker_en_voxceleb_resnet34.onnx
+```
+
+已知有两位发言人时添加 `--num-speakers 2`；省略时由聚类估计，短录音上人数可能偏少或偏多。每份录音独立从 Speaker 01 编号。底稿 origin.diarization.turns 给出整段录音的发言时间线，包括没有转写文本的发言。segment 和 word 的 attribution 记录归属；只有一个编号覆盖该区间至少 60% 时才标为单人。不同人先后出现标为 change，同时出现标为 overlap，无充分覆盖标为 unknown。模型未检出的重叠会被漏标。
+
+用户回听后明确确认，例如 Speaker 01 是王明时，再运行：
+
+```sh
+python scripts/speakers.py source.json confirmed.json --confirm "Speaker 01=王明"
+```
+
+可重复传入 --confirm。使用 confirmed.json 重新生成逐事实复核表，完成复核后渲染。核对记录保留匿名编号、已确认的姓名和发言区间。没有映射的发言人保留匿名。姓名映射与声纹编号绑定到本份底稿。

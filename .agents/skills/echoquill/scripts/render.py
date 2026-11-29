@@ -38,11 +38,15 @@ def locate(row):
     return row["id"] if row.get("start") is None else f'{timecode(row["start"])}–{timecode(row["end"])}'
 
 
-def citation(row):
+def citation(row, names=None):
     label = row["id"]
     if row["start"] is not None:
         stamp = timecode(row["start"]).split(".")[0]
         label = stamp[3:] if stamp.startswith("00:") else stamp
+    attribution = row.get("attribution", {})
+    if attribution.get("status") == "single":
+        speaker = attribution["speakers"][0]
+        label += " · " + (names or {}).get(speaker, speaker)
     return f'[{label}]({AUDIT}#{row["id"]})'
 
 
@@ -92,6 +96,8 @@ def render(ledger, draft, media_url=None):
     edits = corrections(draft, segments, {**segments, **refs})
     title = required(draft, "title")
     body = [f"# {title}", "", f"{mode_name} · 来源：{ledger['source']}", ""]
+    diarization = ledger.get("origin", {}).get("diarization")
+    names = (diarization or {}).get("confirmed_names", {})
     items = draft["items"]
     if not isinstance(items, list) or not items:
         raise ValueError("需要至少一项有来源的内容")
@@ -108,7 +114,7 @@ def render(ledger, draft, media_url=None):
         if not isinstance(item.get("evidence"), list) or not item["evidence"]:
             raise ValueError(f"缺少原文依据：{text}")
         keys = dict.fromkeys(check_proof(p, segments)[0] for p in item["evidence"])
-        cites = "、".join(citation(segments[k]) for k in keys)
+        cites = "、".join(citation(segments[k], names) for k in keys)
         original = item
         original_text = text
         item, findings = verify(ledger, draft, item)
@@ -159,7 +165,7 @@ def render(ledger, draft, media_url=None):
             if complete:
                 latest = ordered[-1]
                 state, label = EVENTS[latest["event"]]
-                cites = "、".join(citation(segments[k]) for k in dict.fromkeys(p["id"].strip() for p in latest["evidence"]))
+                cites = "、".join(citation(segments[k], names) for k in dict.fromkeys(p["id"].strip() for p in latest["evidence"]))
                 body.append(f'- **{topic} · {label}（{state}）**　{latest["text"]}　{cites} · {link}')
             else:
                 history.append("此议题含待核事件，以上分类为草稿标注。")
@@ -176,6 +182,18 @@ def render(ledger, draft, media_url=None):
             body.extend([*lines, ""])
 
     audit = ["# 核对记录", "", f"来源：{ledger['source']}。时间对应原录音；无时间的文字按段编号。", ""]
+    if diarization is not None:
+        audit.extend(["## 说话人时间线", ""])
+        for turn in diarization["turns"]:
+            speaker = turn["speaker"]
+            who = f"{speaker}（用户确认：{names[speaker]}）" if speaker in names else speaker
+            span = locate({"id": speaker, **turn})
+            if media_url:
+                span = f'[{span}]({media_url}#t={turn["start"]},{turn["end"]})'
+            audit.append(f"- {span} · {who}")
+        if not diarization["turns"]:
+            audit.append("未检测到可归属的发言。")
+        audit.append("")
     if history:
         audit.extend(["## 决策时间线", "", *history])
     audit.extend(["## 逐事实证据核验", "", *checks])
@@ -183,12 +201,12 @@ def render(ledger, draft, media_url=None):
         body[0] = f"# {mode_name}"
     if withheld:
         body.extend([f"有 {withheld} 项待核，详见[逐事实证据核验]({AUDIT})。", ""])
-    differences = [citation(row) for row in segments.values()
+    differences = [citation(row, names) for row in segments.values()
                    if row.get("second_pass", {}).get("status") == "disagree"]
     if differences:
         body.extend(["## 复识有差异，建议回听", "", "、".join(differences), ""])
     if ledger.get("origin", {}).get("second_pass", {}).get("strategy") == "task":
-        pending = [citation(row) for row in segments.values() if row.get("second_pass", {}).get("status")
+        pending = [citation(row, names) for row in segments.values() if row.get("second_pass", {}).get("status")
                    in {"failed", "over_budget", "time_budget", "empty"}]
         if pending:
             body.extend(["## 关键事实待回听", "", "、".join(pending), ""])
@@ -196,6 +214,11 @@ def render(ledger, draft, media_url=None):
     for key, row in segments.items():
         audit.extend([f'<a id="{key}"></a>', f"### {key} · {locate(row)}" if row["start"] is not None else f"### {key}",
                       "", f'原转写　{row["raw"]}', ""])
+        if diarization is not None and "attribution" in row:
+            attribution = row["attribution"]
+            labels = {"overlap": "多人重叠", "change": "段内换人", "unknown": "归属不明", "single": "单一发言人"}
+            who = "、".join(f"{k}（{names[k]}）" if k in names else k for k in attribution["speakers"])
+            audit.extend([f'发言归属　{labels[attribution["status"]]}　{who}'.rstrip(), ""])
         if media_url and row["start"] is not None:
             audit.extend([f'[回听这一段]({media_url}#t={row["start"]},{row["end"]})', ""])
         second = row.get("second_pass")
@@ -225,7 +248,7 @@ def render(ledger, draft, media_url=None):
     if review:
         body.extend(["## 需要核实", ""])
         for key, word, why in review:
-            body.append(f"- “{word}”：{why}　{citation(segments[key])}")
+            body.append(f"- “{word}”：{why}　{citation(segments[key], names)}")
         body.append("")
     body.append(f"[查看原转写与勘误依据]({AUDIT})")
     return mode_name, "\n".join(body).strip() + "\n", "\n".join(audit).strip() + "\n"

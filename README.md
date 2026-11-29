@@ -2,13 +2,13 @@
 
 **Leave a meeting knowing who owes what by Friday. Leave class with the example that made the idea click.**
 
-[Download the skill](https://raw.githubusercontent.com/Pipedream-cell/EchoQuill/v3.2/dist/echoquill.zip) · [Install](#install) · [Usage](#usage)
+[Download the skill](https://raw.githubusercontent.com/Pipedream-cell/EchoQuill/v4.0/dist/echoquill.zip) · [Install](#install) · [Usage](#usage)
 
 ---
 
 ## 版本演进
 
-当前快照 **v3.2 · 任务驱动复识**。各标签保留对应源码与可安装的 Skill 包。
+当前快照 **v4.0 · 说话人分离**。各标签保留对应源码与可安装的 Skill 包。
 
 | 版本 | 改动方向 | 相对上一版的变化 | 样例表现与限制 |
 |---|---|---|---|
@@ -17,6 +17,7 @@
 | [v3.0](https://github.com/Pipedream-cell/EchoQuill/tree/v3.0) | 自动双模型复识 | 从 v2.0 的单次转写改为保存逐词概率和时间，遇到不确定的关键内容时自动用 small 局部复识。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v2.0...v3.0) | 中文样例找回“先在一号楼试点”的“先”；双语样例中的预算主体可能丢失。底稿保留两种读法。 |
 | [v3.1](https://github.com/Pipedream-cell/EchoQuill/tree/v3.1) | 恢复单次 base 默认路径 | 相对 v3.0，默认只跑一次 base，保留逐词证据，双模型复识改为显式启用。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v3.0...v3.1) | 默认无需加载 small。普通会议可以直接生成底稿，需要比较候选读法时再启用复识。 |
 | [v3.2](https://github.com/Pipedream-cell/EchoQuill/tree/v3.2) | 任务驱动复识 | 沿用 v3.1 的默认路径。可选流程在生成草稿后，按事实重要性和识别风险选择证据窗口，同时限制音频长度和额外时间。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v3.1...v3.2) | 同一双语录音中，预算任务标出中文否定片段，清单任务没有触发。短录音中目标窗口可能超过预算。 |
+| [v4.0](https://github.com/Pipedream-cell/EchoQuill/tree/v4.0) | 说话人分离 | 在 v3.2 上加入可选的本地发言时间线。段和词可标注匿名编号、换人、重叠或归属不明，姓名由用户确认。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v3.2...v4.0) | 23.58 秒双人样例在给定人数时分出 2 人、8 个区间；自动估计只分出 1 人，首次打断的 0.65 秒重叠漏检。 |
 
 ### v3.0、v3.1 与 v3.2 实测
 
@@ -138,6 +139,10 @@ Audio preparation keeps word timestamps and confidence from the first pass. The 
 ### Task-driven audio review (experimental)
 
 Start audio preparation with `--task-ready`. After writing the requested document draft, run `python .agents/skills/echoquill/scripts/task_asr.py meeting.wav source.json draft.json task-source.json`. Use the resulting ledger for verification and rendering. Only cited facts with sufficient task importance and recognition risk qualify. Default budgets are 5% of recording duration and 15% of first-pass time. The source log retains skipped or disputed evidence. [Usage and budget details](.agents/skills/echoquill/references/runtime.md)
+
+## Identify speaker turns
+
+For multi-speaker recordings, add `--diarize segmentation.onnx embedding.onnx` to audio preparation. Supply `--num-speakers 2` when the number is known. The source log includes anonymous speaker turns and times, including speech absent from the transcript. After the user identifies a voice, save a confirmed name with `speakers.py`. [Local models and commands](.agents/skills/echoquill/references/runtime.md#说话人分离与姓名确认) · [Two-voice recording and measured results](examples/speakers/README.md)
 
 ## Follow a meeting decision
 

@@ -1,0 +1,606 @@
+{
+  "version": 1,
+  "source": "team-review.wav",
+  "origin": {
+    "engine": "faster-whisper",
+    "model": "base",
+    "language": "en",
+    "diarization": {
+      "engine": "sherpa-onnx",
+      "version": "2.0.3",
+      "segmentation": "model.onnx",
+      "embedding": "embed.onnx",
+      "requested_speakers": 2,
+      "turns": [
+        {
+          "start": 0.031,
+          "end": 2.866,
+          "speaker": "Speaker 01"
+        },
+        {
+          "start": 2.933,
+          "end": 5.887,
+          "speaker": "Speaker 02"
+        },
+        {
+          "start": 6.967,
+          "end": 7.979,
+          "speaker": "Speaker 01"
+        },
+        {
+          "start": 8.738,
+          "end": 10.443,
+          "speaker": "Speaker 01"
+        },
+        {
+          "start": 11.168,
+          "end": 13.48,
+          "speaker": "Speaker 01"
+        },
+        {
+          "start": 14.493,
+          "end": 16.096,
+          "speaker": "Speaker 02"
+        },
+        {
+          "start": 17.159,
+          "end": 19.927,
+          "speaker": "Speaker 01"
+        },
+        {
+          "start": 20.652,
+          "end": 22.964,
+          "speaker": "Speaker 01"
+        }
+      ],
+      "confirmed_names": {}
+    }
+  },
+  "segments": [
+    {
+      "raw": "I suggest opening both buildings on Monday.",
+      "start": 0.0,
+      "end": 2.62,
+      "cues": [],
+      "words": [
+        {
+          "word": " I",
+          "start": 0.0,
+          "end": 0.44,
+          "probability": 0.8169501423835754,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " suggest",
+          "start": 0.44,
+          "end": 0.76,
+          "probability": 0.9721993207931519,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " opening",
+          "start": 0.76,
+          "end": 1.22,
+          "probability": 0.9960978031158447,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " both",
+          "start": 1.22,
+          "end": 1.56,
+          "probability": 0.9983811378479004,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " buildings",
+          "start": 1.56,
+          "end": 1.96,
+          "probability": 0.9827238917350769,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " on",
+          "start": 1.96,
+          "end": 2.26,
+          "probability": 0.9978329539299011,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " Monday.",
+          "start": 2.26,
+          "end": 2.62,
+          "probability": 0.9961798191070557,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        }
+      ],
+      "attribution": {
+        "status": "single",
+        "speakers": [
+          "Speaker 01"
+        ]
+      },
+      "id": "S0001"
+    },
+    {
+      "raw": "Final decision.",
+      "start": 6.6,
+      "end": 8.04,
+      "cues": [],
+      "words": [
+        {
+          "word": " Final",
+          "start": 6.6,
+          "end": 7.32,
+          "probability": 0.7844056487083435,
+          "attribution": {
+            "status": "unknown",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " decision.",
+          "start": 7.32,
+          "end": 8.04,
+          "probability": 0.9517368674278259,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        }
+      ],
+      "attribution": {
+        "status": "single",
+        "speakers": [
+          "Speaker 01"
+        ]
+      },
+      "id": "S0002"
+    },
+    {
+      "raw": "Start with building one only.",
+      "start": 8.4,
+      "end": 10.3,
+      "cues": [
+        "building"
+      ],
+      "words": [
+        {
+          "word": " Start",
+          "start": 8.4,
+          "end": 9.02,
+          "probability": 0.9476627111434937,
+          "attribution": {
+            "status": "unknown",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " with",
+          "start": 9.02,
+          "end": 9.26,
+          "probability": 0.9980226755142212,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " building",
+          "start": 9.26,
+          "end": 9.58,
+          "probability": 0.5208722352981567,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " one",
+          "start": 9.58,
+          "end": 9.84,
+          "probability": 0.9152666926383972,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " only.",
+          "start": 9.84,
+          "end": 10.3,
+          "probability": 0.9702637195587158,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        }
+      ],
+      "attribution": {
+        "status": "single",
+        "speakers": [
+          "Speaker 01"
+        ]
+      },
+      "id": "S0003"
+    },
+    {
+      "raw": "Alex will send the checklist by Friday.",
+      "start": 11.18,
+      "end": 13.28,
+      "cues": [],
+      "words": [
+        {
+          "word": " Alex",
+          "start": 11.18,
+          "end": 11.42,
+          "probability": 0.9719041585922241,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " will",
+          "start": 11.42,
+          "end": 11.7,
+          "probability": 0.9886143207550049,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " send",
+          "start": 11.7,
+          "end": 11.96,
+          "probability": 0.9933445453643799,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " the",
+          "start": 11.96,
+          "end": 12.16,
+          "probability": 0.9972223043441772,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " checklist",
+          "start": 12.16,
+          "end": 12.52,
+          "probability": 0.9590040445327759,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " by",
+          "start": 12.52,
+          "end": 12.84,
+          "probability": 0.9964998960494995,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " Friday.",
+          "start": 12.84,
+          "end": 13.28,
+          "probability": 0.9917287230491638,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        }
+      ],
+      "attribution": {
+        "status": "single",
+        "speakers": [
+          "Speaker 01"
+        ]
+      },
+      "id": "S0004"
+    },
+    {
+      "raw": "Yusuan還沒有確認.",
+      "start": 15.26,
+      "end": 15.98,
+      "cues": [
+        "Yusuan還沒有確認."
+      ],
+      "words": [
+        {
+          "word": " Yusuan還沒有確認.",
+          "start": 15.26,
+          "end": 15.98,
+          "probability": 0.5230734616208272,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 02"
+            ]
+          }
+        }
+      ],
+      "attribution": {
+        "status": "single",
+        "speakers": [
+          "Speaker 02"
+        ]
+      },
+      "id": "S0005"
+    },
+    {
+      "raw": "Was the budget 15,000 or 50,000?",
+      "start": 17.14,
+      "end": 19.7,
+      "cues": [],
+      "words": [
+        {
+          "word": " Was",
+          "start": 17.14,
+          "end": 17.28,
+          "probability": 0.6905208826065063,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " the",
+          "start": 17.28,
+          "end": 17.46,
+          "probability": 0.9959259033203125,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " budget",
+          "start": 17.46,
+          "end": 17.68,
+          "probability": 0.9693477153778076,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " 15",
+          "start": 17.68,
+          "end": 18.28,
+          "probability": 0.6425421833992004,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": ",000",
+          "start": 18.28,
+          "end": 18.68,
+          "probability": 0.890156090259552,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " or",
+          "start": 18.68,
+          "end": 18.86,
+          "probability": 0.9430249929428101,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " 50",
+          "start": 18.86,
+          "end": 19.22,
+          "probability": 0.9842256307601929,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": ",000?",
+          "start": 19.22,
+          "end": 19.7,
+          "probability": 0.996936023235321,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        }
+      ],
+      "attribution": {
+        "status": "single",
+        "speakers": [
+          "Speaker 01"
+        ]
+      },
+      "id": "S0006"
+    },
+    {
+      "raw": "Leave it open until finance confirms.",
+      "start": 19.7,
+      "end": 22.48,
+      "cues": [
+        "Leave",
+        "finance"
+      ],
+      "words": [
+        {
+          "word": " Leave",
+          "start": 19.7,
+          "end": 20.84,
+          "probability": 0.4562917947769165,
+          "attribution": {
+            "status": "unknown",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " it",
+          "start": 20.84,
+          "end": 21.0,
+          "probability": 0.9843947887420654,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " open",
+          "start": 21.0,
+          "end": 21.22,
+          "probability": 0.9965268969535828,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " until",
+          "start": 21.22,
+          "end": 21.56,
+          "probability": 0.9892492294311523,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " finance",
+          "start": 21.56,
+          "end": 21.9,
+          "probability": 0.32016974687576294,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        },
+        {
+          "word": " confirms.",
+          "start": 21.9,
+          "end": 22.48,
+          "probability": 0.9941781759262085,
+          "attribution": {
+            "status": "single",
+            "speakers": [
+              "Speaker 01"
+            ]
+          }
+        }
+      ],
+      "attribution": {
+        "status": "single",
+        "speakers": [
+          "Speaker 01"
+        ]
+      },
+      "id": "S0007"
+    }
+  ],
+  "references": []
+}
