@@ -7,7 +7,7 @@ import re
 import sys
 from pathlib import Path
 
-from relisten import RATE, THRESHOLD, relisten, stronger_model, words
+from relisten import RATE, THRESHOLD, relisten, words
 
 AUDIO = {".wav", ".mp3", ".m4a", ".flac", ".ogg", ".opus", ".aac", ".mp4", ".webm", ".wma"}
 STAMP = re.compile(r"(\d{1,3}):([0-5]\d):([0-5]\d)[,.](\d{3})")
@@ -86,9 +86,8 @@ def transcribe(path, args):
         rows.append(row)
     del stream, model
     meta = {"engine": "faster-whisper", "model": Path(args.model).name, "language": info.language}
-    if not args.no_second_pass:
-        name = args.second_model or stronger_model(args.model)
-        meta["second_pass"] = relisten(rows, audio, info.language, name, load_model,
+    if args.second_model and not args.no_second_pass:
+        meta["second_pass"] = relisten(rows, audio, info.language, args.second_model, load_model,
                                        args.term, args.second_pass_seconds)
     return rows, meta
 

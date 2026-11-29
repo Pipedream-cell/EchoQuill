@@ -1,6 +1,6 @@
 # 局部二次识别实测
 
-使用仓库已有的两份 WAV，CPU int8，faster-whisper 1.2.1、PyAV 15.1.0。首轮为多语种 base，次轮为多语种 small。表中时长为实际送入 small 的音频长度。
+本例显式开启可选的双模型实验。默认路径只运行首轮。使用仓库已有的两份 WAV，CPU int8，faster-whisper 1.2.1、PyAV 15.1.0。首轮为多语种 base，次轮为多语种 small。表中时长为实际送入 small 的音频长度。
 
 | 录音 | 选择 | 复识结果 |
 |---|---|---|

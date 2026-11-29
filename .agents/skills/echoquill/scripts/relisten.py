@@ -32,11 +32,6 @@ def signals(tokens, terms):
     return sorted(reasons), min(probabilities, default=1)
 
 
-def stronger_model(base):
-    name = Path(base).name.lower().removeprefix("faster-whisper-").removesuffix(".en")
-    return {"tiny": "base", "base": "small", "small": "medium", "medium": "large-v3"}.get(name)
-
-
 def normalized(text):
     return " ".join(text.casefold().split()).rstrip("。.!！？?")
 

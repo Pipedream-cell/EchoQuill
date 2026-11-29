@@ -1,8 +1,11 @@
 import unittest
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
+from pathlib import Path
+import sys
+from prepare import transcribe
 from test_editorial import example
-from relisten import RATE, normalized, relisten, signals, stronger_model
+from relisten import RATE, normalized, relisten, signals
 from render import render
 
 
@@ -15,6 +18,19 @@ def row(raw, start, probability):
 
 
 class RelistenTests(unittest.TestCase):
+    def test_default_single_pass_and_explicit_opt_in(self):
+        backend = Mock()
+        backend.WhisperModel.return_value.transcribe.return_value = ([], SimpleNamespace(language="zh"))
+        audio_module = Mock()
+        modules = {"faster_whisper": backend, "faster_whisper.audio": audio_module}
+        for second, off, expected in [(None, False, False), ("small", False, True), ("small", True, False)]:
+            options = SimpleNamespace(model="base", offline=True, language="zh", second_model=second,
+                                      no_second_pass=off, term=[], second_pass_seconds=90)
+            with self.subTest(second=second, off=off), patch.dict(sys.modules, modules), patch("prepare.relisten") as retry:
+                _, meta = transcribe(Path("meeting.wav"), options)
+                self.assertEqual(retry.called, expected)
+                self.assertEqual("second_pass" in meta, expected)
+
     def test_risk_requires_local_uncertainty(self):
         for word, category in [("8万元", "金额或数量"), ("Monday", "日期"), ("没有", "否定"),
                                ("Alex will", "人名线索"), ("EchoQuill", "指定词：EchoQuill")]:
@@ -23,7 +39,6 @@ class RelistenTests(unittest.TestCase):
         self.assertFalse(signals([token("嗯")], [])[0])
         self.assertNotEqual(normalized("1.5万元"), normalized("15万元"))
         self.assertNotEqual(normalized("-9"), normalized("9"))
-        self.assertEqual(stronger_model("faster-whisper-base"), "small")
 
     def test_crop_and_word_offsets_and_prioritized_budget(self):
         rows = [row("8万元", 0, 0.4), row("15万元", 1, 0.1), row("闲聊", 2, 0.1)]
