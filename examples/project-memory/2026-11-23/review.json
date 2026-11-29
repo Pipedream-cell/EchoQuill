@@ -1,0 +1,138 @@
+{
+  "mode": "meeting",
+  "title": "项目例会 2026-11-23",
+  "items": [
+    {
+      "kind": "context",
+      "text": "数据库设计仍在进行中",
+      "track_id": "T-DB",
+      "progress": "in_progress",
+      "evidence": [
+        {
+          "id": "S0001",
+          "quote": "王明的数据库设计还在进行中。"
+        }
+      ],
+      "review": {
+        "context": "a5c01a44af18a208c2cbc0ddbea9c10c06e1b80e379baed99d56f4baae5d1a71",
+        "facts": [
+          {
+            "field": "text",
+            "span": "数据库设计仍在进行中",
+            "status": "Supported",
+            "reason": "此处明确汇报王明先前的数据库设计任务仍在进行。",
+            "sources": [
+              "S0001"
+            ]
+          },
+          {
+            "field": "track_id",
+            "span": "T-DB",
+            "status": "Supported",
+            "reason": "此处明确汇报王明先前的数据库设计任务仍在进行。",
+            "sources": [
+              "S0001"
+            ]
+          },
+          {
+            "field": "progress",
+            "span": "in_progress",
+            "status": "Supported",
+            "reason": "此处明确汇报王明先前的数据库设计任务仍在进行。",
+            "sources": [
+              "S0001"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "action",
+      "text": "提交接口文档",
+      "owner": "李华",
+      "track_id": "T-API",
+      "evidence": [
+        {
+          "id": "S0002",
+          "quote": "李华需要提交接口文档。"
+        }
+      ],
+      "review": {
+        "context": "851acc710ed7f78664260e995aa8fe8b643979303abf444dccacd31864852506",
+        "facts": [
+          {
+            "field": "text",
+            "span": "提交接口文档",
+            "status": "Supported",
+            "reason": "原文明确将提交接口文档交给李华。",
+            "sources": [
+              "S0002"
+            ]
+          },
+          {
+            "field": "owner",
+            "span": "李华",
+            "status": "Supported",
+            "reason": "原文明确将提交接口文档交给李华。",
+            "sources": [
+              "S0002"
+            ]
+          },
+          {
+            "field": "track_id",
+            "span": "T-API",
+            "status": "Supported",
+            "reason": "原文明确将提交接口文档交给李华。",
+            "sources": [
+              "S0002"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "text": "项目预算八万元",
+      "track_id": "D-BUDGET-8",
+      "replaces": "D-BUDGET-10",
+      "evidence": [
+        {
+          "id": "S0003",
+          "quote": "今天批准八万元预算，取代上次批准的十万元。"
+        }
+      ],
+      "review": {
+        "context": "1d92cbc39ac4d74543ccc48f78ebd10095ccab335ac32ca711f708adfedb8669",
+        "facts": [
+          {
+            "field": "text",
+            "span": "项目预算八万元",
+            "status": "Supported",
+            "reason": "原文明确批准八万元并取代先前十万元预算。",
+            "sources": [
+              "S0003"
+            ]
+          },
+          {
+            "field": "track_id",
+            "span": "D-BUDGET-8",
+            "status": "Supported",
+            "reason": "原文明确批准八万元并取代先前十万元预算。",
+            "sources": [
+              "S0003"
+            ]
+          },
+          {
+            "field": "replaces",
+            "span": "D-BUDGET-10",
+            "status": "Supported",
+            "reason": "原文明确批准八万元并取代先前十万元预算。",
+            "sources": [
+              "S0003"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

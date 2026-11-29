@@ -2,13 +2,13 @@
 
 **Leave a meeting knowing who owes what by Friday. Leave class with the example that made the idea click.**
 
-[Download the skill](https://raw.githubusercontent.com/Pipedream-cell/EchoQuill/v4.0/dist/echoquill.zip) · [Install](#install) · [Usage](#usage)
+[Download the skill](https://raw.githubusercontent.com/Pipedream-cell/EchoQuill/v5.0/dist/echoquill.zip) · [Install](#install) · [Usage](#usage)
 
 ---
 
 ## 版本演进
 
-当前快照 **v4.0 · 说话人分离**。各标签保留对应源码与可安装的 Skill 包。
+当前快照 **v5.0 · 跨会议记忆与任务追踪**。各标签保留对应源码与可安装的 Skill 包。
 
 | 版本 | 改动方向 | 相对上一版的变化 | 样例表现与限制 |
 |---|---|---|---|
@@ -18,6 +18,7 @@
 | [v3.1](https://github.com/Pipedream-cell/EchoQuill/tree/v3.1) | 恢复单次 base 默认路径 | 相对 v3.0，默认只跑一次 base，保留逐词证据，双模型复识改为显式启用。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v3.0...v3.1) | 默认无需加载 small。普通会议可以直接生成底稿，需要比较候选读法时再启用复识。 |
 | [v3.2](https://github.com/Pipedream-cell/EchoQuill/tree/v3.2) | 任务驱动复识 | 沿用 v3.1 的默认路径。可选流程在生成草稿后，按事实重要性和识别风险选择证据窗口，同时限制音频长度和额外时间。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v3.1...v3.2) | 同一双语录音中，预算任务标出中文否定片段，清单任务没有触发。短录音中目标窗口可能超过预算。 |
 | [v4.0](https://github.com/Pipedream-cell/EchoQuill/tree/v4.0) | 说话人分离 | 在 v3.2 上加入可选的本地发言时间线。段和词可标注匿名编号、换人、重叠或归属不明，姓名由用户确认。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v3.2...v4.0) | 23.58 秒双人样例在给定人数时分出 2 人、8 个区间；自动估计只分出 1 人，首次打断的 0.65 秒重叠漏检。 |
+| [v5.0](https://github.com/Pipedream-cell/EchoQuill/tree/v5.0) | 跨会议记忆与任务追踪 | 从单场纪要扩展到项目级 SQLite 历史，保存已复核的任务、进度、决策变更及其引文。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v4.0...v5.0) | 三场模拟会议中可以区分任务已完成、进行中和进度未知，也能回查 8 万元预算取代 10 万元预算的两次会议证据。 |
 
 ### v3.0、v3.1 与 v3.2 实测
 
@@ -143,6 +144,10 @@ Start audio preparation with `--task-ready`. After writing the requested documen
 ## Identify speaker turns
 
 For multi-speaker recordings, add `--diarize segmentation.onnx embedding.onnx` to audio preparation. Supply `--num-speakers 2` when the number is known. The source log includes anonymous speaker turns and times, including speech absent from the transcript. After the user identifies a voice, save a confirmed name with `speakers.py`. [Local models and commands](.agents/skills/echoquill/references/runtime.md#说话人分离与姓名确认) · [Two-voice recording and measured results](examples/speakers/README.md)
+
+## Track a project across meetings
+
+Archive reviewed meetings into a project-local SQLite file. Query assignments by owner and assignment date, see their status as of a chosen date, or retrieve the evidence on both sides of a revoked or superseded decision. A task with no progress report has status UNKNOWN. [Three-meeting example](examples/project-memory/README.md) · [Input fields and commands](.agents/skills/echoquill/references/memory.md)
 
 ## Follow a meeting decision
 

@@ -32,6 +32,10 @@ description: EchoQuill 把录音、字幕或逐字稿整理成带来源的会议
 
 生成新的会议纪要时，逐段记录每个议题的提议、修订、分歧、批准、否决、延期、撤回和取代，按 [决策事件格式](references/editor.md#会议决策时间线) 写入 decision_event。检查末尾是否更改早先的决定。复核议题编号和状态，再由渲染器按证据位置计算现状。行动和负责人仍写入行动项。
 
+## 跨会议追踪
+
+用户要求归档同一项目或询问跨会议的行动、进度、决策变更时，使用项目的 SQLite 库和 [项目记忆流程](references/memory.md)。先查历史编号并核对原始事项，再生成并复核当次进度或替代关系。用 memory.py ingest 归档，用 tasks、decisions 或 changes 查询。回答给出来源，区分“没有后续记录”和“明确仍未完成”。
+
 ## 交付
 
 先完成带逐字引文的 draft.json。使用中性的主题标题。再运行 `python -X utf8 scripts/verify.py source.json draft.json review.json` 创建复核表。以审阅者身份重新阅读完整原文、后续修订与勘误附件，按 [复核格式](references/editor.md) 逐事实填写 review.json。每条事实须判断其在本条任务、主语、期限、限制条件与栏目中的含义；例如提议不能审核为已决事项。若原文中多个人或日期分别属于不同任务，即使字面匹配也须核对绑定关系。

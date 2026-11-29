@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "source": "2026-11-20-例会.txt",
+  "origin": {
+    "engine": "text"
+  },
+  "segments": [
+    {
+      "id": "S0001",
+      "raw": "安排王明完成数据库设计。",
+      "start": null,
+      "end": null,
+      "cues": []
+    },
+    {
+      "id": "S0002",
+      "raw": "批准预算为十万元。",
+      "start": null,
+      "end": null,
+      "cues": []
+    },
+    {
+      "id": "S0003",
+      "raw": "批准全员在周一上线。",
+      "start": null,
+      "end": null,
+      "cues": []
+    }
+  ],
+  "references": []
+}

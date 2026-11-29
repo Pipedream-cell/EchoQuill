@@ -31,8 +31,10 @@ def parts(field, value):
 
 def fields(item):
     if item.get("kind") == "decision_event":
-        return ("text", "decision_id", "event")
-    return FIELDS
+        base = ("text", "decision_id", "event")
+    else:
+        base = FIELDS
+    return base + ("track_id", "progress", "replaces")
 
 
 def form(ledger, draft, item):
@@ -85,7 +87,7 @@ def explicit_assignment(ledger, draft, item):
 
 
 def verify(ledger, draft, item):
-    automatic = explicit_assignment(ledger, draft, item)
+    automatic = None if any(k in item for k in ("track_id", "progress", "replaces")) else explicit_assignment(ledger, draft, item)
     if automatic is not None:
         return automatic
     review = item.get("review") or {}

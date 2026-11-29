@@ -1,0 +1,182 @@
+{
+  "mode": "meeting",
+  "title": "项目例会 2026-11-27",
+  "items": [
+    {
+      "kind": "context",
+      "text": "数据库设计已经完成",
+      "track_id": "T-DB",
+      "progress": "completed",
+      "evidence": [
+        {
+          "id": "S0001",
+          "quote": "王明的数据库设计已经完成。"
+        }
+      ],
+      "review": {
+        "context": "1fc35dba8b2f6eadc804e7e5c20bf320ed912ce76eb2245d1951f4fc9067d14a",
+        "facts": [
+          {
+            "field": "text",
+            "span": "数据库设计已经完成",
+            "status": "Supported",
+            "reason": "原文点名王明并确认数据库设计完成。",
+            "sources": [
+              "S0001"
+            ]
+          },
+          {
+            "field": "track_id",
+            "span": "T-DB",
+            "status": "Supported",
+            "reason": "原文点名王明并确认数据库设计完成。",
+            "sources": [
+              "S0001"
+            ]
+          },
+          {
+            "field": "progress",
+            "span": "completed",
+            "status": "Supported",
+            "reason": "原文点名王明并确认数据库设计完成。",
+            "sources": [
+              "S0001"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "action",
+      "text": "完成前端联调",
+      "owner": "张三",
+      "track_id": "T-FRONT",
+      "evidence": [
+        {
+          "id": "S0002",
+          "quote": "张三负责前端联调，正在联调中。"
+        }
+      ],
+      "review": {
+        "context": "2daca117d9d3a1afaa7bdad380035a565224f9485fe661d0fc05966330fbc1fb",
+        "facts": [
+          {
+            "field": "text",
+            "span": "完成前端联调",
+            "status": "Supported",
+            "reason": "原文明确分配前端联调。",
+            "sources": [
+              "S0002"
+            ]
+          },
+          {
+            "field": "owner",
+            "span": "张三",
+            "status": "Supported",
+            "reason": "原文明确分配前端联调。",
+            "sources": [
+              "S0002"
+            ]
+          },
+          {
+            "field": "track_id",
+            "span": "T-FRONT",
+            "status": "Supported",
+            "reason": "原文明确分配前端联调。",
+            "sources": [
+              "S0002"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "context",
+      "text": "前端联调仍在进行中",
+      "track_id": "T-FRONT",
+      "progress": "in_progress",
+      "evidence": [
+        {
+          "id": "S0003",
+          "quote": "前端联调已经开始，还未完成。"
+        }
+      ],
+      "review": {
+        "context": "68a2986f344ea15a203721b84d8719f969451ffc4aee0eb331cefcb9ba88e0a3",
+        "facts": [
+          {
+            "field": "text",
+            "span": "前端联调仍在进行中",
+            "status": "Supported",
+            "reason": "原文说明前端联调尚未完成。",
+            "sources": [
+              "S0003"
+            ]
+          },
+          {
+            "field": "track_id",
+            "span": "T-FRONT",
+            "status": "Supported",
+            "reason": "原文说明前端联调尚未完成。",
+            "sources": [
+              "S0003"
+            ]
+          },
+          {
+            "field": "progress",
+            "span": "in_progress",
+            "status": "Supported",
+            "reason": "原文说明前端联调尚未完成。",
+            "sources": [
+              "S0003"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "context",
+      "text": "撤回周一全员上线决定",
+      "track_id": "D-LAUNCH",
+      "progress": "revoked",
+      "evidence": [
+        {
+          "id": "S0004",
+          "quote": "撤回上次全员周一上线的决定。"
+        }
+      ],
+      "review": {
+        "context": "1dbcdad2b6b7e59df849cc720177499272fcd5500cc26d025f219f7b9d4f3893",
+        "facts": [
+          {
+            "field": "text",
+            "span": "撤回周一全员上线决定",
+            "status": "Supported",
+            "reason": "原文明确撤回先前的上线决策。",
+            "sources": [
+              "S0004"
+            ]
+          },
+          {
+            "field": "track_id",
+            "span": "D-LAUNCH",
+            "status": "Supported",
+            "reason": "原文明确撤回先前的上线决策。",
+            "sources": [
+              "S0004"
+            ]
+          },
+          {
+            "field": "progress",
+            "span": "revoked",
+            "status": "Supported",
+            "reason": "原文明确撤回先前的上线决策。",
+            "sources": [
+              "S0004"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

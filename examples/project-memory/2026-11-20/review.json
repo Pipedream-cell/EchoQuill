@@ -1,0 +1,118 @@
+{
+  "mode": "meeting",
+  "title": "项目例会 2026-11-20",
+  "items": [
+    {
+      "kind": "action",
+      "text": "完成数据库设计",
+      "owner": "王明",
+      "track_id": "T-DB",
+      "evidence": [
+        {
+          "id": "S0001",
+          "quote": "安排王明完成数据库设计。"
+        }
+      ],
+      "review": {
+        "context": "11d38eec0f13c9763a504f51a57e4d3ab2265dab5153545cd66acb2c213b9537",
+        "facts": [
+          {
+            "field": "text",
+            "span": "完成数据库设计",
+            "status": "Supported",
+            "reason": "王明被点名负责数据库设计。",
+            "sources": [
+              "S0001"
+            ]
+          },
+          {
+            "field": "owner",
+            "span": "王明",
+            "status": "Supported",
+            "reason": "王明被点名负责数据库设计。",
+            "sources": [
+              "S0001"
+            ]
+          },
+          {
+            "field": "track_id",
+            "span": "T-DB",
+            "status": "Supported",
+            "reason": "王明被点名负责数据库设计。",
+            "sources": [
+              "S0001"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "text": "项目预算十万元",
+      "track_id": "D-BUDGET-10",
+      "evidence": [
+        {
+          "id": "S0002",
+          "quote": "批准预算为十万元。"
+        }
+      ],
+      "review": {
+        "context": "ab43a199afd16e66cfdd5616ba72fa231e5eaec254d18372d87a9875b374c822",
+        "facts": [
+          {
+            "field": "text",
+            "span": "项目预算十万元",
+            "status": "Supported",
+            "reason": "十万元是本次批准的预算。",
+            "sources": [
+              "S0002"
+            ]
+          },
+          {
+            "field": "track_id",
+            "span": "D-BUDGET-10",
+            "status": "Supported",
+            "reason": "十万元是本次批准的预算。",
+            "sources": [
+              "S0002"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decision",
+      "text": "周一全员上线",
+      "track_id": "D-LAUNCH",
+      "evidence": [
+        {
+          "id": "S0003",
+          "quote": "批准全员在周一上线。"
+        }
+      ],
+      "review": {
+        "context": "30b95bc3b9a47a6d311f6b0410c27e4e5dc1ece489854c0a816e536a35094129",
+        "facts": [
+          {
+            "field": "text",
+            "span": "周一全员上线",
+            "status": "Supported",
+            "reason": "全员周一上线已获批准。",
+            "sources": [
+              "S0003"
+            ]
+          },
+          {
+            "field": "track_id",
+            "span": "D-LAUNCH",
+            "status": "Supported",
+            "reason": "全员周一上线已获批准。",
+            "sources": [
+              "S0003"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

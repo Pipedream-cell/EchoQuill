@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "source": "2026-11-27-例会.txt",
+  "origin": {
+    "engine": "text"
+  },
+  "segments": [
+    {
+      "id": "S0001",
+      "raw": "王明的数据库设计已经完成。",
+      "start": null,
+      "end": null,
+      "cues": []
+    },
+    {
+      "id": "S0002",
+      "raw": "张三负责前端联调，正在联调中。",
+      "start": null,
+      "end": null,
+      "cues": []
+    },
+    {
+      "id": "S0003",
+      "raw": "前端联调已经开始，还未完成。",
+      "start": null,
+      "end": null,
+      "cues": []
+    },
+    {
+      "id": "S0004",
+      "raw": "撤回上次全员周一上线的决定。",
+      "start": null,
+      "end": null,
+      "cues": []
+    }
+  ],
+  "references": []
+}
