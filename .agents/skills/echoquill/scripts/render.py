@@ -7,6 +7,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import quote as urlquote
 
+from verify import verify
+
 MODES = {
     "meeting": ("会议纪要", {"decision": "已定事项", "context": "讨论要点", "action": "行动项", "open": "待定事项"}),
     "study": ("课堂笔记", {"concept": "核心概念", "example": "例子与边界", "practice": "练习与复习", "open": "待弄清的问题"}),
@@ -93,7 +95,10 @@ def render(ledger, draft, media_url=None):
     if not isinstance(items, list) or not items:
         raise ValueError("需要至少一项有来源的内容")
     groups = {kind: [] for kind in kinds}
-    for item in items:
+    checks = []
+    withheld = 0
+    corrected = False
+    for number, item in enumerate(items, 1):
         kind, text = required(item, "kind"), required(item, "text")
         if kind not in groups:
             raise ValueError(f"{mode_name}没有栏目 {kind}")
@@ -101,6 +106,20 @@ def render(ledger, draft, media_url=None):
             raise ValueError(f"缺少原文依据：{text}")
         keys = dict.fromkeys(check_proof(p, segments)[0] for p in item["evidence"])
         cites = "、".join(citation(segments[k]) for k in keys)
+        original_text = text
+        item, findings = verify(ledger, draft, item)
+        checks.extend([f"### 条目 {number} · {kind}", ""])
+        for field, span, status, reason, ids in findings:
+            links = "、".join(f"[{key}](#{key})" for key in ids)
+            checks.append(f"- {status} · {field} · “{span}”　{reason} {links}")
+        if item and item["text"] != original_text:
+            corrected = True
+            checks.append(f'- Supported · 校正后 · “{item["text"]}”')
+        checks.append("")
+        if item is None:
+            withheld += 1
+            continue
+        text = item["text"]
         if kind == "action":
             line = f'| {cell(text)} | {cell(item.get("owner") or "未明确")} | {cell(item.get("due") or "未明确")} | {cites} |'
         elif kind == "metric":
@@ -123,6 +142,11 @@ def render(ledger, draft, media_url=None):
             body.extend([*lines, ""])
 
     audit = ["# 核对记录", "", f"来源：{ledger['source']}。时间对应原录音；无时间的文字按段编号。", ""]
+    audit.extend(["## 逐事实证据核验", "", *checks])
+    if withheld or corrected:
+        body[0] = f"# {mode_name}"
+    if withheld:
+        body.extend([f"有 {withheld} 项待核，详见[逐事实证据核验]({AUDIT})。", ""])
     review = []
     for key, row in segments.items():
         audit.extend([f'<a id="{key}"></a>', f"### {key} · {locate(row)}" if row["start"] is not None else f"### {key}",

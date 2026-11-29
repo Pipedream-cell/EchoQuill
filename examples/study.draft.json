@@ -14,7 +14,39 @@
           "id": "S0003",
           "quote": "如果有偶数个观测值，需要取中间两个数的平均数"
         }
-      ]
+      ],
+      "review": {
+        "context": "0ca717047bb05368ce5d046783704e82096775c0ba26c5a55a61f87d8b38094d",
+        "facts": [
+          {
+            "field": "text",
+            "span": "先把数据排序。",
+            "status": "Supported",
+            "reason": "从小到大排列是第一步。",
+            "sources": [
+              "S0001"
+            ]
+          },
+          {
+            "field": "text",
+            "span": "观测值为奇数个时取中间值，",
+            "status": "Supported",
+            "reason": "奇数个取中间位置。",
+            "sources": [
+              "S0001"
+            ]
+          },
+          {
+            "field": "text",
+            "span": "为偶数个时取中间两数的平均数。",
+            "status": "Supported",
+            "reason": "偶数个取中间两个数的平均。",
+            "sources": [
+              "S0003"
+            ]
+          }
+        ]
+      }
     },
     {
       "kind": "example",
@@ -28,7 +60,57 @@
           "id": "S0003",
           "quote": "不要记成中位数永远比平均数小"
         }
-      ]
+      ],
+      "review": {
+        "context": "a442d015869ebd20f5dd1ea1a58adbdf6bacc938246cf046f62db53226b4c3d9",
+        "facts": [
+          {
+            "field": "text",
+            "span": "候车 2、3、4、5、40 分钟，",
+            "status": "Supported",
+            "reason": "给出的五个候车时间按分钟计。",
+            "sources": [
+              "S0002"
+            ]
+          },
+          {
+            "field": "text",
+            "span": "中位数是 4 分钟。",
+            "status": "Supported",
+            "reason": "原文直接给出四分钟。",
+            "sources": [
+              "S0002"
+            ]
+          },
+          {
+            "field": "text",
+            "span": "40 分钟的长等待会拉高平均数；",
+            "status": "Supported",
+            "reason": "最后一人的长等待拉高平均数。",
+            "sources": [
+              "S0002"
+            ]
+          },
+          {
+            "field": "text",
+            "span": "换一组数据，",
+            "status": "Supported",
+            "reason": "原文说明这只是一个例子。",
+            "sources": [
+              "S0003"
+            ]
+          },
+          {
+            "field": "text",
+            "span": "两种指标的大小关系也可能改变。",
+            "status": "Supported",
+            "reason": "原文明确反对把大小关系推广到所有数据。",
+            "sources": [
+              "S0003"
+            ]
+          }
+        ]
+      }
     },
     {
       "kind": "practice",
@@ -38,7 +120,39 @@
           "id": "S0004",
           "quote": "课后把例子里的四十换成八，比较两个指标各变了多少"
         }
-      ]
+      ],
+      "review": {
+        "context": "4cccb4f42ea907af42498feac6be49f4286d388d4fceb72efc9213b33a65331a",
+        "facts": [
+          {
+            "field": "text",
+            "span": "把 40 分钟换成 8 分钟，",
+            "status": "Supported",
+            "reason": "课后任务指定四十换成八。",
+            "sources": [
+              "S0004"
+            ]
+          },
+          {
+            "field": "text",
+            "span": "再算一遍中位数和平均数，",
+            "status": "Supported",
+            "reason": "课后要求比较例子中的两个指标，前文介绍了计算。",
+            "sources": [
+              "S0004"
+            ]
+          },
+          {
+            "field": "text",
+            "span": "比较两者的变化。",
+            "status": "Supported",
+            "reason": "要求比较两个指标各变了多少。",
+            "sources": [
+              "S0004"
+            ]
+          }
+        ]
+      }
     }
   ],
   "corrections": []

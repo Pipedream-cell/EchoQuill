@@ -4,13 +4,27 @@
   "items": [
     {
       "kind": "finding",
-      "text": "Kennedy asks Americans to consider how they can serve their country.",
+      "text": "The speaker asks Americans to consider how they can serve their country.",
       "evidence": [
         {
           "id": "S0001",
           "quote": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country."
         }
-      ]
+      ],
+      "review": {
+        "context": "50bb4072f319ae4d5329db09018324af6a361b954128d29bd03847ade68791e2",
+        "facts": [
+          {
+            "field": "text",
+            "span": "The speaker asks Americans to consider how they can serve their country.",
+            "status": "Supported",
+            "reason": "The speaker directly asks Americans what they can do for their country.",
+            "sources": [
+              "S0001"
+            ]
+          }
+        ]
+      }
     }
   ],
   "corrections": []

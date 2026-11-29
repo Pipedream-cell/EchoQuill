@@ -14,7 +14,31 @@
           "id": "S0003",
           "quote": "今天決定先在1號樓試點"
         }
-      ]
+      ],
+      "review": {
+        "context": "c101b45f34bf8adcc92414f3a0ce4fe0fa8efd2fefd97acc760110329f96be25",
+        "facts": [
+          {
+            "field": "text",
+            "span": "先在一号楼试点。",
+            "status": "Supported",
+            "reason": "决定的地点是1号楼。",
+            "sources": [
+              "S0003"
+            ]
+          },
+          {
+            "field": "text",
+            "span": "此前提出的下周全面上线方案仍未确定。",
+            "status": "Supported",
+            "reason": "全面上线是早先建议，当前决定仅为试点。",
+            "sources": [
+              "S0002",
+              "S0003"
+            ]
+          }
+        ]
+      }
     },
     {
       "kind": "action",
@@ -26,7 +50,39 @@
           "id": "S0004",
           "quote": "小林負責整理反饋 週五下午交第一版"
         }
-      ]
+      ],
+      "review": {
+        "context": "693b4670b1621308488750b43b6e54d7a4872c7acc1a308891befc69ca6c47f6",
+        "facts": [
+          {
+            "field": "text",
+            "span": "整理试点反馈并交第一版",
+            "status": "Supported",
+            "reason": "同一指令要求整理反馈并交第一版。",
+            "sources": [
+              "S0004"
+            ]
+          },
+          {
+            "field": "owner",
+            "span": "小林",
+            "status": "Supported",
+            "reason": "小林被指定负责。",
+            "sources": [
+              "S0004"
+            ]
+          },
+          {
+            "field": "due",
+            "span": "周五下午",
+            "status": "Supported",
+            "reason": "周五下午修饰交第一版。",
+            "sources": [
+              "S0004"
+            ]
+          }
+        ]
+      }
     },
     {
       "kind": "open",
@@ -36,7 +92,21 @@
           "id": "S0005",
           "quote": "2號樓何時開始 還要等試點結果"
         }
-      ]
+      ],
+      "review": {
+        "context": "76cdfe422788f7bdb754140e3b76246981f79b91dbd119aa2022885837cdeefb",
+        "facts": [
+          {
+            "field": "text",
+            "span": "二号楼的启动时间待试点结果出来后再定。",
+            "status": "Supported",
+            "reason": "二号楼开始时间取决于试点结果。",
+            "sources": [
+              "S0005"
+            ]
+          }
+        ]
+      }
     }
   ],
   "corrections": []

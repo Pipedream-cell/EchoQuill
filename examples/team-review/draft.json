@@ -18,7 +18,31 @@
           "id": "S0003",
           "quote": "Start with building one only."
         }
-      ]
+      ],
+      "review": {
+        "context": "5ea6d9f974fa29f083e6ed6bc5a73243b74fffd9aec2d18047eb9a0ad8357f1d",
+        "facts": [
+          {
+            "field": "text",
+            "span": "Start the pilot in Building 1 only. ",
+            "status": "Supported",
+            "reason": "The final decision introduces the Building 1 restriction.",
+            "sources": [
+              "S0002",
+              "S0003"
+            ]
+          },
+          {
+            "field": "text",
+            "span": "Opening both buildings on Monday was an earlier proposal.",
+            "status": "Supported",
+            "reason": "The speaker explicitly suggests the two-building opening.",
+            "sources": [
+              "S0001"
+            ]
+          }
+        ]
+      }
     },
     {
       "kind": "action",
@@ -30,7 +54,39 @@
         }
       ],
       "owner": "Alex",
-      "due": "By Friday"
+      "due": "By Friday",
+      "review": {
+        "context": "cb7b24380ae050483605714908ad7e7a3df240ef8c0e30c93bd0c340dc79375e",
+        "facts": [
+          {
+            "field": "text",
+            "span": "Send the pilot checklist",
+            "status": "Supported",
+            "reason": "The speaker assigns sending the checklist.",
+            "sources": [
+              "S0004"
+            ]
+          },
+          {
+            "field": "owner",
+            "span": "Alex",
+            "status": "Supported",
+            "reason": "Alex is the subject of will send.",
+            "sources": [
+              "S0004"
+            ]
+          },
+          {
+            "field": "due",
+            "span": "By Friday",
+            "status": "Supported",
+            "reason": "By Friday modifies sending the checklist.",
+            "sources": [
+              "S0004"
+            ]
+          }
+        ]
+      }
     }
   ],
   "corrections": [

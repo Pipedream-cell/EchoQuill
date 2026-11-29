@@ -14,7 +14,39 @@
           "id": "S0003",
           "quote": "首轮只安排八个班，周三全校开放的建议暂缓"
         }
-      ]
+      ],
+      "review": {
+        "context": "90062fbb146e51d5ea4c8400b8ae4998d57404f37fbbc629c409e42d831d4c39",
+        "facts": [
+          {
+            "field": "text",
+            "span": "12 个班已报名，",
+            "status": "Supported",
+            "reason": "十二是报名班数。",
+            "sources": [
+              "S0002"
+            ]
+          },
+          {
+            "field": "text",
+            "span": "首轮安排 8 个班。",
+            "status": "Supported",
+            "reason": "八是首轮安排数。",
+            "sources": [
+              "S0003"
+            ]
+          },
+          {
+            "field": "text",
+            "span": "原提议的周三全校开放已暂缓。",
+            "status": "Supported",
+            "reason": "主持明确暂缓周三全校开放。",
+            "sources": [
+              "S0003"
+            ]
+          }
+        ]
+      }
     },
     {
       "kind": "action",
@@ -26,7 +58,39 @@
           "id": "S0004",
           "quote": "林悦周五中午前把云桥排版系统的试运行清单发给教务组"
         }
-      ]
+      ],
+      "review": {
+        "context": "70b97967d2bded04ab73660baf03453bb0788d384def4ecd3027e8df97ceb6b2",
+        "facts": [
+          {
+            "field": "text",
+            "span": "把云桥排班系统的试运行清单发给教务组",
+            "status": "Supported",
+            "reason": "指令明确接收方和清单，系统名依据本段已登记的议程勘误。",
+            "sources": [
+              "S0004"
+            ]
+          },
+          {
+            "field": "owner",
+            "span": "林悦",
+            "status": "Supported",
+            "reason": "林悦是发送清单指令的主语。",
+            "sources": [
+              "S0004"
+            ]
+          },
+          {
+            "field": "due",
+            "span": "周五中午前",
+            "status": "Supported",
+            "reason": "周五中午前限定发送时间。",
+            "sources": [
+              "S0004"
+            ]
+          }
+        ]
+      }
     },
     {
       "kind": "open",
@@ -36,7 +100,21 @@
           "id": "S0005",
           "quote": "剩下四个班何时能进，要等机房确认"
         }
-      ]
+      ],
+      "review": {
+        "context": "f924dde41c0ffcd20be9e93b43a882e507b677f99e58892e25f5018d3f3bb9d9",
+        "facts": [
+          {
+            "field": "text",
+            "span": "剩余 4 个班的排期等机房确认。",
+            "status": "Supported",
+            "reason": "机房确认是剩余四班入场的前提。",
+            "sources": [
+              "S0005"
+            ]
+          }
+        ]
+      }
     }
   ],
   "corrections": [

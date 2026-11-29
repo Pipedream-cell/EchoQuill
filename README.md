@@ -2,9 +2,17 @@
 
 **Leave a meeting knowing who owes what by Friday. Leave class with the example that made the idea click.**
 
-[Download the skill](https://raw.githubusercontent.com/Pipedream-cell/EchoQuill/main/dist/echoquill.zip) · [Install](#install) · [Usage](#usage)
+[Download the skill](https://raw.githubusercontent.com/Pipedream-cell/EchoQuill/v1.0/dist/echoquill.zip) · [Install](#install) · [Usage](#usage)
 
 ---
+
+## 版本演进
+
+当前快照 **v1.0 · 逐事实验证**。各标签保留对应源码与可安装的 Skill 包。
+
+| 版本 | 改动方向 | 相对上一版的变化 | 样例表现与限制 |
+|---|---|---|---|
+| [v1.0](https://github.com/Pipedream-cell/EchoQuill/tree/v1.0) | 逐事实验证 | 原版只核对引文位置。本版分别复核结论、负责人、期限等字段，记录四类判定，暂缓发布未通过的条目。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/c30dcb3e4bfafd2146f1200f5cd0be25c85778aa...v1.0) | “周五交最终版本”在明确指令样例中可纠正为“周五交初稿”。自由表述仍依赖宿主审阅。 |
 
 ## TL;DR
 
@@ -106,6 +114,12 @@ To start with your own transcript, save it as `transcript.txt` and run the follo
 ```sh
 python -X utf8 .agents/skills/echoquill/scripts/prepare.py transcript.txt runs/my-meeting/source.json
 ```
+
+## Verify a new draft
+
+Run `python -X utf8 .agents/skills/echoquill/scripts/verify.py source.json draft.json review.json`. Ask the host assistant to review each fact against the full transcript, including subsequent corrections, and record its verdict, evidence IDs and reasoning in the generated form. Then pass `review.json` as the draft to `render.py`. The source log shows each judgment. An unresolved fact withholds the whole item. Older drafts take the same review path.
+
+The offline rule for an explicit Chinese submission instruction can correct a draft/final-version mix-up directly. Other wording relies on the host's semantic review. No additional model API is required.
 
 ## What to expect
 
