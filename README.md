@@ -15,6 +15,24 @@ Audio → Local transcription ─┐
 Subtitles or plain text ─────┴→ Your AI assistant → Notes and source log
 ```
 
+## A note you can check
+
+> **Decision:** Start the pilot in Building 1 only. Opening both buildings on Monday was an earlier proposal.
+>
+> **Action:** Alex will send the checklist by Friday.
+>
+> **Still open:** The budget could be 15,000 or 50,000. Finance needs to confirm it.
+
+These are the results from the [two-voice demo](examples/team-review/team-review.wav). Follow the timestamps in the [English minutes](examples/team-review/notes/minutes.en.md) to see exactly where each detail came from. In a separate scheduling example, the agenda confirms that a term transcribed as “typesetting system” should read “scheduling system.” [See the correction and its evidence](examples/%E4%B8%BB%E7%AE%A1%E7%AE%80%E6%8A%A5/%E6%A0%B8%E5%AF%B9%E8%AE%B0%E5%BD%95.md#S0004)
+
+## Try it with subtitles first
+
+Open this checkout in an assistant that supports project skills, or install EchoQuill using the [text-only option](#install). Copy this prompt into a new chat. The sample subtitles are already transcribed, so this route needs no speech model.
+
+> Use EchoQuill on `examples/team-review/meeting.srt`. Write short English minutes. Tell me what was finally approved, who has a deadline, and which budget figure still needs checking. Link each item to its source.
+
+Compare your result with the [English sample](examples/team-review/notes/minutes.en.md). To see how the speech recognizer handled an interruption, read the [recording test notes](examples/team-review/README.md).
+
 ## How it works
 
 1. **Capture the original wording.** EchoQuill uses faster-whisper to transcribe audio locally and keep timestamps. Existing subtitles and text go straight to editing.

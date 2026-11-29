@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "source": "team-review.wav",
+  "origin": {
+    "engine": "faster-whisper",
+    "model": "faster-whisper-base",
+    "language": "en"
+  },
+  "segments": [
+    {
+      "raw": "I suggest opening both buildings on Monday.",
+      "start": 0.0,
+      "end": 2.62,
+      "cues": [],
+      "id": "S0001"
+    },
+    {
+      "raw": "Final decision.",
+      "start": 6.6,
+      "end": 8.04,
+      "cues": [],
+      "id": "S0002"
+    },
+    {
+      "raw": "Start with building one only.",
+      "start": 8.4,
+      "end": 10.3,
+      "cues": [
+        "building"
+      ],
+      "id": "S0003"
+    },
+    {
+      "raw": "Alex will send the checklist by Friday.",
+      "start": 11.18,
+      "end": 13.28,
+      "cues": [],
+      "id": "S0004"
+    },
+    {
+      "raw": "Yusuan還沒有確認.",
+      "start": 15.26,
+      "end": 15.98,
+      "cues": [
+        "Yusuan還沒有確認."
+      ],
+      "id": "S0005"
+    },
+    {
+      "raw": "Was the budget 15,000 or 50,000?",
+      "start": 17.1,
+      "end": 19.7,
+      "cues": [],
+      "id": "S0006"
+    },
+    {
+      "raw": "Leave it open until Finance confirms.",
+      "start": 19.7,
+      "end": 22.48,
+      "cues": [
+        "Leave",
+        "Finance"
+      ],
+      "id": "S0007"
+    }
+  ],
+  "references": []
+}

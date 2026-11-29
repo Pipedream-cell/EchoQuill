@@ -1,0 +1,44 @@
+{
+  "mode": "meeting",
+  "title": "Building 1 pilot",
+  "items": [
+    {
+      "kind": "decision",
+      "text": "Start the pilot in Building 1 only. Opening both buildings on Monday was an earlier proposal.",
+      "evidence": [
+        {
+          "id": "S0001",
+          "quote": "I suggest opening both buildings on Monday."
+        },
+        {
+          "id": "S0002",
+          "quote": "Final decision."
+        },
+        {
+          "id": "S0003",
+          "quote": "Start with building one only."
+        }
+      ]
+    },
+    {
+      "kind": "action",
+      "text": "Send the pilot checklist",
+      "evidence": [
+        {
+          "id": "S0004",
+          "quote": "Alex will send the checklist by Friday."
+        }
+      ],
+      "owner": "Alex",
+      "due": "By Friday"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "S0006",
+      "before": "15,000 or 50,000",
+      "status": "review",
+      "reason": "Both amounts were mentioned. Leave the budget open until Finance confirms."
+    }
+  ]
+}

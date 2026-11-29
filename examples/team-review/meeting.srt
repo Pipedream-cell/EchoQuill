@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:02,620
+I suggest opening both buildings on Monday.
+
+2
+00:00:06,600 --> 00:00:08,040
+Final decision.
+
+3
+00:00:08,400 --> 00:00:10,300
+Start with building one only.
+
+4
+00:00:11,180 --> 00:00:13,280
+Alex will send the checklist by Friday.
+
+5
+00:00:15,260 --> 00:00:15,980
+Yusuan還沒有確認.
+
+6
+00:00:17,100 --> 00:00:19,700
+Was the budget 15,000 or 50,000?
+
+7
+00:00:19,700 --> 00:00:22,480
+Leave it open until Finance confirms.
