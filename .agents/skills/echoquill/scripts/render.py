@@ -7,6 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import quote as urlquote
 
+from decisions import EVENTS, timelines
 from verify import verify
 
 MODES = {
@@ -96,16 +97,19 @@ def render(ledger, draft, media_url=None):
         raise ValueError("需要至少一项有来源的内容")
     groups = {kind: [] for kind in kinds}
     checks = []
+    events = []
     withheld = 0
     corrected = False
     for number, item in enumerate(items, 1):
         kind, text = required(item, "kind"), required(item, "text")
-        if kind not in groups:
+        is_event = kind == "decision_event" and draft["mode"] == "meeting"
+        if not is_event and kind not in groups:
             raise ValueError(f"{mode_name}没有栏目 {kind}")
         if not isinstance(item.get("evidence"), list) or not item["evidence"]:
             raise ValueError(f"缺少原文依据：{text}")
         keys = dict.fromkeys(check_proof(p, segments)[0] for p in item["evidence"])
         cites = "、".join(citation(segments[k]) for k in keys)
+        original = item
         original_text = text
         item, findings = verify(ledger, draft, item)
         checks.extend([f"### 条目 {number} · {kind}", ""])
@@ -116,6 +120,9 @@ def render(ledger, draft, media_url=None):
             corrected = True
             checks.append(f'- Supported · 校正后 · “{item["text"]}”')
         checks.append("")
+        if is_event:
+            events.append((original, item is not None))
+            continue
         if item is None:
             withheld += 1
             continue
@@ -132,6 +139,33 @@ def render(ledger, draft, media_url=None):
         else:
             line = f"- {text}　{cites}"
         groups[kind].append(line)
+    history = []
+    if events:
+        # Legacy decision rows have no topic ID and could repeat a revoked result.
+        if any(item["kind"] == "decision" for item in items):
+            raise ValueError("启用决策时间线后，请将已定事项统一写成 decision_event")
+        body.extend(["## 决策现状", ""])
+        for topic, ordered, complete in timelines(events, segments):
+            anchor = "timeline-" + topic
+            link = f"[时间线]({AUDIT}#{anchor})"
+            history.extend([f'<a id="{anchor}"></a>', f"### {topic}", ""])
+            for event in ordered:
+                state, label = EVENTS[event["event"]]
+                proof = event["evidence"][0]
+                row = segments[proof["id"].strip()]
+                location = f'[{locate(row)}](#{row["id"]})'
+                history.append(f'- {location} · {label}（{state}） · 原话：“{proof["quote"]}”')
+            history.append("")
+            if complete:
+                latest = ordered[-1]
+                state, label = EVENTS[latest["event"]]
+                cites = "、".join(citation(segments[k]) for k in dict.fromkeys(p["id"].strip() for p in latest["evidence"]))
+                body.append(f'- **{topic} · {label}（{state}）**　{latest["text"]}　{cites} · {link}')
+            else:
+                history.append("此议题含待核事件，以上分类为草稿标注。")
+                body.append(f"- {topic} · 事件待核　{link}")
+                withheld += 1
+        body.append("")
     for kind, lines in groups.items():
         if lines:
             body.extend(["## " + kinds[kind], ""])
@@ -142,6 +176,8 @@ def render(ledger, draft, media_url=None):
             body.extend([*lines, ""])
 
     audit = ["# 核对记录", "", f"来源：{ledger['source']}。时间对应原录音；无时间的文字按段编号。", ""]
+    if history:
+        audit.extend(["## 决策时间线", "", *history])
     audit.extend(["## 逐事实证据核验", "", *checks])
     if withheld or corrected:
         body[0] = f"# {mode_name}"

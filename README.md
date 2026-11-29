@@ -2,17 +2,18 @@
 
 **Leave a meeting knowing who owes what by Friday. Leave class with the example that made the idea click.**
 
-[Download the skill](https://raw.githubusercontent.com/Pipedream-cell/EchoQuill/v1.0/dist/echoquill.zip) · [Install](#install) · [Usage](#usage)
+[Download the skill](https://raw.githubusercontent.com/Pipedream-cell/EchoQuill/v2.0/dist/echoquill.zip) · [Install](#install) · [Usage](#usage)
 
 ---
 
 ## 版本演进
 
-当前快照 **v1.0 · 逐事实验证**。各标签保留对应源码与可安装的 Skill 包。
+当前快照 **v2.0 · 决策状态与时间线**。各标签保留对应源码与可安装的 Skill 包。
 
 | 版本 | 改动方向 | 相对上一版的变化 | 样例表现与限制 |
 |---|---|---|---|
 | [v1.0](https://github.com/Pipedream-cell/EchoQuill/tree/v1.0) | 逐事实验证 | 原版只核对引文位置。本版分别复核结论、负责人、期限等字段，记录四类判定，暂缓发布未通过的条目。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/c30dcb3e4bfafd2146f1200f5cd0be25c85778aa...v1.0) | “周五交最终版本”在明确指令样例中可纠正为“周五交初稿”。自由表述仍依赖宿主审阅。 |
+| [v2.0](https://github.com/Pipedream-cell/EchoQuill/tree/v2.0) | 决策状态与时间线 | 在 v1.0 的事实复核上增加决策事件，按原文位置重放提议、分歧、批准、撤回和取代。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v1.0...v2.0) | 预算样例只在现状中显示获批的 9 万元，先前的 10 万元提议和 8 万元建议保留在时间线。 |
 
 ## TL;DR
 
@@ -113,6 +114,14 @@ To start with your own transcript, save it as `transcript.txt` and run the follo
 
 ```sh
 python -X utf8 .agents/skills/echoquill/scripts/prepare.py transcript.txt runs/my-meeting/source.json
+```
+
+## Follow a meeting decision
+
+The [budget example](examples/budget-timeline/budget.srt) follows a proposal of ¥100,000, a revision to ¥80,000, a competing minimum of ¥90,000 and the final approval. The [minutes](examples/budget-timeline/notes/会议纪要.md) show the approved amount. The [timeline](examples/budget-timeline/notes/核对记录.md#timeline-D1) preserves all four remarks with timestamps. Replay the reviewed draft from the repository root:
+
+```sh
+python -X utf8 .agents/skills/echoquill/scripts/render.py examples/budget-timeline/source.json examples/budget-timeline/draft.json runs/budget
 ```
 
 ## Verify a new draft

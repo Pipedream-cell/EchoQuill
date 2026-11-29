@@ -1,0 +1,182 @@
+{
+  "mode": "meeting",
+  "title": "项目预算讨论",
+  "items": [
+    {
+      "kind": "decision_event",
+      "decision_id": "D1",
+      "event": "propose",
+      "text": "项目预算初步提议为 ¥100,000。",
+      "evidence": [
+        {
+          "id": "S0001",
+          "quote": "主持：我提议项目预算定为10万元。"
+        }
+      ],
+      "review": {
+        "context": "ca4304ba89ad343bc8cb752011ea4416ff95e48d0693c28c0c6963b5057cc2b4",
+        "facts": [
+          {
+            "field": "text",
+            "span": "项目预算初步提议为 ¥100,000。",
+            "status": "Supported",
+            "sources": [
+              "S0001"
+            ],
+            "reason": "“我提议”是提出方案。原文金额以万元计，换算为元。"
+          },
+          {
+            "field": "decision_id",
+            "span": "D1",
+            "status": "Supported",
+            "sources": [
+              "S0001"
+            ],
+            "reason": "发言明确涉及同一项目预算。"
+          },
+          {
+            "field": "event",
+            "span": "propose",
+            "status": "Supported",
+            "sources": [
+              "S0001"
+            ],
+            "reason": "“我提议”是提出方案。"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decision_event",
+      "decision_id": "D1",
+      "event": "revise",
+      "text": "财务建议将预算降至 ¥80,000。",
+      "evidence": [
+        {
+          "id": "S0002",
+          "quote": "财务：建议把项目预算降到8万元。"
+        }
+      ],
+      "review": {
+        "context": "61948bf7536a35b7fffb214f87d2f39380c6744f3282f6949808624524293a8f",
+        "facts": [
+          {
+            "field": "text",
+            "span": "财务建议将预算降至 ¥80,000。",
+            "status": "Supported",
+            "sources": [
+              "S0002"
+            ],
+            "reason": "“建议…降到”修改提案，尚待批准。原文金额以万元计，换算为元。"
+          },
+          {
+            "field": "decision_id",
+            "span": "D1",
+            "status": "Supported",
+            "sources": [
+              "S0002"
+            ],
+            "reason": "发言明确涉及同一项目预算。"
+          },
+          {
+            "field": "event",
+            "span": "revise",
+            "status": "Supported",
+            "sources": [
+              "S0002"
+            ],
+            "reason": "“建议…降到”修改提案，尚待批准。"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decision_event",
+      "decision_id": "D1",
+      "event": "dispute",
+      "text": "技术部认为预算至少需要 ¥90,000。",
+      "evidence": [
+        {
+          "id": "S0003",
+          "quote": "技术部：8万元不够，项目预算至少需要9万元。"
+        }
+      ],
+      "review": {
+        "context": "a110aeacbc455f3a89ff9a3b8d769e256e523348fa6533ec212f646b614555b2",
+        "facts": [
+          {
+            "field": "text",
+            "span": "技术部认为预算至少需要 ¥90,000。",
+            "status": "Supported",
+            "sources": [
+              "S0003"
+            ],
+            "reason": "技术部明确反对8万元，提出需求下限。原文金额以万元计，换算为元。"
+          },
+          {
+            "field": "decision_id",
+            "span": "D1",
+            "status": "Supported",
+            "sources": [
+              "S0003"
+            ],
+            "reason": "发言明确涉及同一项目预算。"
+          },
+          {
+            "field": "event",
+            "span": "dispute",
+            "status": "Supported",
+            "sources": [
+              "S0003"
+            ],
+            "reason": "技术部明确反对8万元，提出需求下限。"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "decision_event",
+      "decision_id": "D1",
+      "event": "approve",
+      "text": "项目预算为 ¥90,000。",
+      "evidence": [
+        {
+          "id": "S0004",
+          "quote": "主持：最终批准项目预算9万元。"
+        }
+      ],
+      "review": {
+        "context": "277731e9a13febf671ab28680c78827164e9880c6c5505c6a0d4c16d01024f21",
+        "facts": [
+          {
+            "field": "text",
+            "span": "项目预算为 ¥90,000。",
+            "status": "Supported",
+            "sources": [
+              "S0004"
+            ],
+            "reason": "主持明确表示最终批准。原文金额以万元计，换算为元。"
+          },
+          {
+            "field": "decision_id",
+            "span": "D1",
+            "status": "Supported",
+            "sources": [
+              "S0004"
+            ],
+            "reason": "发言明确涉及同一项目预算。"
+          },
+          {
+            "field": "event",
+            "span": "approve",
+            "status": "Supported",
+            "sources": [
+              "S0004"
+            ],
+            "reason": "主持明确表示最终批准。"
+          }
+        ]
+      }
+    }
+  ]
+}

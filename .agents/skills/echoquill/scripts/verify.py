@@ -13,6 +13,12 @@ def fingerprint(ledger, draft, item):
     # Bind reviews to the full context, including later reversals and corrections.
     payload = [ledger, draft["mode"], draft.get("corrections", []),
                {k: v for k, v in item.items() if k != "review"}]
+    if item.get("kind") == "decision_event":
+        # Removing a later revocation must also invalidate the earlier approval.
+        history = [{k: v for k, v in event.items() if k != "review"}
+                   for event in draft["items"] if event.get("kind") == "decision_event"
+                   and event.get("decision_id") == item.get("decision_id")]
+        payload.append(sorted(json.dumps(event, sort_keys=True) for event in history))
     encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(encoded.encode()).hexdigest()
 
@@ -23,9 +29,15 @@ def parts(field, value):
     return re.findall(r"[^。！？；，,;.!?]*[。！？；，,;.!?]+\s*|[^。！？；，,;.!?]+$", value)
 
 
+def fields(item):
+    if item.get("kind") == "decision_event":
+        return ("text", "decision_id", "event")
+    return FIELDS
+
+
 def form(ledger, draft, item):
     facts = []
-    for field in FIELDS:
+    for field in fields(item):
         if item.get(field):
             for span in parts(field, item[field]):
                 facts.append(dict(field=field, span=span, status="Insufficient", reason="", sources=[]))
@@ -80,7 +92,7 @@ def verify(ledger, draft, item):
     if review.get("context") != fingerprint(ledger, draft, item):
         return None, [("item", item["text"], "Insufficient", "缺少当前草稿与来源的复核记录", [])]
     cited = {p["id"] for p in item["evidence"]}
-    covered = {field: "" for field in FIELDS if item.get(field)}
+    covered = {field: "" for field in fields(item) if item.get(field)}
     findings = []
     accepted = True
     for fact in review["facts"]:
