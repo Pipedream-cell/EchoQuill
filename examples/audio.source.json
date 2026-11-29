@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "source": "合成会议.wav",
+  "origin": {
+    "engine": "faster-whisper",
+    "model": "faster-whisper-base",
+    "language": "zh"
+  },
+  "segments": [
+    {
+      "raw": "今天討論新系統的試點安排",
+      "start": 0.0,
+      "end": 3.22,
+      "cues": [
+        "試"
+      ],
+      "id": "S0001"
+    },
+    {
+      "raw": "原先建議下週全面上線",
+      "start": 4.02,
+      "end": 6.88,
+      "cues": [
+        "原"
+      ],
+      "id": "S0002"
+    },
+    {
+      "raw": "今天決定先在1號樓試點",
+      "start": 7.4,
+      "end": 10.2,
+      "cues": [
+        "先"
+      ],
+      "id": "S0003"
+    },
+    {
+      "raw": "小林負責整理反饋 週五下午交第一版",
+      "start": 10.88,
+      "end": 15.48,
+      "cues": [
+        "反",
+        "版"
+      ],
+      "id": "S0004"
+    },
+    {
+      "raw": "2號樓何時開始 還要等試點結果",
+      "start": 16.22,
+      "end": 20.44,
+      "cues": [],
+      "id": "S0005"
+    }
+  ],
+  "references": []
+}

@@ -1,0 +1,194 @@
+"""Validate an agent's editorial draft and publish a linked pair of Markdown files."""
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.parse import quote as urlquote
+
+MODES = {
+    "meeting": ("会议纪要", {"decision": "已定事项", "context": "讨论要点", "action": "行动项", "open": "待定事项"}),
+    "study": ("课堂笔记", {"concept": "核心概念", "example": "例子与边界", "practice": "练习与复习", "open": "待弄清的问题"}),
+    "brief": ("汇报简报", {"finding": "主要结论", "metric": "指标报表", "risk": "风险与限制", "next": "下一步"}),
+}
+AUDIT = "核对记录.md"
+
+
+def required(data, key):
+    value = data.get(key)
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"缺少非空文本字段 {key}")
+    return value.strip()
+
+
+def cell(value):
+    return " ".join(value.splitlines()).replace("|", r"\|")
+
+
+def timecode(value):
+    ms = round(value * 1000)
+    return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d}.{ms % 1000:03d}"
+
+
+def locate(row):
+    return row["id"] if row.get("start") is None else f'{timecode(row["start"])}–{timecode(row["end"])}'
+
+
+def citation(row):
+    label = row["id"]
+    if row["start"] is not None:
+        stamp = timecode(row["start"]).split(".")[0]
+        label = stamp[3:] if stamp.startswith("00:") else stamp
+    return f'[{label}]({AUDIT}#{row["id"]})'
+
+
+def check_proof(proof, sources):
+    key, quote = required(proof, "id"), required(proof, "quote")
+    if key not in sources or quote not in sources[key]["raw"]:
+        raise ValueError(f"引文未在 {key} 原文中找到：{quote}")
+    return key, quote
+
+
+def corrections(draft, segments, all_sources):
+    by_id = {key: [] for key in segments}
+    for c in draft.get("corrections", []):
+        key, before, why = required(c, "id"), required(c, "before"), required(c, "reason")
+        if key not in segments or before not in segments[key]["raw"]:
+            raise ValueError(f"{key} 没有待勘误原词 {before}")
+        status = c["status"]
+        if status not in ("fix", "review"):
+            raise ValueError("勘误状态应为 fix 或 review")
+        after = c.get("after", "")
+        support = ""
+        if status == "fix":
+            after = required(c, "after")
+            proof_id, quote = check_proof(c["proof"], all_sources)
+            if after == before or after not in quote:
+                raise ValueError("已确认勘误需引用含正确写法的证据")
+            support = f'（[{proof_id}](#{proof_id})，原文“{quote}”）'
+        elif after:
+            raise ValueError("未确认项请在 reason 解释疑点，after 留空")
+        raw = segments[key]["raw"]
+        if raw.count(before) != 1:
+            raise ValueError(f"{key} 内有重复原词，请延长 before 到唯一短语")
+        start = raw.index(before)
+        stop = start + len(before)
+        if any(start < b and a < stop for a, b, *_ in by_id[key]):
+            raise ValueError(f"{key} 的勘误区间重叠")
+        by_id[key].append((start, stop, before, after, why + support))
+    return by_id
+
+
+def render(ledger, draft, media_url=None):
+    if ledger.get("version") != 1 or not ledger["segments"]:
+        raise ValueError("转写底稿版本不匹配或为空")
+    segments = {row["id"]: row for row in ledger["segments"]}
+    refs = {r["id"]: r for r in ledger.get("references", [])}
+    mode_name, kinds = MODES[draft["mode"]]
+    edits = corrections(draft, segments, {**segments, **refs})
+    title = required(draft, "title")
+    body = [f"# {title}", "", f"{mode_name} · 来源：{ledger['source']}", ""]
+    items = draft["items"]
+    if not isinstance(items, list) or not items:
+        raise ValueError("需要至少一项有来源的内容")
+    groups = {kind: [] for kind in kinds}
+    for item in items:
+        kind, text = required(item, "kind"), required(item, "text")
+        if kind not in groups:
+            raise ValueError(f"{mode_name}没有栏目 {kind}")
+        if not isinstance(item.get("evidence"), list) or not item["evidence"]:
+            raise ValueError(f"缺少原文依据：{text}")
+        keys = dict.fromkeys(check_proof(p, segments)[0] for p in item["evidence"])
+        cites = "、".join(citation(segments[k]) for k in keys)
+        if kind == "action":
+            line = f'| {cell(text)} | {cell(item.get("owner") or "未明确")} | {cell(item.get("due") or "未明确")} | {cites} |'
+        elif kind == "metric":
+            line = f'| {cell(text)} | {cell(required(item, "value"))} | {cell(item.get("scope") or "未说明")} | {cites} |'
+        elif kind == "next":
+            details = [f"{label}：{cell(item[field])}" for field, label in (("owner", "负责人"), ("due", "期限"))
+                       if item.get(field)]
+            suffix = "（" + "，".join(details) + "）" if details else ""
+            line = f"- {text}{suffix}　{cites}"
+        else:
+            line = f"- {text}　{cites}"
+        groups[kind].append(line)
+    for kind, lines in groups.items():
+        if lines:
+            body.extend(["## " + kinds[kind], ""])
+            if kind == "action":
+                body.extend(["| 事项 | 负责人 | 期限 | 依据 |", "|---|---|---|---|"])
+            if kind == "metric":
+                body.extend(["| 指标 | 数值 | 范围或口径 | 依据 |", "|---|---|---|---|"])
+            body.extend([*lines, ""])
+
+    audit = ["# 核对记录", "", f"来源：{ledger['source']}。时间对应原录音；无时间的文字按段编号。", ""]
+    review = []
+    for key, row in segments.items():
+        audit.extend([f'<a id="{key}"></a>', f"### {key} · {locate(row)}" if row["start"] is not None else f"### {key}",
+                      "", f'原转写　{row["raw"]}', ""])
+        if media_url and row["start"] is not None:
+            audit.extend([f'[回听这一段]({media_url}#t={row["start"]},{row["end"]})', ""])
+        amended = row["raw"]
+        for start, stop, before, after, why in sorted(edits[key], reverse=True):
+            if after:
+                amended = amended[:start] + after + amended[stop:]
+                audit.extend([f"- 已勘误　“{before}” → “{after}”。{why}", ""])
+            else:
+                review.append((key, before, why))
+                audit.extend([f"- 待核　“{before}”。{why}", ""])
+        if amended != row["raw"]:
+            audit.extend([f"校订稿　{amended}", ""])
+        if row.get("cues"):
+            audit.extend(["识别器提示复听　" + "、".join(row["cues"]), ""])
+    for key, ref in refs.items():
+        audit.extend([f'<a id="{key}"></a>', f"### {key} · {ref['file']}", "", ref["raw"], ""])
+    if review:
+        body.extend(["## 需要核实", ""])
+        for key, word, why in review:
+            body.append(f"- “{word}”：{why}　{citation(segments[key])}")
+        body.append("")
+    body.append(f"[查看原转写与勘误依据]({AUDIT})")
+    return mode_name, "\n".join(body).strip() + "\n", "\n".join(audit).strip() + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("ledger", type=Path)
+    parser.add_argument("draft", type=Path)
+    parser.add_argument("output", type=Path, help="用于本次成品的新目录")
+    parser.add_argument("--audio", type=Path, help="核对记录要链接的本地原录音")
+    args = parser.parse_args()
+    try:
+        def read(path):
+            return json.loads(path.read_text(encoding="utf-8-sig"))
+        dest = args.output.resolve()
+        ledger = read(args.ledger)
+        media_url = None
+        if args.audio:
+            media = args.audio.resolve(strict=True)
+            if not media.is_file():
+                raise ValueError("音频路径不是文件")
+            if ledger["origin"]["engine"] == "faster-whisper" and media.name != ledger["source"]:
+                raise ValueError("音频文件名与转写底稿不一致")
+            try:
+                media_url = urlquote(Path(os.path.relpath(media, dest)).as_posix(), safe="/")
+            except ValueError:  # Windows paths on different drives
+                media_url = media.as_uri()
+        name, body, audit = render(ledger, read(args.draft), media_url)
+        if dest.exists():
+            raise ValueError("输出目录已存在，请选择新目录")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=dest.parent) as temp:
+            stage = Path(temp) / "publish"
+            stage.mkdir()
+            (stage / f"{name}.md").write_text(body, encoding="utf-8")
+            (stage / AUDIT).write_text(audit, encoding="utf-8")
+            stage.rename(dest)
+        print(dest / f"{name}.md")
+    except (ValueError, AttributeError, KeyError, TypeError, OSError) as e:
+        sys.exit(f"未能生成记录：{e}")
+
+
+if __name__ == "__main__":
+    main()
