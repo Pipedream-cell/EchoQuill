@@ -26,3 +26,21 @@ python -X utf8 scripts/prepare.py meeting.wav source.json --language zh --second
 候选出现时才加载复识模型。用 `--second-model` 或 `ECHOQUILL_SECOND_MODEL` 显式启用；只希望单次使用 small 时指定 `--model small`。两个模型共用 `--offline` 设置。可用 `--no-second-pass` 单独运行首轮。复识直接读取同一份 16 kHz 解码音频的对应区间，词时间均以原录音开头为零点。
 
 source.json 中 raw 和 words 始终属于首轮。segments[].second_pass 保留触发原因、状态、候选文本与候选词；超预算、模型缺失、识别为空或失败都会留下状态。origin.second_pass 记录模型、候选段数和实际送入复识的音频秒数。账本中的识别概率是模型输出，不代表文字正确率。核对记录并列显示两种读法，正文用链接提示回听。未检测到的关键字、高置信度误识和首轮整段漏听仍可能遗漏。
+
+
+## 任务驱动试用
+
+从本技能目录执行。草稿沿用 editor.md 的 items、kind、evidence 格式，可先不填 review。
+
+```sh
+python scripts/prepare.py meeting.wav source.json --task-ready
+# 宿主按用户所需文档编写 draft.json，每个条目引用首轮逐字原话。
+python scripts/task_asr.py meeting.wav source.json draft.json task-source.json
+python scripts/verify.py task-source.json draft.json review.json
+# 宿主核对并填写 review.json。
+python scripts/render.py task-source.json review.json notes --audio meeting.wav
+```
+
+仅检查草稿引用的原文。用类别重要性乘以识别风险，默认阈值 0.60。批准事项、行动项及未决问题的重要性高于背景说明。识别风险来自引文对应词的置信度、关键字段、中英文粘连、异常重复。分值是启发式优先级。对同一来源的多条事实合并为一次重听，按分数降序选择。两端各补 0.6 秒语境，仅保留词中心位于目标段内的候选。原始文字始终保留。
+
+默认 `--audio-ratio 0.05`、`--time-ratio 0.15`，两者分别限制累计音频长度和相对首轮的额外推理时间。录音摘要、任务选择与模型启动也消耗时间预算，子进程到期终止；文件读写和进程回收可能使总耗时略长。超预算与失败在核对记录标明。可指定 `--model`（默认 small）、`--offline`、重复 `--term`。短录音可为对照实验显式放宽预算。重听与首轮是分开的进程，只在有可执行窗口时重新解码音频并加载一次模型。旧底稿缺少录音指纹与首轮时间，需重新使用 --task-ready。窗口本身不存在、事实被初稿遗漏或语义问题与听写无关时，该流程无法恢复证据。

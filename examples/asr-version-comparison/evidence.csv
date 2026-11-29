@@ -1,0 +1,22 @@
+﻿round,arm,run,id,first,status,candidate
+1,auto,1-auto-zh,S0001,今天討論新系統的試點安排,agree,今天討論新系統的試點安排
+1,auto,1-auto-zh,S0003,今天決定現在1號樓試點,disagree,今天決定先在1號樓試點
+1,auto,1-auto-zh,S0004,小林負責整理反饋 週五下午交第一版,disagree,"小林負責整理反饋,周五下午交第一版。"
+1,auto,1-auto-mixed,S0005,Yusuan還沒有確認.,disagree,"No, no, no, no."
+2,auto,2-auto-zh,S0001,今天討論新系統的試點安排,agree,今天討論新系統的試點安排
+2,auto,2-auto-zh,S0003,今天決定現在1號樓試點,disagree,今天決定先在1號樓試點
+2,auto,2-auto-zh,S0004,小林負責整理反饋 週五下午交第一版,disagree,"小林負責整理反饋,周五下午交第一版。"
+2,auto,2-auto-mixed,S0005,Yusuan還沒有確認.,disagree,"No, no, no, no."
+3,auto,3-auto-zh,S0001,今天討論新系統的試點安排,agree,今天討論新系統的試點安排
+3,auto,3-auto-zh,S0003,今天決定現在1號樓試點,disagree,今天決定先在1號樓試點
+3,auto,3-auto-zh,S0004,小林負責整理反饋 週五下午交第一版,disagree,"小林負責整理反饋,周五下午交第一版。"
+3,auto,3-auto-mixed,S0005,Yusuan還沒有確認.,disagree,"No, no, no, no."
+1,task,1-task-zh-zh-actions,S0004,小林負責整理反饋 週五下午交第一版,over_budget,
+1,task,1-task-zh-zh-scope,S0003,今天決定現在1號樓試點,over_budget,
+1,task,1-task-mixed-mixed-budget,S0005,Yusuan還沒有確認.,over_budget,
+2,task,2-task-zh-zh-actions,S0004,小林負責整理反饋 週五下午交第一版,over_budget,
+2,task,2-task-zh-zh-scope,S0003,今天決定現在1號樓試點,over_budget,
+2,task,2-task-mixed-mixed-budget,S0005,Yusuan還沒有確認.,over_budget,
+3,task,3-task-zh-zh-actions,S0004,小林負責整理反饋 週五下午交第一版,over_budget,
+3,task,3-task-zh-zh-scope,S0003,今天決定現在1號樓試點,over_budget,
+3,task,3-task-mixed-mixed-budget,S0005,Yusuan還沒有確認.,over_budget,

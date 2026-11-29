@@ -2,13 +2,13 @@
 
 **Leave a meeting knowing who owes what by Friday. Leave class with the example that made the idea click.**
 
-[Download the skill](https://raw.githubusercontent.com/Pipedream-cell/EchoQuill/v3.1/dist/echoquill.zip) · [Install](#install) · [Usage](#usage)
+[Download the skill](https://raw.githubusercontent.com/Pipedream-cell/EchoQuill/v3.2/dist/echoquill.zip) · [Install](#install) · [Usage](#usage)
 
 ---
 
 ## 版本演进
 
-当前快照 **v3.1 · 恢复单次 base 默认路径**。各标签保留对应源码与可安装的 Skill 包。
+当前快照 **v3.2 · 任务驱动复识**。各标签保留对应源码与可安装的 Skill 包。
 
 | 版本 | 改动方向 | 相对上一版的变化 | 样例表现与限制 |
 |---|---|---|---|
@@ -16,6 +16,19 @@
 | [v2.0](https://github.com/Pipedream-cell/EchoQuill/tree/v2.0) | 决策状态与时间线 | 在 v1.0 的事实复核上增加决策事件，按原文位置重放提议、分歧、批准、撤回和取代。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v1.0...v2.0) | 预算样例只在现状中显示获批的 9 万元，先前的 10 万元提议和 8 万元建议保留在时间线。 |
 | [v3.0](https://github.com/Pipedream-cell/EchoQuill/tree/v3.0) | 自动双模型复识 | 从 v2.0 的单次转写改为保存逐词概率和时间，遇到不确定的关键内容时自动用 small 局部复识。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v2.0...v3.0) | 中文样例找回“先在一号楼试点”的“先”；双语样例中的预算主体可能丢失。底稿保留两种读法。 |
 | [v3.1](https://github.com/Pipedream-cell/EchoQuill/tree/v3.1) | 恢复单次 base 默认路径 | 相对 v3.0，默认只跑一次 base，保留逐词证据，双模型复识改为显式启用。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v3.0...v3.1) | 默认无需加载 small。普通会议可以直接生成底稿，需要比较候选读法时再启用复识。 |
+| [v3.2](https://github.com/Pipedream-cell/EchoQuill/tree/v3.2) | 任务驱动复识 | 沿用 v3.1 的默认路径。可选流程在生成草稿后，按事实重要性和识别风险选择证据窗口，同时限制音频长度和额外时间。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v3.1...v3.2) | 同一双语录音中，预算任务标出中文否定片段，清单任务没有触发。短录音中目标窗口可能超过预算。 |
+
+### v3.0、v3.1 与 v3.2 实测
+
+同一台 CPU，使用一段 21.48 秒中文会议和一段 23.58 秒双语会议，配四份固定任务草稿。每个版本跑三轮。表中耗时为每轮处理两段录音的总耗时中位数，包含命令启动、模型加载和底稿读写；v3.2 还包含四次任务筛选。宿主写草稿和人工回听耗时另计。
+
+| 运行方式 | 每轮进入预算判断 | 每轮实际重听 | 耗时中位数 |
+|---|---:|---:|---:|
+| v3.0 自动双模型 | 4 段 | 4 段 | 25.67 秒 |
+| v3.1 单次 base | 0 段 | 0 段 | 5.35 秒 |
+| v3.2 开启任务驱动，使用默认预算 | 3 段 | 0 段 | 5.35 秒 |
+
+三版的首轮文本相同。v3.0 的候选恢复了“先在一号楼试点”，也把一处预算待确认听成“No, no, no, no.”。v3.2 的三个目标窗口均超过录音时长 5% 的上限，留下回听提示。两份短录音只能说明这些样例的耗时与选段表现。[逐轮数据](examples/asr-version-comparison/summary.csv) · [各段原文与候选](examples/asr-version-comparison/evidence.csv)
 
 ## TL;DR
 
@@ -121,6 +134,10 @@ python -X utf8 .agents/skills/echoquill/scripts/prepare.py transcript.txt runs/m
 ## Recheck critical speech
 
 Audio preparation keeps word timestamps and confidence from the first pass. The default runs the base model once. For a single pass with small, use `--model small`. Optional local re-recognition requires an explicit `--second-model` or `ECHOQUILL_SECOND_MODEL`. This experimental mode can add latency and lose meaning on short multilingual clips. Its audio budget defaults to 90 seconds. Use `--no-second-pass` to override an environment setting. The transcript retains both readings and the notes link disagreements to their source. [Two recordings and observed differences](examples/adaptive-asr/README.md)
+
+### Task-driven audio review (experimental)
+
+Start audio preparation with `--task-ready`. After writing the requested document draft, run `python .agents/skills/echoquill/scripts/task_asr.py meeting.wav source.json draft.json task-source.json`. Use the resulting ledger for verification and rendering. Only cited facts with sufficient task importance and recognition risk qualify. Default budgets are 5% of recording duration and 15% of first-pass time. The source log retains skipped or disputed evidence. [Usage and budget details](.agents/skills/echoquill/references/runtime.md)
 
 ## Follow a meeting decision
 

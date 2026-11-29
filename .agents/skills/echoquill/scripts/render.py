@@ -187,6 +187,11 @@ def render(ledger, draft, media_url=None):
                    if row.get("second_pass", {}).get("status") == "disagree"]
     if differences:
         body.extend(["## 复识有差异，建议回听", "", "、".join(differences), ""])
+    if ledger.get("origin", {}).get("second_pass", {}).get("strategy") == "task":
+        pending = [citation(row) for row in segments.values() if row.get("second_pass", {}).get("status")
+                   in {"failed", "over_budget", "time_budget", "empty"}]
+        if pending:
+            body.extend(["## 关键事实待回听", "", "、".join(pending), ""])
     review = []
     for key, row in segments.items():
         audit.extend([f'<a id="{key}"></a>', f"### {key} · {locate(row)}" if row["start"] is not None else f"### {key}",
@@ -197,7 +202,7 @@ def render(ledger, draft, media_url=None):
         if second:
             statuses = {"agree": "两次一致", "disagree": "两次有差异，请回听", "empty": "未识别到文本",
                         "unavailable": "模型不可用", "no_model": "未配置更强模型",
-                        "over_budget": "超出本次复识时长", "failed": "片段复识失败"}
+                        "time_budget": "时间预算用尽，请回听", "over_budget": "超出本次复识时长", "failed": "片段复识失败"}
             model = ledger["origin"]["second_pass"]["model"] or "未配置"
             audit.extend([f'局部复识（{model}） · {statuses[second["status"]]} · '
                           + "、".join(second["reasons"]), ""])

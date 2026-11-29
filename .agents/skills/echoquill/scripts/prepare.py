@@ -5,6 +5,7 @@ import math
 import os
 import re
 import sys
+import time
 from pathlib import Path
 
 from relisten import RATE, THRESHOLD, relisten, words
@@ -70,6 +71,7 @@ def transcribe(path, args):
         return WhisperModel(name, device="cpu", compute_type="int8", cpu_threads=4,
                             local_files_only=args.offline)
 
+    started = time.monotonic()
     audio = decode_audio(str(path), sampling_rate=RATE)
     model = load_model(args.model)
     stream, info = model.transcribe(audio, language=None if args.language == "auto" else args.language,
@@ -86,7 +88,10 @@ def transcribe(path, args):
         rows.append(row)
     del stream, model
     meta = {"engine": "faster-whisper", "model": Path(args.model).name, "language": info.language}
-    if args.second_model and not args.no_second_pass:
+    if getattr(args, "task_ready", False):
+        from task_asr import audio_hash
+        meta["task_input"] = dict(samples=len(audio), first_seconds=time.monotonic()-started, sha256=audio_hash(path))
+    elif args.second_model and not args.no_second_pass:
         meta["second_pass"] = relisten(rows, audio, info.language, args.second_model, load_model,
                                        args.term, args.second_pass_seconds)
     return rows, meta
@@ -131,6 +136,7 @@ def main():
     project_model = next((d / ".models/faster-whisper-base" for d in here.parents
                           if (d / ".models/faster-whisper-base/model.bin").is_file()), None)
     p.add_argument("--model", default=os.getenv("ECHOQUILL_MODEL") or str(project_model or "base"))
+    p.add_argument("--task-ready", action="store_true", help="为草稿驱动复识保留首轮预算与音频指纹")
     p.add_argument("--second-model", default=os.getenv("ECHOQUILL_SECOND_MODEL"), help="复识模型名称或本地目录")
     p.add_argument("--no-second-pass", action="store_true", help="仅做首轮识别")
     p.add_argument("--second-pass-seconds", type=int, default=90, help="每份录音的复识音频秒数上限")
