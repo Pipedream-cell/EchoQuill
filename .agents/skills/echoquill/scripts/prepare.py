@@ -7,6 +7,8 @@ import re
 import sys
 from pathlib import Path
 
+from relisten import RATE, THRESHOLD, relisten, stronger_model, words
+
 AUDIO = {".wav", ".mp3", ".m4a", ".flac", ".ogg", ".opus", ".aac", ".mp4", ".webm", ".wma"}
 STAMP = re.compile(r"(\d{1,3}):([0-5]\d):([0-5]\d)[,.](\d{3})")
 
@@ -62,18 +64,33 @@ def text_chunks(text):
 
 def transcribe(path, args):
     from faster_whisper import WhisperModel
-    model = WhisperModel(args.model, device="cpu", compute_type="int8", cpu_threads=4,
-                         local_files_only=args.offline)
-    stream, info = model.transcribe(str(path), language=None if args.language == "auto" else args.language,
+    from faster_whisper.audio import decode_audio
+
+    def load_model(name):
+        return WhisperModel(name, device="cpu", compute_type="int8", cpu_threads=4,
+                            local_files_only=args.offline)
+
+    audio = decode_audio(str(path), sampling_rate=RATE)
+    model = load_model(args.model)
+    stream, info = model.transcribe(audio, language=None if args.language == "auto" else args.language,
                                    word_timestamps=True, vad_filter=True, beam_size=5)
     rows = []
     for part in stream:
         if not part.text.strip():
             continue
-        cues = [word.word.strip() for word in part.words or []
-                if word.probability < 0.55 and any(c.isalnum() for c in word.word)]
-        rows.append(segment(part.text, part.start, part.end, dict.fromkeys(cues)))
-    return rows, {"engine": "faster-whisper", "model": Path(args.model).name, "language": info.language}
+        tokens = words(part)
+        cues = [w["word"].strip() for w in tokens if w["probability"] < THRESHOLD
+                and any(c.isalnum() for c in w["word"])]
+        row = segment(part.text, part.start, part.end, dict.fromkeys(cues))
+        row["words"] = tokens
+        rows.append(row)
+    del stream, model
+    meta = {"engine": "faster-whisper", "model": Path(args.model).name, "language": info.language}
+    if not args.no_second_pass:
+        name = args.second_model or stronger_model(args.model)
+        meta["second_pass"] = relisten(rows, audio, info.language, name, load_model,
+                                       args.term, args.second_pass_seconds)
+    return rows, meta
 
 
 def load(path, args):
@@ -115,14 +132,28 @@ def main():
     project_model = next((d / ".models/faster-whisper-base" for d in here.parents
                           if (d / ".models/faster-whisper-base/model.bin").is_file()), None)
     p.add_argument("--model", default=os.getenv("ECHOQUILL_MODEL") or str(project_model or "base"))
+    p.add_argument("--second-model", default=os.getenv("ECHOQUILL_SECOND_MODEL"), help="复识模型名称或本地目录")
+    p.add_argument("--no-second-pass", action="store_true", help="仅做首轮识别")
+    p.add_argument("--second-pass-seconds", type=int, default=90, help="每份录音的复识音频秒数上限")
+    p.add_argument("--term", action="append", default=[], help="重点核对的人名或术语，可重复")
     p.add_argument("--language", default="auto", help="例如 zh、en 或 auto")
     p.add_argument("--offline", action="store_true", help="仅使用本地模型")
     p.add_argument("--reference", type=Path, action="append", default=[], help="用于勘误的 UTF-8 议程、术语表或人员名单，可重复")
     args = p.parse_args()
+    if args.second_pass_seconds < 0 or any(not term.strip() for term in args.term):
+        p.error("复识时长须非负，重点词须为非空文本")
+    if args.input.suffix.lower() in AUDIO and args.second_model and not args.no_second_pass:
+        if Path(args.model).resolve() == Path(args.second_model).resolve():
+            p.error("请选择不同于首轮的更强复识模型")
     if args.output.exists():
         p.exit(2, "目标文件已存在，请选择新路径。\n")
     try:
         result = prepare(args.input, args)
+        for row in result["segments"]:
+            second = row.get("second_pass", {})
+            if second.get("status") in {"unavailable", "failed"}:
+                print(f"{row['id']} 复识失败，已保留首轮结果：{second['error']}", file=sys.stderr)
+                break
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open("x", encoding="utf-8") as f:
             json.dump(result, f, ensure_ascii=False, indent=2, allow_nan=False)

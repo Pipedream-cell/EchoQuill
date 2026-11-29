@@ -1,0 +1,658 @@
+{
+  "version": 1,
+  "source": "合成会议.wav",
+  "origin": {
+    "engine": "faster-whisper",
+    "model": "base",
+    "language": "zh",
+    "second_pass": {
+      "model": "small",
+      "budget_seconds": 90,
+      "attempted_seconds": 10.58,
+      "candidates": 3
+    }
+  },
+  "segments": [
+    {
+      "raw": "今天討論新系統的試點安排",
+      "start": 0.0,
+      "end": 3.22,
+      "cues": [
+        "試"
+      ],
+      "words": [
+        {
+          "word": "今天",
+          "start": 0.0,
+          "end": 0.52,
+          "probability": 0.977861225605011
+        },
+        {
+          "word": "討",
+          "start": 0.52,
+          "end": 0.94,
+          "probability": 0.9908662140369415
+        },
+        {
+          "word": "論",
+          "start": 0.94,
+          "end": 1.14,
+          "probability": 0.9999436140060425
+        },
+        {
+          "word": "新",
+          "start": 1.14,
+          "end": 1.52,
+          "probability": 0.8390477299690247
+        },
+        {
+          "word": "系",
+          "start": 1.52,
+          "end": 1.76,
+          "probability": 0.9973344802856445
+        },
+        {
+          "word": "統",
+          "start": 1.76,
+          "end": 2.0,
+          "probability": 0.9986750483512878
+        },
+        {
+          "word": "的",
+          "start": 2.0,
+          "end": 2.24,
+          "probability": 0.9762641191482544
+        },
+        {
+          "word": "試",
+          "start": 2.24,
+          "end": 2.5,
+          "probability": 0.4396494925022125
+        },
+        {
+          "word": "點",
+          "start": 2.5,
+          "end": 2.68,
+          "probability": 0.9715150594711304
+        },
+        {
+          "word": "安",
+          "start": 2.68,
+          "end": 2.92,
+          "probability": 0.9965125918388367
+        },
+        {
+          "word": "排",
+          "start": 2.92,
+          "end": 3.22,
+          "probability": 0.9996538162231445
+        }
+      ],
+      "second_pass": {
+        "reasons": [
+          "指定词：試點"
+        ],
+        "status": "agree",
+        "text": "今天討論新系統的試點安排",
+        "words": [
+          {
+            "word": "今天",
+            "start": 0.0,
+            "end": 0.48,
+            "probability": 0.8796122670173645
+          },
+          {
+            "word": "討",
+            "start": 0.48,
+            "end": 0.94,
+            "probability": 0.9603678286075592
+          },
+          {
+            "word": "論",
+            "start": 0.94,
+            "end": 1.2,
+            "probability": 0.9998956918716431
+          },
+          {
+            "word": "新",
+            "start": 1.2,
+            "end": 1.5,
+            "probability": 0.9818889498710632
+          },
+          {
+            "word": "系",
+            "start": 1.5,
+            "end": 1.78,
+            "probability": 0.9984517097473145
+          },
+          {
+            "word": "統",
+            "start": 1.78,
+            "end": 2.04,
+            "probability": 0.9996296167373657
+          },
+          {
+            "word": "的",
+            "start": 2.04,
+            "end": 2.22,
+            "probability": 0.9421651363372803
+          },
+          {
+            "word": "試",
+            "start": 2.22,
+            "end": 2.5,
+            "probability": 0.7752377986907959
+          },
+          {
+            "word": "點",
+            "start": 2.5,
+            "end": 2.72,
+            "probability": 0.9978799819946289
+          },
+          {
+            "word": "安",
+            "start": 2.72,
+            "end": 2.96,
+            "probability": 0.9982737302780151
+          },
+          {
+            "word": "排",
+            "start": 2.96,
+            "end": 3.2,
+            "probability": 0.9992865920066833
+          }
+        ]
+      },
+      "id": "S0001"
+    },
+    {
+      "raw": "原先建議下週全面上線",
+      "start": 4.06,
+      "end": 6.88,
+      "cues": [
+        "原"
+      ],
+      "words": [
+        {
+          "word": "原",
+          "start": 4.06,
+          "end": 4.54,
+          "probability": 0.48070913553237915
+        },
+        {
+          "word": "先",
+          "start": 4.54,
+          "end": 4.96,
+          "probability": 0.9931012392044067
+        },
+        {
+          "word": "建",
+          "start": 4.96,
+          "end": 5.14,
+          "probability": 0.9808034896850586
+        },
+        {
+          "word": "議",
+          "start": 5.14,
+          "end": 5.34,
+          "probability": 0.991716206073761
+        },
+        {
+          "word": "下",
+          "start": 5.34,
+          "end": 5.6,
+          "probability": 0.9594706892967224
+        },
+        {
+          "word": "週",
+          "start": 5.6,
+          "end": 5.76,
+          "probability": 0.6288784742355347
+        },
+        {
+          "word": "全",
+          "start": 5.76,
+          "end": 6.1,
+          "probability": 0.9921876192092896
+        },
+        {
+          "word": "面",
+          "start": 6.1,
+          "end": 6.38,
+          "probability": 0.9985062479972839
+        },
+        {
+          "word": "上",
+          "start": 6.38,
+          "end": 6.64,
+          "probability": 0.998044490814209
+        },
+        {
+          "word": "線",
+          "start": 6.64,
+          "end": 6.88,
+          "probability": 0.7444255352020264
+        }
+      ],
+      "id": "S0002"
+    },
+    {
+      "raw": "今天決定現在1號樓試點",
+      "start": 7.4,
+      "end": 10.2,
+      "cues": [
+        "現在",
+        "1"
+      ],
+      "words": [
+        {
+          "word": "今天",
+          "start": 7.4,
+          "end": 7.8,
+          "probability": 0.6937826871871948
+        },
+        {
+          "word": "決",
+          "start": 7.8,
+          "end": 8.16,
+          "probability": 0.9946066737174988
+        },
+        {
+          "word": "定",
+          "start": 8.16,
+          "end": 8.36,
+          "probability": 0.9999455213546753
+        },
+        {
+          "word": "現在",
+          "start": 8.36,
+          "end": 8.9,
+          "probability": 0.4765763282775879
+        },
+        {
+          "word": "1",
+          "start": 8.9,
+          "end": 9.18,
+          "probability": 0.49798837304115295
+        },
+        {
+          "word": "號",
+          "start": 9.18,
+          "end": 9.38,
+          "probability": 0.7248055338859558
+        },
+        {
+          "word": "樓",
+          "start": 9.38,
+          "end": 9.6,
+          "probability": 0.985010176897049
+        },
+        {
+          "word": "試",
+          "start": 9.6,
+          "end": 9.84,
+          "probability": 0.888675332069397
+        },
+        {
+          "word": "點",
+          "start": 9.84,
+          "end": 10.2,
+          "probability": 0.9974574446678162
+        }
+      ],
+      "second_pass": {
+        "reasons": [
+          "金额或数量"
+        ],
+        "status": "disagree",
+        "text": "今天決定先在1號樓試點",
+        "words": [
+          {
+            "word": "今天",
+            "start": 7.4,
+            "end": 7.82,
+            "probability": 0.9611527919769287
+          },
+          {
+            "word": "決",
+            "start": 7.82,
+            "end": 8.16,
+            "probability": 0.944523811340332
+          },
+          {
+            "word": "定",
+            "start": 8.16,
+            "end": 8.42,
+            "probability": 0.9997299313545227
+          },
+          {
+            "word": "先",
+            "start": 8.42,
+            "end": 8.68,
+            "probability": 0.9826626777648926
+          },
+          {
+            "word": "在",
+            "start": 8.68,
+            "end": 8.92,
+            "probability": 0.9927843809127808
+          },
+          {
+            "word": "1",
+            "start": 8.92,
+            "end": 9.2,
+            "probability": 0.793333888053894
+          },
+          {
+            "word": "號",
+            "start": 9.2,
+            "end": 9.42,
+            "probability": 0.9894037246704102
+          },
+          {
+            "word": "樓",
+            "start": 9.42,
+            "end": 9.64,
+            "probability": 0.9775661826133728
+          },
+          {
+            "word": "試",
+            "start": 9.64,
+            "end": 9.86,
+            "probability": 0.8225378394126892
+          },
+          {
+            "word": "點",
+            "start": 9.86,
+            "end": 10.06,
+            "probability": 0.9985049962997437
+          }
+        ]
+      },
+      "id": "S0003"
+    },
+    {
+      "raw": "小林負責整理反饋 週五下午交第一版",
+      "start": 10.92,
+      "end": 15.48,
+      "cues": [
+        "反",
+        "第一"
+      ],
+      "words": [
+        {
+          "word": "小",
+          "start": 10.92,
+          "end": 11.4,
+          "probability": 0.6916959881782532
+        },
+        {
+          "word": "林",
+          "start": 11.4,
+          "end": 11.62,
+          "probability": 0.910969614982605
+        },
+        {
+          "word": "負",
+          "start": 11.62,
+          "end": 11.98,
+          "probability": 0.891301304101944
+        },
+        {
+          "word": "責",
+          "start": 11.98,
+          "end": 12.2,
+          "probability": 0.9907407164573669
+        },
+        {
+          "word": "整",
+          "start": 12.2,
+          "end": 12.48,
+          "probability": 0.9975000023841858
+        },
+        {
+          "word": "理",
+          "start": 12.48,
+          "end": 12.66,
+          "probability": 0.991105854511261
+        },
+        {
+          "word": "反",
+          "start": 12.66,
+          "end": 12.9,
+          "probability": 0.28905174136161804
+        },
+        {
+          "word": "饋",
+          "start": 12.9,
+          "end": 13.14,
+          "probability": 0.8663329780101776
+        },
+        {
+          "word": " 週",
+          "start": 13.72,
+          "end": 13.94,
+          "probability": 0.9268620014190674
+        },
+        {
+          "word": "五",
+          "start": 13.94,
+          "end": 14.14,
+          "probability": 0.9760627150535583
+        },
+        {
+          "word": "下",
+          "start": 14.14,
+          "end": 14.38,
+          "probability": 0.9547470211982727
+        },
+        {
+          "word": "午",
+          "start": 14.38,
+          "end": 14.62,
+          "probability": 0.9982170462608337
+        },
+        {
+          "word": "交",
+          "start": 14.62,
+          "end": 14.86,
+          "probability": 0.7037316560745239
+        },
+        {
+          "word": "第一",
+          "start": 14.86,
+          "end": 15.22,
+          "probability": 0.5202665328979492
+        },
+        {
+          "word": "版",
+          "start": 15.22,
+          "end": 15.48,
+          "probability": 0.5786179304122925
+        }
+      ],
+      "second_pass": {
+        "reasons": [
+          "日期"
+        ],
+        "status": "disagree",
+        "text": "小林負責整理反饋,周五下午交第一版。",
+        "words": [
+          {
+            "word": "小",
+            "start": 10.92,
+            "end": 11.42,
+            "probability": 0.8520901203155518
+          },
+          {
+            "word": "林",
+            "start": 11.42,
+            "end": 11.7,
+            "probability": 0.7823102474212646
+          },
+          {
+            "word": "負",
+            "start": 11.7,
+            "end": 12.0,
+            "probability": 0.9280348718166351
+          },
+          {
+            "word": "責",
+            "start": 12.0,
+            "end": 12.26,
+            "probability": 0.9994621276855469
+          },
+          {
+            "word": "整",
+            "start": 12.26,
+            "end": 12.48,
+            "probability": 0.9992965459823608
+          },
+          {
+            "word": "理",
+            "start": 12.48,
+            "end": 12.7,
+            "probability": 0.9997456669807434
+          },
+          {
+            "word": "反",
+            "start": 12.7,
+            "end": 12.88,
+            "probability": 0.7159660458564758
+          },
+          {
+            "word": "饋,",
+            "start": 12.88,
+            "end": 13.22,
+            "probability": 0.9268649518489838
+          },
+          {
+            "word": "周",
+            "start": 13.6,
+            "end": 13.96,
+            "probability": 0.4795697331428528
+          },
+          {
+            "word": "五",
+            "start": 13.96,
+            "end": 14.2,
+            "probability": 0.9359273314476013
+          },
+          {
+            "word": "下",
+            "start": 14.2,
+            "end": 14.38,
+            "probability": 0.9698856472969055
+          },
+          {
+            "word": "午",
+            "start": 14.38,
+            "end": 14.62,
+            "probability": 0.9999393224716187
+          },
+          {
+            "word": "交",
+            "start": 14.62,
+            "end": 14.88,
+            "probability": 0.985105037689209
+          },
+          {
+            "word": "第一",
+            "start": 14.88,
+            "end": 15.2,
+            "probability": 0.554144024848938
+          },
+          {
+            "word": "版。",
+            "start": 15.2,
+            "end": 15.46,
+            "probability": 0.49216651916503906
+          }
+        ]
+      },
+      "id": "S0004"
+    },
+    {
+      "raw": "2號樓何時開始 還要等試點結果",
+      "start": 16.26,
+      "end": 20.44,
+      "cues": [],
+      "words": [
+        {
+          "word": "2",
+          "start": 16.26,
+          "end": 16.74,
+          "probability": 0.7155064940452576
+        },
+        {
+          "word": "號",
+          "start": 16.74,
+          "end": 16.98,
+          "probability": 0.9821829795837402
+        },
+        {
+          "word": "樓",
+          "start": 16.98,
+          "end": 17.34,
+          "probability": 0.9988028705120087
+        },
+        {
+          "word": "何",
+          "start": 17.34,
+          "end": 17.52,
+          "probability": 0.8099799156188965
+        },
+        {
+          "word": "時",
+          "start": 17.52,
+          "end": 17.74,
+          "probability": 0.9990369081497192
+        },
+        {
+          "word": "開始",
+          "start": 17.74,
+          "end": 18.22,
+          "probability": 0.98664790391922
+        },
+        {
+          "word": " 還",
+          "start": 18.92,
+          "end": 19.04,
+          "probability": 0.993463397026062
+        },
+        {
+          "word": "要",
+          "start": 19.04,
+          "end": 19.26,
+          "probability": 0.9961187839508057
+        },
+        {
+          "word": "等",
+          "start": 19.26,
+          "end": 19.48,
+          "probability": 0.9956152439117432
+        },
+        {
+          "word": "試",
+          "start": 19.48,
+          "end": 19.8,
+          "probability": 0.9908444285392761
+        },
+        {
+          "word": "點",
+          "start": 19.8,
+          "end": 20.0,
+          "probability": 0.996670663356781
+        },
+        {
+          "word": "結果",
+          "start": 20.0,
+          "end": 20.44,
+          "probability": 0.9838264584541321
+        }
+      ],
+      "id": "S0005"
+    }
+  ],
+  "references": []
+}

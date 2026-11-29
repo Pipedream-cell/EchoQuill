@@ -30,7 +30,7 @@ def main():
     if dest.exists() and (not dest.is_dir() or contents(dest) != contents(SOURCE)):
         parser.exit(1, f"Existing installation differs. Back it up and move it aside first: {dest}\n")
     if not args.text_only:
-        subprocess.run([sys.executable, "-m", "pip", "install", "faster-whisper==1.2.1"], check=True)
+        subprocess.run([sys.executable, "-m", "pip", "install", "faster-whisper==1.2.1", "av==15.1.0"], check=True)
         subprocess.run([sys.executable, "-c", "from faster_whisper import WhisperModel"], check=True)
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:

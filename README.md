@@ -2,18 +2,19 @@
 
 **Leave a meeting knowing who owes what by Friday. Leave class with the example that made the idea click.**
 
-[Download the skill](https://raw.githubusercontent.com/Pipedream-cell/EchoQuill/v2.0/dist/echoquill.zip) · [Install](#install) · [Usage](#usage)
+[Download the skill](https://raw.githubusercontent.com/Pipedream-cell/EchoQuill/v3.0/dist/echoquill.zip) · [Install](#install) · [Usage](#usage)
 
 ---
 
 ## 版本演进
 
-当前快照 **v2.0 · 决策状态与时间线**。各标签保留对应源码与可安装的 Skill 包。
+当前快照 **v3.0 · 自动双模型复识**。各标签保留对应源码与可安装的 Skill 包。
 
 | 版本 | 改动方向 | 相对上一版的变化 | 样例表现与限制 |
 |---|---|---|---|
 | [v1.0](https://github.com/Pipedream-cell/EchoQuill/tree/v1.0) | 逐事实验证 | 原版只核对引文位置。本版分别复核结论、负责人、期限等字段，记录四类判定，暂缓发布未通过的条目。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/c30dcb3e4bfafd2146f1200f5cd0be25c85778aa...v1.0) | “周五交最终版本”在明确指令样例中可纠正为“周五交初稿”。自由表述仍依赖宿主审阅。 |
 | [v2.0](https://github.com/Pipedream-cell/EchoQuill/tree/v2.0) | 决策状态与时间线 | 在 v1.0 的事实复核上增加决策事件，按原文位置重放提议、分歧、批准、撤回和取代。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v1.0...v2.0) | 预算样例只在现状中显示获批的 9 万元，先前的 10 万元提议和 8 万元建议保留在时间线。 |
+| [v3.0](https://github.com/Pipedream-cell/EchoQuill/tree/v3.0) | 自动双模型复识 | 从 v2.0 的单次转写改为保存逐词概率和时间，遇到不确定的关键内容时自动用 small 局部复识。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v2.0...v3.0) | 中文样例找回“先在一号楼试点”的“先”；双语样例中的预算主体可能丢失。底稿保留两种读法。 |
 
 ## TL;DR
 
@@ -90,7 +91,7 @@ The installer copies the skill to `~/.codex/skills/echoquill` by default, respec
 - **Another assistant:** Pass `-SkillsDir "D:\MyAssistant\skills"` on Windows or `--skills-dir "/path/to/skills"` on macOS or Linux.
 - **Text only:** Add `-TextOnly` on Windows or `--text-only` on macOS or Linux to skip the speech dependency. TXT, Markdown, SRT, and Whisper JSON still work.
 - **Your first recording:** The multilingual base model downloads on first use. Set `ECHOQUILL_MODEL` to an existing local model folder to reuse it.
-- **Manual installation:** Unzip the skill into your assistant's skills directory so it contains `echoquill/SKILL.md`. For audio, run `python -m pip install faster-whisper==1.2.1` in the Python environment your assistant uses. For TeleAgent, use its desktop skills directory. [TeleAgent guide](https://www.teleai.com.cn/doc/g4IDAN61hle8nzWWHUcy/G4gV2AU3BxuRZ0KUkOYn)
+- **Manual installation:** Unzip the skill into your assistant's skills directory so it contains `echoquill/SKILL.md`. For audio, run `python -m pip install faster-whisper==1.2.1 av==15.1.0` in the Python environment your assistant uses. For TeleAgent, use its desktop skills directory. [TeleAgent guide](https://www.teleai.com.cn/doc/g4IDAN61hle8nzWWHUcy/G4gV2AU3BxuRZ0KUkOYn)
 
 ## Usage
 
@@ -115,6 +116,10 @@ To start with your own transcript, save it as `transcript.txt` and run the follo
 ```sh
 python -X utf8 .agents/skills/echoquill/scripts/prepare.py transcript.txt runs/my-meeting/source.json
 ```
+
+## Recheck critical speech
+
+Audio preparation keeps word timestamps and confidence from the first pass. It sends uncertain segments near amounts, dates, negations, names or specified terms to a stronger local model, up to 90 seconds of audio per recording by default. Set `--second-model` to a local model directory for offline use, repeat `--term` for names or jargon, or use `--no-second-pass`. The transcript retains both readings and the notes link disagreements to their source. [Two recordings and observed differences](examples/adaptive-asr/README.md)
 
 ## Follow a meeting decision
 

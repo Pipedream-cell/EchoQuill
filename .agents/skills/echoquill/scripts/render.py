@@ -183,12 +183,26 @@ def render(ledger, draft, media_url=None):
         body[0] = f"# {mode_name}"
     if withheld:
         body.extend([f"有 {withheld} 项待核，详见[逐事实证据核验]({AUDIT})。", ""])
+    differences = [citation(row) for row in segments.values()
+                   if row.get("second_pass", {}).get("status") == "disagree"]
+    if differences:
+        body.extend(["## 复识有差异，建议回听", "", "、".join(differences), ""])
     review = []
     for key, row in segments.items():
         audit.extend([f'<a id="{key}"></a>', f"### {key} · {locate(row)}" if row["start"] is not None else f"### {key}",
                       "", f'原转写　{row["raw"]}', ""])
         if media_url and row["start"] is not None:
             audit.extend([f'[回听这一段]({media_url}#t={row["start"]},{row["end"]})', ""])
+        second = row.get("second_pass")
+        if second:
+            statuses = {"agree": "两次一致", "disagree": "两次有差异，请回听", "empty": "未识别到文本",
+                        "unavailable": "模型不可用", "no_model": "未配置更强模型",
+                        "over_budget": "超出本次复识时长", "failed": "片段复识失败"}
+            model = ledger["origin"]["second_pass"]["model"] or "未配置"
+            audit.extend([f'局部复识（{model}） · {statuses[second["status"]]} · '
+                          + "、".join(second["reasons"]), ""])
+            if second.get("text"):
+                audit.extend([f'复识候选　{second["text"]}', ""])
         amended = row["raw"]
         for start, stop, before, after, why in sorted(edits[key], reverse=True):
             if after:
