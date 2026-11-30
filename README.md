@@ -6,33 +6,7 @@
 
 ---
 
-## 版本演进
-
-当前快照 **v5.0 · 跨会议记忆与任务追踪**。各标签保留对应源码与可安装的 Skill 包。
-
-| 版本 | 改动方向 | 相对上一版的变化 | 样例表现与限制 |
-|---|---|---|---|
-| [v1.0](https://github.com/Pipedream-cell/EchoQuill/tree/v1.0) | 逐事实验证 | 原版只核对引文位置。本版分别复核结论、负责人、期限等字段，记录四类判定，暂缓发布未通过的条目。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/c30dcb3e4bfafd2146f1200f5cd0be25c85778aa...v1.0) | “周五交最终版本”在明确指令样例中可纠正为“周五交初稿”。自由表述仍依赖宿主审阅。 |
-| [v2.0](https://github.com/Pipedream-cell/EchoQuill/tree/v2.0) | 决策状态与时间线 | 在 v1.0 的事实复核上增加决策事件，按原文位置重放提议、分歧、批准、撤回和取代。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v1.0...v2.0) | 预算样例只在现状中显示获批的 9 万元，先前的 10 万元提议和 8 万元建议保留在时间线。 |
-| [v3.0](https://github.com/Pipedream-cell/EchoQuill/tree/v3.0) | 自动双模型复识 | 从 v2.0 的单次转写改为保存逐词概率和时间，遇到不确定的关键内容时自动用 small 局部复识。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v2.0...v3.0) | 中文样例找回“先在一号楼试点”的“先”；双语样例中的预算主体可能丢失。底稿保留两种读法。 |
-| [v3.1](https://github.com/Pipedream-cell/EchoQuill/tree/v3.1) | 恢复单次 base 默认路径 | 相对 v3.0，默认只跑一次 base，保留逐词证据，双模型复识改为显式启用。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v3.0...v3.1) | 默认无需加载 small。普通会议可以直接生成底稿，需要比较候选读法时再启用复识。 |
-| [v3.2](https://github.com/Pipedream-cell/EchoQuill/tree/v3.2) | 任务驱动复识 | 沿用 v3.1 的默认路径。可选流程在生成草稿后，按事实重要性和识别风险选择证据窗口，同时限制音频长度和额外时间。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v3.1...v3.2) | 同一双语录音中，预算任务标出中文否定片段，清单任务没有触发。短录音中目标窗口可能超过预算。 |
-| [v4.0](https://github.com/Pipedream-cell/EchoQuill/tree/v4.0) | 说话人分离 | 在 v3.2 上加入可选的本地发言时间线。段和词可标注匿名编号、换人、重叠或归属不明，姓名由用户确认。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v3.2...v4.0) | 23.58 秒双人样例在给定人数时分出 2 人、8 个区间；自动估计只分出 1 人，首次打断的 0.65 秒重叠漏检。 |
-| [v5.0](https://github.com/Pipedream-cell/EchoQuill/tree/v5.0) | 跨会议记忆与任务追踪 | 从单场纪要扩展到项目级 SQLite 历史，保存已复核的任务、进度、决策变更及其引文。 [代码对比](https://github.com/Pipedream-cell/EchoQuill/compare/v4.0...v5.0) | 三场模拟会议中可以区分任务已完成、进行中和进度未知，也能回查 8 万元预算取代 10 万元预算的两次会议证据。 |
-
-### v3.0、v3.1 与 v3.2 实测
-
-同一台 CPU，使用一段 21.48 秒中文会议和一段 23.58 秒双语会议，配四份固定任务草稿。每个版本跑三轮。表中耗时为每轮处理两段录音的总耗时中位数，包含命令启动、模型加载和底稿读写；v3.2 还包含四次任务筛选。宿主写草稿和人工回听耗时另计。
-
-| 运行方式 | 每轮进入预算判断 | 每轮实际重听 | 耗时中位数 |
-|---|---:|---:|---:|
-| v3.0 自动双模型 | 4 段 | 4 段 | 25.67 秒 |
-| v3.1 单次 base | 0 段 | 0 段 | 5.35 秒 |
-| v3.2 开启任务驱动，使用默认预算 | 3 段 | 0 段 | 5.35 秒 |
-
-三版的首轮文本相同。v3.0 的候选恢复了“先在一号楼试点”，也把一处预算待确认听成“No, no, no, no.”。v3.2 的三个目标窗口均超过录音时长 5% 的上限，留下回听提示。两份短录音只能说明这些样例的耗时与选段表现。[逐轮数据](examples/asr-version-comparison/summary.csv) · [各段原文与候选](examples/asr-version-comparison/evidence.csv)
-
-## TL;DR
+## What EchoQuill does
 
 Give EchoQuill a recording, subtitles, or a transcript and tell it who will read the result. You get meeting minutes, study notes, or a short brief. Each key point links back to the original wording so you can check what was said.
 
@@ -50,6 +24,30 @@ Subtitles or plain text ─────┴→ Your AI assistant → Notes and so
 > **Still open:** The budget could be 15,000 or 50,000. Finance needs to confirm it.
 
 These are the results from the [two-voice demo](examples/team-review/team-review.wav). Follow the timestamps in the [English minutes](examples/team-review/notes/minutes.en.md) to see exactly where each detail came from. In a separate scheduling example, the agenda confirms that a term transcribed as “typesetting system” should read “scheduling system.” [See the correction and its evidence](examples/%E4%B8%BB%E7%AE%A1%E7%AE%80%E6%8A%A5/%E6%A0%B8%E5%AF%B9%E8%AE%B0%E5%BD%95.md#S0004)
+
+## What changed in each release
+
+| Release | What changed from the previous version | Result on the published example |
+|---|---|---|
+| [v1.0](https://github.com/Pipedream-cell/EchoQuill/compare/c30dcb3...v1.0) | Earlier versions checked that a quotation existed. v1.0 also checks what it supports about each action. | The Friday hand-in test checks three fields. The owner and deadline are supported; the deliverable changes from “final version” to “first draft.” [Verification test](tests/test_verification.py) |
+| [v2.0](https://github.com/Pipedream-cell/EchoQuill/compare/v1.0...v2.0) | Decision timelines preserve proposals and revisions alongside the final outcome. | Four budget remarks produce one approved amount, ¥90,000. The earlier ¥100,000 and ¥80,000 figures remain in the timeline. [Budget example](examples/budget-timeline/) |
+| [v3.0](https://github.com/Pipedream-cell/EchoQuill/compare/v2.0...v3.0) | A second speech model automatically rechecks uncertain passages and saves both readings. | It rechecked four passages per round. It recovered “first” in the Building 1 pilot decision, but heard a bilingual budget remark as “No, no, no, no.” [Passage comparisons](examples/asr-version-comparison/evidence.csv) |
+| [v3.1](https://github.com/Pipedream-cell/EchoQuill/compare/v3.0...v3.1) | A single base-model pass became the default again. Word timestamps and confidence scores stayed available, with a second pass on request. | On the same two clips, default processing time fell from 25.67 s to 5.35 s (median). The first-pass text was identical. [Timing data](examples/asr-version-comparison/summary.csv) |
+| [v3.2](https://github.com/Pipedream-cell/EchoQuill/compare/v3.1...v3.2) | Optional review uses the draft to choose passages where a recognition error could change the answer. | Four draft tasks selected three passages per round, compared with zero on the v3.1 default. All three exceeded the audio budget and were flagged for listening. [Selected passages](examples/asr-version-comparison/evidence.csv) |
+| [v4.0](https://github.com/Pipedream-cell/EchoQuill/compare/v3.2...v4.0) | An optional speaker timeline shows who spoke when, using anonymous labels until a user confirms names. | On a 23.58 s two-voice clip, automatic counting found one speaker. Supplying the known count found two speakers across eight intervals. The first 0.65 s overlap was missed. [Speaker test](examples/speakers/) |
+| [v5.0](https://github.com/Pipedream-cell/EchoQuill/compare/v4.0...v5.0) | A local project database links tasks and decision changes across meetings. | Across three fictional meetings, three assignments ended in three distinct states: completed, in progress, and unknown. Two decision changes link back to both the old and new evidence. [Project history](examples/project-memory/) |
+
+### Speech recognition timing on the same recordings
+
+Each round processed a 21.48 s Mandarin clip and a 23.58 s bilingual clip on the same CPU. Times include startup, model loading, and file I/O. The v3.2 run also evaluated four fixed drafts. Draft writing and human listening time are excluded.
+
+| Configuration | Passages selected / rechecked per round | Round 1 | Round 2 | Round 3 | Median |
+|---|---:|---:|---:|---:|---:|
+| v3.0, automatic second pass | 4 / 4 | 28.385 s | 24.912 s | 25.665 s | 25.665 s |
+| v3.1, default single pass | 0 / 0 | 6.508 s | 5.350 s | 5.154 s | 5.350 s |
+| v3.2, task-driven review enabled | 3 / 0 | 6.019 s | 5.350 s | 5.313 s | 5.350 s |
+
+On these short clips, every passage selected by v3.2 exceeded its default limit of 5% of recording length. The equal medians therefore compare the cost of screening passages with the single-pass baseline. They do not measure how long a completed v3.2 second pass takes. [Raw timings](examples/asr-version-comparison/summary.csv) · [Candidate readings](examples/asr-version-comparison/evidence.csv)
 
 ## Try it with subtitles first
 
@@ -143,7 +141,7 @@ Start audio preparation with `--task-ready`. After writing the requested documen
 
 ## Identify speaker turns
 
-For multi-speaker recordings, add `--diarize segmentation.onnx embedding.onnx` to audio preparation. Supply `--num-speakers 2` when the number is known. The source log includes anonymous speaker turns and times, including speech absent from the transcript. After the user identifies a voice, save a confirmed name with `speakers.py`. [Local models and commands](.agents/skills/echoquill/references/runtime.md#说话人分离与姓名确认) · [Two-voice recording and measured results](examples/speakers/README.md)
+For multi-speaker recordings, add `--diarize segmentation.onnx embedding.onnx` to audio preparation. Supply `--num-speakers 2` when the number is known. The source log includes anonymous speaker turns and times, including speech absent from the transcript. After the user identifies a voice, save a confirmed name with `speakers.py`. [Local models and commands](.agents/skills/echoquill/references/runtime.md#%E8%AF%B4%E8%AF%9D%E4%BA%BA%E5%88%86%E7%A6%BB%E4%B8%8E%E5%A7%93%E5%90%8D%E7%A1%AE%E8%AE%A4) · [Two-voice recording and measured results](examples/speakers/README.md)
 
 ## Track a project across meetings
 
@@ -151,7 +149,7 @@ Archive reviewed meetings into a project-local SQLite file. Query assignments by
 
 ## Follow a meeting decision
 
-The [budget example](examples/budget-timeline/budget.srt) follows a proposal of ¥100,000, a revision to ¥80,000, a competing minimum of ¥90,000 and the final approval. The [minutes](examples/budget-timeline/notes/会议纪要.md) show the approved amount. The [timeline](examples/budget-timeline/notes/核对记录.md#timeline-D1) preserves all four remarks with timestamps. Replay the reviewed draft from the repository root:
+The [budget example](examples/budget-timeline/budget.srt) follows a proposal of ¥100,000, a revision to ¥80,000, a competing minimum of ¥90,000 and the final approval. The [minutes](examples/budget-timeline/notes/%E4%BC%9A%E8%AE%AE%E7%BA%AA%E8%A6%81.md) show the approved amount. The [timeline](examples/budget-timeline/notes/%E6%A0%B8%E5%AF%B9%E8%AE%B0%E5%BD%95.md#timeline-D1) preserves all four remarks with timestamps. Replay the reviewed draft from the repository root:
 
 ```sh
 python -X utf8 .agents/skills/echoquill/scripts/render.py examples/budget-timeline/source.json examples/budget-timeline/draft.json runs/budget
