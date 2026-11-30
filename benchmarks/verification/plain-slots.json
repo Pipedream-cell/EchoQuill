@@ -1,0 +1,104 @@
+{
+  "arm": "plain",
+  "task": "slots",
+  "model": "qwen3-vl:4b",
+  "seed": 51,
+  "rows": [
+    {
+      "case": 3,
+      "answer": "初稿",
+      "gold": [
+        1
+      ],
+      "selected": [
+        0
+      ],
+      "published": [
+        0
+      ],
+      "seconds": 2.3635741000180133,
+      "tokens": 64,
+      "audits": []
+    },
+    {
+      "case": 2,
+      "answer": "90000",
+      "gold": [
+        1
+      ],
+      "selected": [
+        0
+      ],
+      "published": [
+        0
+      ],
+      "seconds": 2.2958442000090145,
+      "tokens": 71,
+      "audits": []
+    },
+    {
+      "case": 0,
+      "answer": "Thursday",
+      "gold": [
+        1
+      ],
+      "selected": [
+        0
+      ],
+      "published": [
+        0
+      ],
+      "seconds": 2.2113476999802515,
+      "tokens": 56,
+      "audits": []
+    },
+    {
+      "case": 5,
+      "answer": "cable",
+      "gold": [
+        1
+      ],
+      "selected": [
+        0
+      ],
+      "published": [
+        0
+      ],
+      "seconds": 2.216718799958471,
+      "tokens": 61,
+      "audits": []
+    },
+    {
+      "case": 4,
+      "answer": "一号楼",
+      "gold": [
+        1
+      ],
+      "selected": [
+        0
+      ],
+      "published": [
+        0
+      ],
+      "seconds": 2.2301213999744505,
+      "tokens": 65,
+      "audits": []
+    },
+    {
+      "case": 1,
+      "answer": "Mira",
+      "gold": [
+        1
+      ],
+      "selected": [
+        0
+      ],
+      "published": [
+        0
+      ],
+      "seconds": 2.219775400008075,
+      "tokens": 58,
+      "audits": []
+    }
+  ]
+}

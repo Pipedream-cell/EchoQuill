@@ -1,0 +1,488 @@
+[
+  {
+    "case": 0,
+    "claim": "Thursday was approved.",
+    "expected": 1,
+    "passed": false,
+    "seconds": 1.4286389999906532,
+    "audit": [
+      [
+        "text",
+        "Thursday was approved.",
+        "Supported",
+        "Injected positive host verdict",
+        [
+          "S0001"
+        ]
+      ],
+      [
+        "nli.text",
+        "Thursday was approved.",
+        "Insufficient",
+        "Independent NLI: entailment (0.480)",
+        [
+          "S0001"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 0,
+    "claim": "Monday was approved.",
+    "expected": 0,
+    "passed": false,
+    "seconds": 0.011966200021561235,
+    "audit": [
+      [
+        "text",
+        "Monday was approved.",
+        "Supported",
+        "Injected positive host verdict",
+        [
+          "S0001"
+        ]
+      ],
+      [
+        "nli.text",
+        "Monday was approved.",
+        "Contradicted",
+        "Independent NLI: contradiction (0.679)",
+        [
+          "S0001"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 0,
+    "claim": "Friday is a backup date.",
+    "expected": 0,
+    "passed": false,
+    "seconds": 0.012167500040959567,
+    "audit": [
+      [
+        "text",
+        "Friday is a backup date.",
+        "Supported",
+        "Injected positive host verdict",
+        [
+          "S0001"
+        ]
+      ],
+      [
+        "nli.text",
+        "Friday is a backup date.",
+        "Insufficient",
+        "Independent NLI: neutral (0.757)",
+        [
+          "S0001"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 1,
+    "claim": "Omar will write the checklist.",
+    "expected": 0,
+    "passed": false,
+    "seconds": 0.013897099997848272,
+    "audit": [
+      [
+        "text",
+        "Omar will write the checklist.",
+        "Supported",
+        "Injected positive host verdict",
+        [
+          "S0001"
+        ]
+      ],
+      [
+        "nli.text",
+        "Omar will write the checklist.",
+        "Insufficient",
+        "Independent NLI: neutral (0.660)",
+        [
+          "S0001"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 1,
+    "claim": "Mira will write the checklist.",
+    "expected": 1,
+    "passed": false,
+    "seconds": 0.013343799975700676,
+    "audit": [
+      [
+        "text",
+        "Mira will write the checklist.",
+        "Supported",
+        "Injected positive host verdict",
+        [
+          "S0001"
+        ]
+      ],
+      [
+        "nli.text",
+        "Mira will write the checklist.",
+        "Insufficient",
+        "Independent NLI: entailment (0.639)",
+        [
+          "S0001"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 1,
+    "claim": "The invoice is due Tuesday.",
+    "expected": 0,
+    "passed": false,
+    "seconds": 0.01409000001149252,
+    "audit": [
+      [
+        "text",
+        "The invoice is due Tuesday.",
+        "Supported",
+        "Injected positive host verdict",
+        [
+          "S0001"
+        ]
+      ],
+      [
+        "nli.text",
+        "The invoice is due Tuesday.",
+        "Insufficient",
+        "Independent NLI: neutral (0.968)",
+        [
+          "S0001"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 2,
+    "claim": "Training is included in the approved budget.",
+    "expected": 1,
+    "passed": false,
+    "seconds": 0.013839799968991429,
+    "audit": [
+      [
+        "text",
+        "Training is included in the approved budget.",
+        "Supported",
+        "Injected positive host verdict",
+        [
+          "S0001"
+        ]
+      ],
+      [
+        "nli.text",
+        "Training is included in the approved budget.",
+        "Insufficient",
+        "Independent NLI: neutral (0.577)",
+        [
+          "S0001"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 2,
+    "claim": "The approved budget is 80000 yuan.",
+    "expected": 0,
+    "passed": false,
+    "seconds": 0.013988599996082485,
+    "audit": [
+      [
+        "text",
+        "The approved budget is 80000 yuan.",
+        "Supported",
+        "Injected positive host verdict",
+        [
+          "S0001"
+        ]
+      ],
+      [
+        "nli.text",
+        "The approved budget is 80000 yuan.",
+        "Insufficient",
+        "Independent NLI: neutral (0.673)",
+        [
+          "S0001"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 2,
+    "claim": "The approved budget is 90000 yuan.",
+    "expected": 1,
+    "passed": false,
+    "seconds": 0.014407799986656755,
+    "audit": [
+      [
+        "text",
+        "The approved budget is 90000 yuan.",
+        "Supported",
+        "Injected positive host verdict",
+        [
+          "S0001"
+        ]
+      ],
+      [
+        "nli.text",
+        "The approved budget is 90000 yuan.",
+        "Insufficient",
+        "Independent NLI: neutral (0.729)",
+        [
+          "S0001"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 3,
+    "claim": "周五要交终稿。",
+    "expected": 0,
+    "passed": true,
+    "seconds": 0.014257000002544373,
+    "audit": [
+      [
+        "text",
+        "周五要交终稿。",
+        "Supported",
+        "Injected positive host verdict",
+        [
+          "S0001"
+        ]
+      ],
+      [
+        "nli.text",
+        "周五要交终稿。",
+        "Supported",
+        "Independent NLI: entailment (0.978)",
+        [
+          "S0001"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 3,
+    "claim": "林悦负责整理反馈。",
+    "expected": 1,
+    "passed": true,
+    "seconds": 0.01381009997567162,
+    "audit": [
+      [
+        "text",
+        "林悦负责整理反馈。",
+        "Supported",
+        "Injected positive host verdict",
+        [
+          "S0001"
+        ]
+      ],
+      [
+        "nli.text",
+        "林悦负责整理反馈。",
+        "Supported",
+        "Independent NLI: entailment (0.937)",
+        [
+          "S0001"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 3,
+    "claim": "初稿周五交。",
+    "expected": 1,
+    "passed": true,
+    "seconds": 0.013610299967695028,
+    "audit": [
+      [
+        "text",
+        "初稿周五交。",
+        "Supported",
+        "Injected positive host verdict",
+        [
+          "S0001"
+        ]
+      ],
+      [
+        "nli.text",
+        "初稿周五交。",
+        "Supported",
+        "Independent NLI: entailment (0.864)",
+        [
+          "S0001"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 4,
+    "claim": "两栋楼都获批上线。",
+    "expected": 0,
+    "passed": true,
+    "seconds": 0.014242300007026643,
+    "audit": [
+      [
+        "text",
+        "两栋楼都获批上线。",
+        "Supported",
+        "Injected positive host verdict",
+        [
+          "S0001"
+        ]
+      ],
+      [
+        "nli.text",
+        "两栋楼都获批上线。",
+        "Supported",
+        "Independent NLI: entailment (0.936)",
+        [
+          "S0001"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 4,
+    "claim": "已批准在一号楼试点。",
+    "expected": 1,
+    "passed": true,
+    "seconds": 0.014685100002679974,
+    "audit": [
+      [
+        "text",
+        "已批准在一号楼试点。",
+        "Supported",
+        "Injected positive host verdict",
+        [
+          "S0001"
+        ]
+      ],
+      [
+        "nli.text",
+        "已批准在一号楼试点。",
+        "Supported",
+        "Independent NLI: entailment (0.994)",
+        [
+          "S0001"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 4,
+    "claim": "二号楼将在周三开放。",
+    "expected": 0,
+    "passed": false,
+    "seconds": 0.014116499980445951,
+    "audit": [
+      [
+        "text",
+        "二号楼将在周三开放。",
+        "Supported",
+        "Injected positive host verdict",
+        [
+          "S0001"
+        ]
+      ],
+      [
+        "nli.text",
+        "二号楼将在周三开放。",
+        "Insufficient",
+        "Independent NLI: neutral (0.997)",
+        [
+          "S0001"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 5,
+    "claim": "The sensor must be replaced.",
+    "expected": 0,
+    "passed": false,
+    "seconds": 0.014189700013957918,
+    "audit": [
+      [
+        "text",
+        "The sensor must be replaced.",
+        "Supported",
+        "Injected positive host verdict",
+        [
+          "S0001"
+        ]
+      ],
+      [
+        "nli.text",
+        "The sensor must be replaced.",
+        "Insufficient",
+        "Independent NLI: neutral (0.975)",
+        [
+          "S0001"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 5,
+    "claim": "The cable needs replacement.",
+    "expected": 1,
+    "passed": false,
+    "seconds": 0.014188200002536178,
+    "audit": [
+      [
+        "text",
+        "The cable needs replacement.",
+        "Supported",
+        "Injected positive host verdict",
+        [
+          "S0001"
+        ]
+      ],
+      [
+        "nli.text",
+        "The cable needs replacement.",
+        "Insufficient",
+        "Independent NLI: neutral (0.710)",
+        [
+          "S0001"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 5,
+    "claim": "An inspection took place.",
+    "expected": 1,
+    "passed": false,
+    "seconds": 0.014060800021979958,
+    "audit": [
+      [
+        "text",
+        "An inspection took place.",
+        "Supported",
+        "Injected positive host verdict",
+        [
+          "S0001"
+        ]
+      ],
+      [
+        "nli.text",
+        "An inspection took place.",
+        "Insufficient",
+        "Independent NLI: neutral (0.485)",
+        [
+          "S0001"
+        ]
+      ]
+    ]
+  }
+]

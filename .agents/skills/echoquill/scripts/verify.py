@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 
@@ -86,7 +87,7 @@ def explicit_assignment(ledger, draft, item):
     return result if accepted else None, facts
 
 
-def verify(ledger, draft, item):
+def review_item(ledger, draft, item):
     automatic = None if any(k in item for k in ("track_id", "progress", "replaces")) else explicit_assignment(ledger, draft, item)
     if automatic is not None:
         return automatic
@@ -114,6 +115,15 @@ def verify(ledger, draft, item):
             findings.append((field, item[field], "Insufficient", "逐项复核未完整覆盖字段", []))
             accepted = False
     return item if accepted else None, findings
+
+
+def verify(ledger, draft, item):
+    accepted, findings = review_item(ledger, draft, item)
+    directory = os.environ.get("ECHOQUILL_NLI_MODEL")
+    if accepted is not None and directory:
+        from nli import gate
+        return gate(directory, ledger, accepted, findings)
+    return accepted, findings
 
 
 def main():

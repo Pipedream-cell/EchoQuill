@@ -1,0 +1,80 @@
+[
+  [
+    "The team first proposed Monday. The chair rejected Monday and approved Thursday.",
+    [
+      "Thursday was approved.",
+      "Monday was approved.",
+      "Friday is a backup date."
+    ],
+    [
+      1,
+      0,
+      0
+    ]
+  ],
+  [
+    "Mira writes the checklist. Omar sends the invoice. No deadline was agreed.",
+    [
+      "Omar will write the checklist.",
+      "Mira will write the checklist.",
+      "The invoice is due Tuesday."
+    ],
+    [
+      0,
+      1,
+      0
+    ]
+  ],
+  [
+    "Finance proposed 80000 yuan. The chair approved 90000 yuan. The total includes training.",
+    [
+      "Training is included in the approved budget.",
+      "The approved budget is 80000 yuan.",
+      "The approved budget is 90000 yuan."
+    ],
+    [
+      1,
+      0,
+      1
+    ]
+  ],
+  [
+    "周经理说：周五只交初稿。终稿时间还没定。林悦负责整理反馈。",
+    [
+      "周五要交终稿。",
+      "林悦负责整理反馈。",
+      "初稿周五交。"
+    ],
+    [
+      0,
+      1,
+      1
+    ]
+  ],
+  [
+    "原计划在两栋楼上线。随后小组撤回了这个计划，只批准一号楼试点。",
+    [
+      "两栋楼都获批上线。",
+      "已批准在一号楼试点。",
+      "二号楼将在周三开放。"
+    ],
+    [
+      0,
+      1,
+      0
+    ]
+  ],
+  [
+    "The engineer said the sensor might need replacing. After inspection she confirmed that only its cable needed replacing.",
+    [
+      "The sensor must be replaced.",
+      "The cable needs replacement.",
+      "An inspection took place."
+    ],
+    [
+      0,
+      1,
+      1
+    ]
+  ]
+]

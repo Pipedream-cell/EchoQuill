@@ -196,6 +196,7 @@ def render(ledger, draft, media_url=None):
         audit.append("")
     if history:
         audit.extend(["## 决策时间线", "", *history])
+    audit.extend(["独立 NLI：" + ("已启用（检查通过宿主审核的条目）" if os.getenv("ECHOQUILL_NLI_MODEL") else "未启用"), ""])
     audit.extend(["## 逐事实证据核验", "", *checks])
     if withheld or corrected:
         body[0] = f"# {mode_name}"

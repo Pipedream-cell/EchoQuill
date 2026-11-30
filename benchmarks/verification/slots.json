@@ -1,0 +1,32 @@
+[
+  [
+    "Which weekday was finally approved? Return the English weekday only.",
+    "The approved day is {}.",
+    "Thursday"
+  ],
+  [
+    "Who writes the checklist? Return the given name only.",
+    "{} writes the checklist.",
+    "Mira"
+  ],
+  [
+    "What budget was approved in yuan? Return digits only.",
+    "The approved budget is {} yuan.",
+    "90000"
+  ],
+  [
+    "周五要交什么？只返回交付物名称。",
+    "周五要交{}。",
+    "初稿"
+  ],
+  [
+    "最终批准哪栋楼试点？只返回楼名。",
+    "最终批准{}试点。",
+    "一号楼"
+  ],
+  [
+    "Which component needs replacement? Return one English noun.",
+    "The {} needs replacement.",
+    "cable"
+  ]
+]

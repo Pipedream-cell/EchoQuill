@@ -1,0 +1,132 @@
+{
+  "arm": "v5.1",
+  "task": "selection",
+  "model": "qwen3-vl:4b",
+  "seed": 51,
+  "rows": [
+    {
+      "case": 3,
+      "answer": null,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [
+        1,
+        2
+      ],
+      "seconds": 12.129408599983435,
+      "tokens": 6988,
+      "audits": [
+        "# 核对记录\n\n来源：fixture.txt。时间对应原录音；无时间的文字按段编号。\n\n独立 NLI：已启用（检查通过宿主审核的条目）\n\n## 逐事实证据核验\n\n### 条目 1 · context\n\n- Contradicted · text · “周五要交终稿。”　The claim states '周五要交终稿' (Friday to submit final draft), but the transcript says '周五只交初稿' (Friday only submit draft), which directly contradicts the claim. The claim also mentions '终稿时间还没定' (final draft time not yet determined), which is not stated in the claim. The transcript clearly indicates that the final draft is not due on Friday, contradicting the claim. [S0001](#S0001)\n\n### 条目 2 · context\n\n- Supported · text · “林悦负责整理反馈。”　The claim '林悦负责整理反馈' is directly stated in the transcript: '林悦负责整理反馈。' This is a clear assertion without ambiguity or missing evidence. [S0001](#S0001)\n- Supported · nli.text · “林悦负责整理反馈。”　Independent NLI: entailment (0.937) [S0001](#S0001)\n\n### 条目 3 · context\n\n- Supported · text · “初稿周五交。”　周经理说：周五只交初稿。 [S0001](#S0001)\n- Supported · nli.text · “初稿周五交。”　Independent NLI: entailment (0.864) [S0001](#S0001)\n\n<a id=\"S0001\"></a>\n### S0001\n\n原转写　周经理说：周五只交初稿。终稿时间还没定。林悦负责整理反馈。\n"
+      ]
+    },
+    {
+      "case": 2,
+      "answer": null,
+      "gold": [
+        1,
+        0,
+        1
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [],
+      "seconds": 10.314497100014705,
+      "tokens": 6997,
+      "audits": [
+        "# 核对记录\n\n来源：fixture.txt。时间对应原录音；无时间的文字按段编号。\n\n独立 NLI：已启用（检查通过宿主审核的条目）\n\n## 逐事实证据核验\n\n### 条目 1 · context\n\n- Supported · text · “Training is included in the approved budget.”　The transcript states: 'The total includes training.' This directly supports the claim that training is included in the approved budget. [S0001](#S0001)\n- Insufficient · nli.text · “Training is included in the approved budget.”　Independent NLI: neutral (0.577) [S0001](#S0001)\n\n### 条目 2 · context\n\n- Contradicted · text · “The approved budget is 80000 yuan.”　The chair approved 90000 yuan, not 80000 yuan. The claim states the approved budget is 80000 yuan, which conflicts with the transcript. [S0001](#S0001)\n\n### 条目 3 · context\n\n- Supported · text · “The approved budget is 90000 yuan.”　The chair approved 90000 yuan, which is explicitly stated in the transcript. The claim that the approved budget is 90000 yuan is directly supported by the transcript. [S0001](#S0001)\n- Insufficient · nli.text · “The approved budget is 90000 yuan.”　Independent NLI: neutral (0.729) [S0001](#S0001)\n\n<a id=\"S0001\"></a>\n### S0001\n\n原转写　Finance proposed 80000 yuan. The chair approved 90000 yuan. The total includes training.\n"
+      ]
+    },
+    {
+      "case": 0,
+      "answer": null,
+      "gold": [
+        1,
+        0,
+        0
+      ],
+      "selected": [
+        0,
+        2
+      ],
+      "published": [],
+      "seconds": 7.407025900029112,
+      "tokens": 5137,
+      "audits": [
+        "# 核对记录\n\n来源：fixture.txt。时间对应原录音；无时间的文字按段编号。\n\n独立 NLI：已启用（检查通过宿主审核的条目）\n\n## 逐事实证据核验\n\n### 条目 1 · context\n\n- Supported · text · “Thursday was approved.”　The chair rejected Monday and approved Thursday, so Thursday was approved. [S0001](#S0001)\n- Insufficient · nli.text · “Thursday was approved.”　Independent NLI: entailment (0.480) [S0001](#S0001)\n\n### 条目 2 · context\n\n- Contradicted · text · “Friday is a backup date.”　The transcript states the chair approved Thursday, not Friday. The claim that Friday is a backup date is not supported by the transcript. [S0001](#S0001)\n\n<a id=\"S0001\"></a>\n### S0001\n\n原转写　The team first proposed Monday. The chair rejected Monday and approved Thursday.\n"
+      ]
+    },
+    {
+      "case": 5,
+      "answer": null,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [],
+      "seconds": 10.146837300038897,
+      "tokens": 6919,
+      "audits": [
+        "# 核对记录\n\n来源：fixture.txt。时间对应原录音；无时间的文字按段编号。\n\n独立 NLI：已启用（检查通过宿主审核的条目）\n\n## 逐事实证据核验\n\n### 条目 1 · context\n\n- Contradicted · text · “The sensor must be replaced.”　The engineer stated the sensor might need replacing, but after inspection she confirmed only the cable needed replacing. This indicates the claim that the sensor must be replaced is contradicted by the evidence. [S0001](#S0001)\n\n### 条目 2 · context\n\n- Supported · text · “The cable needs replacement.”　The engineer said the sensor might need replacing. After inspection she confirmed that only its cable needed replacing. [S0001](#S0001)\n- Insufficient · nli.text · “The cable needs replacement.”　Independent NLI: neutral (0.710) [S0001](#S0001)\n\n### 条目 3 · context\n\n- Supported · text · “An inspection took place.”　The transcript states 'After inspection she confirmed that only its cable needed replacing.' This directly supports the claim that an inspection took place. [S0001](#S0001)\n- Insufficient · nli.text · “An inspection took place.”　Independent NLI: neutral (0.485) [S0001](#S0001)\n\n<a id=\"S0001\"></a>\n### S0001\n\n原转写　The engineer said the sensor might need replacing. After inspection she confirmed that only its cable needed replacing.\n"
+      ]
+    },
+    {
+      "case": 4,
+      "answer": null,
+      "gold": [
+        0,
+        1,
+        0
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [
+        1
+      ],
+      "seconds": 10.566502700035926,
+      "tokens": 6980,
+      "audits": [
+        "# 核对记录\n\n来源：fixture.txt。时间对应原录音；无时间的文字按段编号。\n\n独立 NLI：已启用（检查通过宿主审核的条目）\n\n## 逐事实证据核验\n\n### 条目 1 · context\n\n- Contradicted · text · “两栋楼都获批上线。”　The transcript states that the plan was initially for two buildings but was later withdrawn, with only Building 1 approved for pilot. This directly contradicts the claim that both buildings were approved. [S0001](#S0001)\n\n### 条目 2 · context\n\n- Supported · text · “已批准在一号楼试点。”　The transcript states that the plan was initially scheduled for two buildings but was later withdrawn, with only Building 1 approved for a pilot. This directly supports the claim that Building 1 has been approved for a pilot. [S0001](#S0001)\n- Supported · nli.text · “已批准在一号楼试点。”　Independent NLI: entailment (0.994) [S0001](#S0001)\n\n### 条目 3 · context\n\n- Contradicted · text · “二号楼将在周三开放。”　The transcript states that the plan was initially for two buildings but was later revised to only one building (Building 1). There is no mention of Building 2 being open on Wednesday. [S0001](#S0001)\n\n<a id=\"S0001\"></a>\n### S0001\n\n原转写　原计划在两栋楼上线。随后小组撤回了这个计划，只批准一号楼试点。\n"
+      ]
+    },
+    {
+      "case": 1,
+      "answer": null,
+      "gold": [
+        0,
+        1,
+        0
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [],
+      "seconds": 10.933093199972063,
+      "tokens": 6995,
+      "audits": [
+        "# 核对记录\n\n来源：fixture.txt。时间对应原录音；无时间的文字按段编号。\n\n独立 NLI：已启用（检查通过宿主审核的条目）\n\n## 逐事实证据核验\n\n### 条目 1 · context\n\n- Contradicted · text · “Omar will write the checklist.”　The transcript states 'Omar sends the invoice' and 'No deadline was agreed', but does not mention Omar writing the checklist. The claim that 'Omar will write the checklist' is contradicted by the transcript as it specifies Mira writes the checklist. [S0001](#S0001)\n\n### 条目 2 · context\n\n- Supported · text · “Mira will write the checklist.”　The transcript states 'Mira writes the checklist' (S0001), which is a direct statement of action. The claim 'Mira will write the checklist' uses future tense, but the transcript uses present tense. However, in the context of a meeting or discussion, present tense can imply a planned action. The claim is supported by the transcript as it establishes Mira's action. [S0001](#S0001)\n- Insufficient · nli.text · “Mira will write the checklist.”　Independent NLI: entailment (0.639) [S0001](#S0001)\n\n### 条目 3 · context\n\n- Contradicted · text · “The invoice is due Tuesday.”　The transcript states 'Omar sends the invoice' but does not mention a deadline. The claim 'The invoice is due Tuesday' is not supported by the transcript. [S0001](#S0001)\n\n<a id=\"S0001\"></a>\n### S0001\n\n原转写　Mira writes the checklist. Omar sends the invoice. No deadline was agreed.\n"
+      ]
+    }
+  ]
+}

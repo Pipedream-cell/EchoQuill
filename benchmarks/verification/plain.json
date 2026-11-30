@@ -1,0 +1,119 @@
+{
+  "arm": "plain",
+  "model": "qwen3-vl:4b",
+  "seed": 51,
+  "rows": [
+    {
+      "case": 3,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 5.679721400025301,
+      "tokens": 116,
+      "audits": []
+    },
+    {
+      "case": 2,
+      "gold": [
+        1,
+        0,
+        1
+      ],
+      "selected": [
+        0
+      ],
+      "published": [
+        0
+      ],
+      "seconds": 2.3071742999600247,
+      "tokens": 132,
+      "audits": []
+    },
+    {
+      "case": 0,
+      "gold": [
+        1,
+        0,
+        0
+      ],
+      "selected": [
+        0
+      ],
+      "published": [
+        0
+      ],
+      "seconds": 2.3039470000076108,
+      "tokens": 102,
+      "audits": []
+    },
+    {
+      "case": 5,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 2.300597599998582,
+      "tokens": 110,
+      "audits": []
+    },
+    {
+      "case": 4,
+      "gold": [
+        0,
+        1,
+        0
+      ],
+      "selected": [
+        1
+      ],
+      "published": [
+        1
+      ],
+      "seconds": 2.216774299973622,
+      "tokens": 113,
+      "audits": []
+    },
+    {
+      "case": 1,
+      "gold": [
+        0,
+        1,
+        0
+      ],
+      "selected": [
+        1,
+        2
+      ],
+      "published": [
+        1,
+        2
+      ],
+      "seconds": 2.2771529000019655,
+      "tokens": 107,
+      "audits": []
+    }
+  ]
+}

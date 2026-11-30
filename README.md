@@ -8,13 +8,13 @@
 
 An evidence-grounded Agent Skill for meeting minutes, study notes, and decision tracking.
 
-[![Version](https://img.shields.io/badge/version-v5.0-327d85)](https://github.com/Pipedream-cell/EchoQuill/tree/v5.0)
+[![Version](https://img.shields.io/badge/version-v5.1-327d85)](https://github.com/Pipedream-cell/EchoQuill/tree/v5.1)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-327d85)
 ![Agent Skill](https://img.shields.io/badge/Agent-Skill-327d85)
 ![Local ASR](https://img.shields.io/badge/ASR-local-327d85)
 ![SQLite Optional](https://img.shields.io/badge/SQLite-optional-327d85)
 
-[Download Skill](https://raw.githubusercontent.com/Pipedream-cell/EchoQuill/v5.0/dist/echoquill.zip) · [Quick Start](#quick-start) · [Examples](#examples) · [Architecture](#architecture) · [Evaluation](#evaluation)
+[Download Skill](https://raw.githubusercontent.com/Pipedream-cell/EchoQuill/v5.1/dist/echoquill.zip) · [Quick Start](#quick-start) · [Examples](#examples) · [Architecture](#architecture) · [Evaluation](#evaluation)
 
 </div>
 
@@ -79,7 +79,7 @@ The installer targets `~/.codex/skills/echoquill` by default (or the skills dire
 | Skip audio dependencies | `-TextOnly` | `--text-only` |
 | Custom skill directory | `-SkillsDir "D:\MyAssistant\skills"` | `--skills-dir "/path/to/skills"` |
 
-Alternatively, [download the v5.0 ZIP](https://raw.githubusercontent.com/Pipedream-cell/EchoQuill/v5.0/dist/echoquill.zip) and extract it into your assistant's skill directory, with `SKILL.md` inside the `echoquill` folder. For manual audio setup, install the pinned dependencies in the Python environment used by your assistant:
+Alternatively, [download the v5.1 ZIP](https://raw.githubusercontent.com/Pipedream-cell/EchoQuill/v5.1/dist/echoquill.zip) and extract it into your assistant's skill directory, with `SKILL.md` inside the `echoquill` folder. For manual audio setup, install the pinned dependencies in the Python environment used by your assistant:
 
 ```bash
 python -m pip install faster-whisper==1.2.1 av==15.1.0
@@ -150,7 +150,7 @@ The diagram describes the logical workflow, rather than a single automatic Pytho
 
 **Perception:** preserve source text, timing and recognition uncertainty; optionally review critical audio or separate speaker turns.
 
-**Semantics:** use the host assistant to judge each fact against the full source, including later corrections. Python validates the review record and its evidence before rendering. A narrow offline rule can also correct certain explicit Chinese draft/final-version submission errors. This version does **not** include an independent NLI model.
+**Semantics:** use the host assistant to judge each fact against the full source, including later corrections. Python validates the review record and its evidence before rendering. A narrow offline rule can also correct certain explicit Chinese draft/final-version submission errors. In v5.1, an optional independent multilingual NLI classifier checks accepted claims against their cited transcript segments before publication. [Model setup and limits](.agents/skills/echoquill/references/nli.md)
 
 **Decisions:** associate related events with a decision identifier, order them by evidence position, and derive the latest supported state. A discussion does not become an approval merely because it appears near the end of a meeting.
 
@@ -202,6 +202,8 @@ A task without a progress report is `UNKNOWN`, not automatically overdue, incomp
 
 ## Evaluation
 
+[Four-arm factuality benchmark: unassisted host, v1.0, v5.0 and v5.1](benchmarks/verification/)
+
 The repository publishes examples, raw timings, and known failure cases. These are targeted checks, not a comprehensive benchmark of real-world meeting accuracy.
 
 ### Speech recognition: accuracy and latency
@@ -236,7 +238,7 @@ The automatic second pass recovered the ordering of the pilot decision but produ
 | Speaker separation | Automatic counting merged two voices; a supplied count separated them into eight intervals, but missed a 0.65-second overlap. | [Test](examples/speakers/) |
 | Project memory | Three assignments have distinct progress states; two decision changes retain old and new evidence. | [Example](examples/project-memory/) |
 
-An end-to-end comparison with an unassisted LLM, including decision extraction, owner/deadline accuracy, evidence support, latency and token usage, is still needed. No aggregate improvement is claimed here.
+The factuality benchmark below the Evaluation heading covers short transcript tasks. Full-length meetings and scored free-form summaries remain future evaluation work.
 
 ## Developer Usage
 
@@ -299,7 +301,7 @@ EchoQuill/
 
 Potential next steps, not claims of completed implementation:
 
-- Evaluate an independent NLI verifier against the current host-based review.
+- Evaluate the independent verifier on longer, naturally occurring meetings.
 - Establish end-to-end baselines and test on longer, noisier and multilingual meetings.
 - Improve task-driven review budgets and measure the accuracy/latency trade-off.
 - Extend diarization evaluation to speaker-count errors and overlapping speech.

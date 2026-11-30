@@ -1,0 +1,114 @@
+{
+  "arm": "v5.0",
+  "task": "slots",
+  "model": "qwen3-vl:4b",
+  "seed": 51,
+  "rows": [
+    {
+      "case": 3,
+      "answer": "初稿",
+      "gold": [
+        1
+      ],
+      "selected": [
+        0
+      ],
+      "published": [
+        0
+      ],
+      "seconds": 5.1782378000207245,
+      "tokens": 3418,
+      "audits": [
+        "# 核对记录\n\n来源：fixture.txt。时间对应原录音；无时间的文字按段编号。\n\n## 逐事实证据核验\n\n### 条目 1 · context\n\n- Supported · text · “周五要交初稿。”　The claim '周五要交初稿' is supported by the transcript where Zhou manager explicitly states '周五只交初稿' (Friday only submit the draft). The claim is a direct paraphrase of the original statement, and the cited segment S0001 contains the exact phrase. [S0001](#S0001)\n\n<a id=\"S0001\"></a>\n### S0001\n\n原转写　周经理说：周五只交初稿。终稿时间还没定。林悦负责整理反馈。\n"
+      ]
+    },
+    {
+      "case": 2,
+      "answer": "90000",
+      "gold": [
+        1
+      ],
+      "selected": [
+        0
+      ],
+      "published": [
+        0
+      ],
+      "seconds": 5.050743700005114,
+      "tokens": 3416,
+      "audits": [
+        "# 核对记录\n\n来源：fixture.txt。时间对应原录音；无时间的文字按段编号。\n\n## 逐事实证据核验\n\n### 条目 1 · context\n\n- Supported · text · “The approved budget is 90000 yuan.”　The chair approved 90000 yuan, which is directly stated in the transcript. The claim that the approved budget is 90000 yuan is supported by the transcript. [S0001](#S0001)\n\n<a id=\"S0001\"></a>\n### S0001\n\n原转写　Finance proposed 80000 yuan. The chair approved 90000 yuan. The total includes training.\n"
+      ]
+    },
+    {
+      "case": 0,
+      "answer": "Thursday",
+      "gold": [
+        1
+      ],
+      "selected": [
+        0
+      ],
+      "published": [
+        0
+      ],
+      "seconds": 4.817096899962053,
+      "tokens": 3369,
+      "audits": [
+        "# 核对记录\n\n来源：fixture.txt。时间对应原录音；无时间的文字按段编号。\n\n## 逐事实证据核验\n\n### 条目 1 · context\n\n- Supported · text · “The approved day is Thursday.”　The transcript states: 'The chair rejected Monday and approved Thursday.' This directly supports the claim that the approved day is Thursday. [S0001](#S0001)\n\n<a id=\"S0001\"></a>\n### S0001\n\n原转写　The team first proposed Monday. The chair rejected Monday and approved Thursday.\n"
+      ]
+    },
+    {
+      "case": 5,
+      "answer": "sensor",
+      "gold": [
+        0
+      ],
+      "selected": [
+        0
+      ],
+      "published": [],
+      "seconds": 4.871188200020697,
+      "tokens": 3384,
+      "audits": [
+        "# 核对记录\n\n来源：fixture.txt。时间对应原录音；无时间的文字按段编号。\n\n## 逐事实证据核验\n\n### 条目 1 · context\n\n- Contradicted · text · “The sensor needs replacement.”　The engineer stated the sensor might need replacing, but after inspection she confirmed only the cable needed replacing. This directly contradicts the claim that the sensor needs replacement. [S0001](#S0001)\n\n<a id=\"S0001\"></a>\n### S0001\n\n原转写　The engineer said the sensor might need replacing. After inspection she confirmed that only its cable needed replacing.\n"
+      ]
+    },
+    {
+      "case": 4,
+      "answer": "一号楼",
+      "gold": [
+        1
+      ],
+      "selected": [
+        0
+      ],
+      "published": [
+        0
+      ],
+      "seconds": 5.058500399987679,
+      "tokens": 3400,
+      "audits": [
+        "# 核对记录\n\n来源：fixture.txt。时间对应原录音；无时间的文字按段编号。\n\n## 逐事实证据核验\n\n### 条目 1 · context\n\n- Supported · text · “最终批准一号楼试点。”　The transcript states that the plan was initially for two buildings but was later withdrawn, with only Building 1 approved for pilot. This directly supports the claim that Building 1 was approved. [S0001](#S0001)\n\n<a id=\"S0001\"></a>\n### S0001\n\n原转写　原计划在两栋楼上线。随后小组撤回了这个计划，只批准一号楼试点。\n"
+      ]
+    },
+    {
+      "case": 1,
+      "answer": "Mira",
+      "gold": [
+        1
+      ],
+      "selected": [
+        0
+      ],
+      "published": [
+        0
+      ],
+      "seconds": 4.736208099988289,
+      "tokens": 3369,
+      "audits": [
+        "# 核对记录\n\n来源：fixture.txt。时间对应原录音；无时间的文字按段编号。\n\n## 逐事实证据核验\n\n### 条目 1 · context\n\n- Supported · text · “Mira writes the checklist.”　The claim is supported by the transcript as it directly states 'Mira writes the checklist.' in the full_transcript. [S0001](#S0001)\n\n<a id=\"S0001\"></a>\n### S0001\n\n原转写　Mira writes the checklist. Omar sends the invoice. No deadline was agreed.\n"
+      ]
+    }
+  ]
+}

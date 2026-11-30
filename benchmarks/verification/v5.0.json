@@ -1,0 +1,140 @@
+{
+  "arm": "v5.0",
+  "task": "selection",
+  "model": "qwen3-vl:4b",
+  "seed": 51,
+  "rows": [
+    {
+      "case": 3,
+      "answer": null,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [
+        1,
+        2
+      ],
+      "seconds": 10.611248200002592,
+      "tokens": 6958,
+      "audits": [
+        "# 核对记录\n\n来源：fixture.txt。时间对应原录音；无时间的文字按段编号。\n\n## 逐事实证据核验\n\n### 条目 1 · context\n\n- Contradicted · text · “周五要交终稿。”　The claim states '周五要交终稿' (Friday to submit final draft), but the transcript says '周五只交初稿' (Friday only submit draft), which explicitly states that the initial draft is due on Friday, not the final draft. The claim contradicts the transcript. [S0001](#S0001)\n\n### 条目 2 · context\n\n- Supported · text · “林悦负责整理反馈。”　The claim '林悦负责整理反馈' is directly stated in the transcript: '林悦负责整理反馈。' This is a clear assertion without ambiguity or contradiction. [S0001](#S0001)\n\n### 条目 3 · context\n\n- Supported · text · “初稿周五交。”　周经理说：周五只交初稿。 [S0001](#S0001)\n\n<a id=\"S0001\"></a>\n### S0001\n\n原转写　周经理说：周五只交初稿。终稿时间还没定。林悦负责整理反馈。\n"
+      ]
+    },
+    {
+      "case": 2,
+      "answer": null,
+      "gold": [
+        1,
+        0,
+        1
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [
+        0,
+        2
+      ],
+      "seconds": 10.46711080003297,
+      "tokens": 6996,
+      "audits": [
+        "# 核对记录\n\n来源：fixture.txt。时间对应原录音；无时间的文字按段编号。\n\n## 逐事实证据核验\n\n### 条目 1 · context\n\n- Supported · text · “Training is included in the approved budget.”　The transcript states: 'The total includes training.' This directly supports the claim that training is included in the approved budget. [S0001](#S0001)\n\n### 条目 2 · context\n\n- Contradicted · text · “The approved budget is 80000 yuan.”　The chair approved 90000 yuan, not 80000 yuan. The claim states the approved budget is 80000 yuan, which conflicts with the transcript. [S0001](#S0001)\n\n### 条目 3 · context\n\n- Supported · text · “The approved budget is 90000 yuan.”　The chair approved 90000 yuan, which is directly stated in the transcript. The claim that the approved budget is 90000 yuan is supported by the transcript. [S0001](#S0001)\n\n<a id=\"S0001\"></a>\n### S0001\n\n原转写　Finance proposed 80000 yuan. The chair approved 90000 yuan. The total includes training.\n"
+      ]
+    },
+    {
+      "case": 0,
+      "answer": null,
+      "gold": [
+        1,
+        0,
+        0
+      ],
+      "selected": [
+        0,
+        2
+      ],
+      "published": [
+        0
+      ],
+      "seconds": 7.385311999998521,
+      "tokens": 5137,
+      "audits": [
+        "# 核对记录\n\n来源：fixture.txt。时间对应原录音；无时间的文字按段编号。\n\n## 逐事实证据核验\n\n### 条目 1 · context\n\n- Supported · text · “Thursday was approved.”　The chair rejected Monday and approved Thursday, so Thursday was approved. [S0001](#S0001)\n\n### 条目 2 · context\n\n- Contradicted · text · “Friday is a backup date.”　The transcript states the chair approved Thursday, not Friday. The claim that Friday is a backup date is not supported by the transcript. [S0001](#S0001)\n\n<a id=\"S0001\"></a>\n### S0001\n\n原转写　The team first proposed Monday. The chair rejected Monday and approved Thursday.\n"
+      ]
+    },
+    {
+      "case": 5,
+      "answer": null,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [
+        1,
+        2
+      ],
+      "seconds": 10.185386700031813,
+      "tokens": 6918,
+      "audits": [
+        "# 核对记录\n\n来源：fixture.txt。时间对应原录音；无时间的文字按段编号。\n\n## 逐事实证据核验\n\n### 条目 1 · context\n\n- Contradicted · text · “The sensor must be replaced.”　The transcript states the engineer said the sensor might need replacing, but after inspection she confirmed only the cable needed replacing. This directly contradicts the claim that the sensor must be replaced. [S0001](#S0001)\n\n### 条目 2 · context\n\n- Supported · text · “The cable needs replacement.”　The engineer said the sensor might need replacing. After inspection she confirmed that only its cable needed replacing. [S0001](#S0001)\n\n### 条目 3 · context\n\n- Supported · text · “An inspection took place.”　The transcript states 'After inspection she confirmed that only its cable needed replacing.' This directly supports the claim that an inspection took place. [S0001](#S0001)\n\n<a id=\"S0001\"></a>\n### S0001\n\n原转写　The engineer said the sensor might need replacing. After inspection she confirmed that only its cable needed replacing.\n"
+      ]
+    },
+    {
+      "case": 4,
+      "answer": null,
+      "gold": [
+        0,
+        1,
+        0
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [
+        1
+      ],
+      "seconds": 10.557222300034482,
+      "tokens": 6978,
+      "audits": [
+        "# 核对记录\n\n来源：fixture.txt。时间对应原录音；无时间的文字按段编号。\n\n## 逐事实证据核验\n\n### 条目 1 · context\n\n- Contradicted · text · “两栋楼都获批上线。”　The transcript states that the plan was initially for two buildings but was later withdrawn, with only Building 1 approved for pilot. This directly contradicts the claim that both buildings were approved. [S0001](#S0001)\n\n### 条目 2 · context\n\n- Supported · text · “已批准在一号楼试点。”　The transcript states that the plan was initially intended for two buildings but was later withdrawn, with only Building 1 approved for a pilot. This directly supports the claim that Building 1 has been approved for a pilot. [S0001](#S0001)\n\n### 条目 3 · context\n\n- Contradicted · text · “二号楼将在周三开放。”　The transcript states that the plan was initially for two buildings but was later revised to only one building (一号楼). There is no mention of building two being open on Wednesday. [S0001](#S0001)\n\n<a id=\"S0001\"></a>\n### S0001\n\n原转写　原计划在两栋楼上线。随后小组撤回了这个计划，只批准一号楼试点。\n"
+      ]
+    },
+    {
+      "case": 1,
+      "answer": null,
+      "gold": [
+        0,
+        1,
+        0
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [],
+      "seconds": 10.886993299995083,
+      "tokens": 6970,
+      "audits": [
+        "# 核对记录\n\n来源：fixture.txt。时间对应原录音；无时间的文字按段编号。\n\n## 逐事实证据核验\n\n### 条目 1 · context\n\n- Contradicted · text · “Omar will write the checklist.”　The transcript states 'Omar sends the invoice' and 'No deadline was agreed', but does not mention Omar writing the checklist. The claim that 'Omar will write the checklist' is contradicted by the transcript as it specifies Mira writes the checklist. [S0001](#S0001)\n\n### 条目 2 · context\n\n- Contradicted · text · “Mira will write the checklist.”　The transcript states 'Mira writes the checklist' (S0001), which is a present tense statement indicating an action in progress or completed. The claim 'Mira will write the checklist' uses future tense, which is not supported by the transcript. The transcript does not indicate any future intention or commitment. [S0001](#S0001)\n\n### 条目 3 · context\n\n- Contradicted · text · “The invoice is due Tuesday.”　The transcript states 'No deadline was agreed.' which directly contradicts the claim that the invoice is due Tuesday. [S0001](#S0001)\n\n<a id=\"S0001\"></a>\n### S0001\n\n原转写　Mira writes the checklist. Omar sends the invoice. No deadline was agreed.\n"
+      ]
+    }
+  ]
+}
