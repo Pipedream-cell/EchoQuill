@@ -14,7 +14,7 @@ An evidence-grounded Agent Skill for meeting minutes, study notes, and decision 
 ![Local ASR](https://img.shields.io/badge/ASR-local-327d85)
 ![SQLite Optional](https://img.shields.io/badge/SQLite-optional-327d85)
 
-[Download Skill](https://raw.githubusercontent.com/Pipedream-cell/EchoQuill/v5.2/dist/echoquill.zip) · [Quick Start](#quick-start) · [Examples](#examples) · [Architecture](#architecture) · [Evaluation](#evaluation)
+[Download Skill](https://github.com/Pipedream-cell/EchoQuill/releases/download/v5.2/echoquill.zip) · [Quick Start](#quick-start) · [Examples](#examples) · [Architecture](#architecture) · [Evaluation](#evaluation)
 
 </div>
 
@@ -79,7 +79,7 @@ The installer targets `~/.codex/skills/echoquill` by default (or the skills dire
 | Skip audio dependencies | `-TextOnly` | `--text-only` |
 | Custom skill directory | `-SkillsDir "D:\MyAssistant\skills"` | `--skills-dir "/path/to/skills"` |
 
-Alternatively, [download the v5.2 ZIP](https://raw.githubusercontent.com/Pipedream-cell/EchoQuill/v5.2/dist/echoquill.zip) and extract it into your assistant's skill directory, with `SKILL.md` inside the `echoquill` folder. For manual audio setup, install the pinned dependencies in the Python environment used by your assistant:
+Alternatively, [download the v5.2 ZIP](https://github.com/Pipedream-cell/EchoQuill/releases/download/v5.2/echoquill.zip) and extract it into your assistant's skill directory, with `SKILL.md` inside the `echoquill` folder. For manual audio setup, install the pinned dependencies in the Python environment used by your assistant:
 
 ```bash
 python -m pip install faster-whisper==1.2.1 av==15.1.0
@@ -150,7 +150,7 @@ The diagram describes the logical workflow, rather than a single automatic Pytho
 
 **Perception:** preserve source text, timing and recognition uncertainty; optionally review critical audio or separate speaker turns.
 
-**Semantics:** use the host assistant to judge each fact against the full source, including later corrections. Python validates the review record and its evidence before rendering. A narrow offline rule can also correct certain explicit Chinese draft/final-version submission errors. On main, optional local NLI flags uncertain paraphrases for review. Explicit conflicts in supported budget and assignment formats can withhold a claim. The v5.1 release uses the earlier hard gate. [Model setup and limits](.agents/skills/echoquill/references/nli.md)
+**Semantics:** use the host assistant to judge each fact against the full source, including later corrections. Python validates the review record and its evidence before rendering. A narrow offline rule can also correct certain explicit Chinese draft/final-version submission errors. In v5.2, optional local NLI flags uncertain paraphrases for review. Explicit conflicts in supported budget and assignment formats can withhold a claim. The v5.1 release uses the earlier hard gate. [Model setup and limits](.agents/skills/echoquill/references/nli.md)
 
 **Decisions:** associate related events with a decision identifier, order them by evidence position, and derive the latest supported state. A discussion does not become an approval merely because it appears near the end of a meeting.
 
