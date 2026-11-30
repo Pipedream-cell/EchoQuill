@@ -2,15 +2,17 @@
 
 # EchoQuill
 
+<img src="assets/echoquill-banner.png" alt="EchoQuill — Evidence before confidence. Transcribe, verify, trace." width="100%">
+
 **From conversations to verifiable knowledge.**
 
 An evidence-grounded Agent Skill for meeting minutes, study notes, and decision tracking.
 
-[![Version](https://img.shields.io/badge/version-v5.0-44546a)](https://github.com/Pipedream-cell/EchoQuill/tree/v5.0)
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
-![Agent Skill](https://img.shields.io/badge/Agent-Skill-64748b)
-![ASR](https://img.shields.io/badge/ASR-local-0f766e)
-![Storage](https://img.shields.io/badge/SQLite-optional-64748b)
+[![Version](https://img.shields.io/badge/version-v5.0-327d85)](https://github.com/Pipedream-cell/EchoQuill/tree/v5.0)
+![Python](https://img.shields.io/badge/Python-3.10%2B-327d85)
+![Agent Skill](https://img.shields.io/badge/Agent-Skill-327d85)
+![Local ASR](https://img.shields.io/badge/ASR-local-327d85)
+![SQLite Optional](https://img.shields.io/badge/SQLite-optional-327d85)
 
 [Download Skill](https://raw.githubusercontent.com/Pipedream-cell/EchoQuill/v5.0/dist/echoquill.zip) · [Quick Start](#quick-start) · [Examples](#examples) · [Architecture](#architecture) · [Evaluation](#evaluation)
 
