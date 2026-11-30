@@ -104,6 +104,7 @@ def render(ledger, draft, media_url=None):
     groups = {kind: [] for kind in kinds}
     checks = []
     events = []
+    flagged = []
     withheld = 0
     corrected = False
     for number, item in enumerate(items, 1):
@@ -118,6 +119,9 @@ def render(ledger, draft, media_url=None):
         original = item
         original_text = text
         item, findings = verify(ledger, draft, item)
+        if item and any(field.startswith("nli.") and status != "Supported"
+                        for field, _, status, _, _ in findings):
+            flagged.append(f"- {text}　{cites}")
         checks.extend([f"### 条目 {number} · {kind}", ""])
         for field, span, status, reason, ids in findings:
             links = "、".join(f"[{key}](#{key})" for key in ids)
@@ -198,6 +202,8 @@ def render(ledger, draft, media_url=None):
         audit.extend(["## 决策时间线", "", *history])
     audit.extend(["独立 NLI：" + ("已启用（检查通过宿主审核的条目）" if os.getenv("ECHOQUILL_NLI_MODEL") else "未启用"), ""])
     audit.extend(["## 逐事实证据核验", "", *checks])
+    if flagged:
+        body.extend(["## 独立模型提示复查", "", *flagged, ""])
     if withheld or corrected:
         body[0] = f"# {mode_name}"
     if withheld:

@@ -1,6 +1,6 @@
-# Independent entailment review (v5.1)
+# Independent entailment review
 
-The optional second reviewer is a frozen multilingual DeBERTa natural language inference classifier. It runs on CPU and receives a premise and a hypothesis. The premise is assembled from the original, complete cited segments in transcript order. The hypothesis is the proposed note, with additional checks binding its owner, due date, value, scope, decision status and progress fields when present.
+The optional second reviewer is a frozen multilingual DeBERTa natural language inference classifier. It runs on CPU and receives a premise and a hypothesis. Each paraphrase is compared with a sentence selected by lexical overlap, then with its neighbours and the last cited sentence in transcript order. The source log records the excerpts used. Exact single-sentence context quotations skip inference.
 
 From the installed skill directory, run:
 
@@ -11,6 +11,6 @@ python scripts/download_nli.py /path/to/echoquill-nli
 
 Set `ECHOQUILL_NLI_MODEL` to that directory in the environment of the process running the skill. For PowerShell use `$env:ECHOQUILL_NLI_MODEL = 'D:/models/echoquill-nli'`. On macOS or Linux use `export ECHOQUILL_NLI_MODEL=/path/to/echoquill-nli`. Then use the usual render or project-memory commands. No extra model calls are sent to the host. Without that setting, the legacy host review remains active. With the setting, missing weights or dependencies fail the operation.
 
-Only items passing existing checks go to NLI. A neutral result, a contradiction, an input exceeding 512 tokens, or entailment below 0.80 withholds the item. Search the source log for `nli.text` to see the decision and cited IDs. The threshold is an operating choice, not calibrated accuracy. A high score can still miss reversed decisions, mixed-language text, wrong numbers or an omitted later correction. Review source audio for recognition errors.
+Host-rejected items stay withheld. Weak entailment, neutral, contradiction and overlength evidence flag host-approved notes for review. A narrow rule can withhold an explicit approval whose normalized yuan amount conflicts with the cited approval, or an explicit English task assignment with a different named owner. Other structured fields retain the host review and existing timeline and citation checks. Exact formats and limited sentence windows leave gaps, particularly for later corrections outside the citations. Review flagged notes and the original timeline before relying on them.
 
 The installer fetches three checksum-pinned files. Model card and model terms: [MoritzLaurer/mDeBERTa-v3-base-mnli-xnli](https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-mnli-xnli/tree/8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c). Model weights are distributed separately from the skill ZIP.

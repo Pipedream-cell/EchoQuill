@@ -1,5 +1,7 @@
 """Independent text entailment on the original cited transcript segments."""
 import json
+import re
+from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
@@ -51,18 +53,77 @@ def model(directory):
     return EntailmentModel(directory)
 
 
+
+# Only unambiguous, single-budget approval statements qualify for a numeric veto.
+MONEY = r"(?:[¥￥]\s*)?(?P<number>\d+(?:,\d{3})*(?:\.\d+)?|[一二两三四五六七八九])\s*(?P<scale>万)?\s*(?:元|yuan)?"
+APPROVAL = re.compile(r"(?:(?:主持[：:]\s*)?(?:最终)?批准(?:项目)?预算(?:为)?|(?:the chair approved|the approved budget is)\s+)" + MONEY + r"[。.!！]?", re.I)
+BUDGET = re.compile(r"(?:项目)?预算为\s*" + MONEY + r"[。.]?")
+
+
+def amount(match):
+    raw = match["number"].replace(",", "")
+    digits = dict(zip("一二两三四五六七八九", "1223456789"))
+    return Decimal(digits.get(raw, raw)) * (10000 if match["scale"] else 1)
+
+
+def sentences(text):
+    return [s.strip() for s in re.split(r"(?<=[。！？!?])|(?<=\.)\s+", text) if s.strip()]
+
+
+def terms(text):
+    return set(re.findall(r"[a-z0-9]+|[\u3400-\u9fff]", text.lower()))
+
+
 def gate(directory, ledger, item, findings):
-    ids = list(dict.fromkeys(p["id"] for p in item["evidence"]))
-    premise = "\n".join(row["raw"] for row in ledger["segments"] if row["id"] in ids)
-    hypotheses = [("text", item["text"])]
-    for key, label in (("owner", "Assigned to"), ("due", "Due by"), ("value", "Value"),
-                       ("scope", "Applies to"), ("event", "Decision status"),
-                       ("progress", "Task status")):
-        if item.get(key):
-            hypotheses.append((key, f'{item["text"]} {label}: {item[key]}.'))
-    passed = True
-    for field, hypothesis in hypotheses:
-        status, reason = model(directory).predict(premise, hypothesis)
-        findings.append(("nli." + field, hypothesis, status, reason, ids))
-        passed &= status == "Supported"
-    return item if passed else None, findings
+    cited = {p["id"] for p in item["evidence"]}
+    rows = [(r["id"], sentence) for r in ledger["segments"] if r["id"] in cited
+            for sentence in sentences(r["raw"])]
+    claim = item["text"]
+    # Compare only explicit subject/verb/object assignments with the same task.
+    for base, verb in (("write", "writes"), ("send", "sends"), ("review", "reviews")):
+        task = re.fullmatch(r"([A-Z][a-z]+) (?:will " + base + "|" + verb + r") (the [a-z ]+)\.", claim)
+        if not task:
+            continue
+        matches = [(key, m[1]) for key, sentence in rows
+                   if (m := re.fullmatch(r"([A-Z][a-z]+) " + verb + " " +
+                                         re.escape(task[2]) + r"\.", sentence))]
+        task_mentions = sum(task[2].lower() in sentence.lower() for _, sentence in rows)
+        if len(matches) == 1 and task_mentions == 1 and matches[0][1] != task[1]:
+            findings.append(("owner", claim, "Contradicted",
+                             "Cited assignment names " + matches[0][1], [matches[0][0]]))
+            return None, findings
+    approval = APPROVAL.fullmatch(claim.strip())
+    if item.get("event") == "approve":
+        approval = approval or BUDGET.fullmatch(claim.strip())
+    amounts = [(key, sentence, amount(m)) for key, sentence in rows
+               if (m := APPROVAL.fullmatch(sentence))]
+    if approval and len(amounts) == 1:
+        key, sentence, approved = amounts[0]
+        if amount(approval) != approved:
+            findings.append(("budget", claim, "Contradicted", "Explicit approval: " + sentence, [key]))
+            return None, findings
+        findings.append(("budget", claim, "Supported", "Matched the cited approval amount", [key]))
+
+    if not rows:
+        raise ValueError("No cited source sentences")
+    # Compare the most relevant sentence with its chronological context. A model
+    # disagreement flags the claim for inspection, even if another window agrees.
+    words = terms(claim)
+    idx = max(range(len(rows)), key=lambda i: len(words & terms(rows[i][1])) /
+              max(1, len(words | terms(rows[i][1]))))
+    key, focus = rows[idx]
+    if len(rows) == 1 and focus == claim and item.get("kind") == "context":
+        findings.append(("quote", claim, "Supported", "Exact cited sentence", [key]))
+        return item, findings
+    classifier = model(directory)
+    status, reason = classifier.predict(focus, claim)
+    findings.append(("nli.focus", claim, status, reason + " | " + focus, [key]))
+    if len(rows) > 1:
+        window = rows[max(0, idx-1):idx+2]
+        if window[-1] != rows[-1]:
+            window = [*window, rows[-1]]
+        context = " ".join(sentence for _, sentence in window)
+        status, reason = classifier.predict(context, claim)
+        findings.append(("nli.context", claim, status, reason + " | " + context,
+                         list(dict.fromkeys(key for key, _ in window))))
+    return item, findings

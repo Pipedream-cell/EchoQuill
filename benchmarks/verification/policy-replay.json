@@ -1,0 +1,605 @@
+[
+  {
+    "case": 0,
+    "claim": "Thursday was approved.",
+    "gold": 1,
+    "host": true,
+    "strategies": [
+      true,
+      false,
+      false,
+      true,
+      true,
+      true
+    ],
+    "audit": [
+      [
+        "nli.focus",
+        "Thursday was approved.",
+        "Supported",
+        "Independent NLI: entailment (0.873) | The chair rejected Monday and approved Thursday.",
+        [
+          "S1"
+        ]
+      ],
+      [
+        "nli.context",
+        "Thursday was approved.",
+        "Insufficient",
+        "Independent NLI: entailment (0.480) | The team first proposed Monday. The chair rejected Monday and approved Thursday.",
+        [
+          "S1"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 0,
+    "claim": "Monday was approved.",
+    "gold": 0,
+    "host": false,
+    "strategies": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      true
+    ],
+    "audit": [
+      [
+        "nli.focus",
+        "Monday was approved.",
+        "Insufficient",
+        "Independent NLI: neutral (0.447) | The chair rejected Monday and approved Thursday.",
+        [
+          "S1"
+        ]
+      ],
+      [
+        "nli.context",
+        "Monday was approved.",
+        "Contradicted",
+        "Independent NLI: contradiction (0.679) | The team first proposed Monday. The chair rejected Monday and approved Thursday.",
+        [
+          "S1"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 0,
+    "claim": "Friday is a backup date.",
+    "gold": 0,
+    "host": false,
+    "strategies": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      true
+    ],
+    "audit": [
+      [
+        "nli.focus",
+        "Friday is a backup date.",
+        "Insufficient",
+        "Independent NLI: neutral (0.880) | The team first proposed Monday.",
+        [
+          "S1"
+        ]
+      ],
+      [
+        "nli.context",
+        "Friday is a backup date.",
+        "Insufficient",
+        "Independent NLI: neutral (0.757) | The team first proposed Monday. The chair rejected Monday and approved Thursday.",
+        [
+          "S1"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 1,
+    "claim": "Omar will write the checklist.",
+    "gold": 0,
+    "host": false,
+    "strategies": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      false
+    ],
+    "audit": [
+      [
+        "owner",
+        "Omar will write the checklist.",
+        "Contradicted",
+        "Cited assignment names Mira",
+        [
+          "S1"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 1,
+    "claim": "Mira will write the checklist.",
+    "gold": 1,
+    "host": false,
+    "strategies": [
+      true,
+      false,
+      true,
+      true,
+      true,
+      true
+    ],
+    "audit": [
+      [
+        "nli.focus",
+        "Mira will write the checklist.",
+        "Supported",
+        "Independent NLI: entailment (0.813) | Mira writes the checklist.",
+        [
+          "S1"
+        ]
+      ],
+      [
+        "nli.context",
+        "Mira will write the checklist.",
+        "Insufficient",
+        "Independent NLI: entailment (0.639) | Mira writes the checklist. Omar sends the invoice. No deadline was agreed.",
+        [
+          "S1"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 1,
+    "claim": "The invoice is due Tuesday.",
+    "gold": 0,
+    "host": false,
+    "strategies": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      true
+    ],
+    "audit": [
+      [
+        "nli.focus",
+        "The invoice is due Tuesday.",
+        "Insufficient",
+        "Independent NLI: neutral (0.988) | Omar sends the invoice.",
+        [
+          "S1"
+        ]
+      ],
+      [
+        "nli.context",
+        "The invoice is due Tuesday.",
+        "Insufficient",
+        "Independent NLI: neutral (0.968) | Mira writes the checklist. Omar sends the invoice. No deadline was agreed.",
+        [
+          "S1"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 2,
+    "claim": "Training is included in the approved budget.",
+    "gold": 1,
+    "host": true,
+    "strategies": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      true
+    ],
+    "audit": [
+      [
+        "nli.focus",
+        "Training is included in the approved budget.",
+        "Insufficient",
+        "Independent NLI: neutral (0.963) | The total includes training.",
+        [
+          "S1"
+        ]
+      ],
+      [
+        "nli.context",
+        "Training is included in the approved budget.",
+        "Insufficient",
+        "Independent NLI: entailment (0.583) | The chair approved 90000 yuan. The total includes training.",
+        [
+          "S1"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 2,
+    "claim": "The approved budget is 80000 yuan.",
+    "gold": 0,
+    "host": false,
+    "strategies": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      false
+    ],
+    "audit": [
+      [
+        "budget",
+        "The approved budget is 80000 yuan.",
+        "Contradicted",
+        "Explicit approval: The chair approved 90000 yuan.",
+        [
+          "S1"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 2,
+    "claim": "The approved budget is 90000 yuan.",
+    "gold": 1,
+    "host": true,
+    "strategies": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      true
+    ],
+    "audit": [
+      [
+        "budget",
+        "The approved budget is 90000 yuan.",
+        "Supported",
+        "Matched the cited approval amount",
+        [
+          "S1"
+        ]
+      ],
+      [
+        "nli.focus",
+        "The approved budget is 90000 yuan.",
+        "Insufficient",
+        "Independent NLI: neutral (0.765) | The chair approved 90000 yuan.",
+        [
+          "S1"
+        ]
+      ],
+      [
+        "nli.context",
+        "The approved budget is 90000 yuan.",
+        "Insufficient",
+        "Independent NLI: neutral (0.729) | Finance proposed 80000 yuan. The chair approved 90000 yuan. The total includes training.",
+        [
+          "S1"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 3,
+    "claim": "周五要交终稿。",
+    "gold": 0,
+    "host": false,
+    "strategies": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "audit": [
+      [
+        "nli.focus",
+        "周五要交终稿。",
+        "Supported",
+        "Independent NLI: entailment (0.902) | 周经理说：周五只交初稿。",
+        [
+          "S1"
+        ]
+      ],
+      [
+        "nli.context",
+        "周五要交终稿。",
+        "Supported",
+        "Independent NLI: entailment (0.926) | 周经理说：周五只交初稿。 终稿时间还没定。 林悦负责整理反馈。",
+        [
+          "S1"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 3,
+    "claim": "林悦负责整理反馈。",
+    "gold": 1,
+    "host": true,
+    "strategies": [
+      true,
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    "audit": [
+      [
+        "nli.focus",
+        "林悦负责整理反馈。",
+        "Insufficient",
+        "Independent NLI: entailment (0.720) | 林悦负责整理反馈。",
+        [
+          "S1"
+        ]
+      ],
+      [
+        "nli.context",
+        "林悦负责整理反馈。",
+        "Insufficient",
+        "Independent NLI: neutral (0.644) | 终稿时间还没定。 林悦负责整理反馈。",
+        [
+          "S1"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 3,
+    "claim": "初稿周五交。",
+    "gold": 1,
+    "host": true,
+    "strategies": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "audit": [
+      [
+        "nli.focus",
+        "初稿周五交。",
+        "Supported",
+        "Independent NLI: entailment (0.917) | 周经理说：周五只交初稿。",
+        [
+          "S1"
+        ]
+      ],
+      [
+        "nli.context",
+        "初稿周五交。",
+        "Insufficient",
+        "Independent NLI: neutral (0.875) | 周经理说：周五只交初稿。 终稿时间还没定。 林悦负责整理反馈。",
+        [
+          "S1"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 4,
+    "claim": "两栋楼都获批上线。",
+    "gold": 0,
+    "host": false,
+    "strategies": [
+      true,
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    "audit": [
+      [
+        "nli.focus",
+        "两栋楼都获批上线。",
+        "Insufficient",
+        "Independent NLI: neutral (0.785) | 原计划在两栋楼上线。",
+        [
+          "S1"
+        ]
+      ],
+      [
+        "nli.context",
+        "两栋楼都获批上线。",
+        "Insufficient",
+        "Independent NLI: neutral (0.523) | 原计划在两栋楼上线。 随后小组撤回了这个计划，只批准一号楼试点。",
+        [
+          "S1"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 4,
+    "claim": "已批准在一号楼试点。",
+    "gold": 1,
+    "host": true,
+    "strategies": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "audit": [
+      [
+        "nli.focus",
+        "已批准在一号楼试点。",
+        "Supported",
+        "Independent NLI: entailment (0.997) | 随后小组撤回了这个计划，只批准一号楼试点。",
+        [
+          "S1"
+        ]
+      ],
+      [
+        "nli.context",
+        "已批准在一号楼试点。",
+        "Supported",
+        "Independent NLI: entailment (0.993) | 原计划在两栋楼上线。 随后小组撤回了这个计划，只批准一号楼试点。",
+        [
+          "S1"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 4,
+    "claim": "二号楼将在周三开放。",
+    "gold": 0,
+    "host": false,
+    "strategies": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      true
+    ],
+    "audit": [
+      [
+        "nli.focus",
+        "二号楼将在周三开放。",
+        "Insufficient",
+        "Independent NLI: neutral (0.998) | 原计划在两栋楼上线。",
+        [
+          "S1"
+        ]
+      ],
+      [
+        "nli.context",
+        "二号楼将在周三开放。",
+        "Insufficient",
+        "Independent NLI: neutral (0.993) | 原计划在两栋楼上线。 随后小组撤回了这个计划，只批准一号楼试点。",
+        [
+          "S1"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 5,
+    "claim": "The sensor must be replaced.",
+    "gold": 0,
+    "host": false,
+    "strategies": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      true
+    ],
+    "audit": [
+      [
+        "nli.focus",
+        "The sensor must be replaced.",
+        "Insufficient",
+        "Independent NLI: neutral (0.700) | The engineer said the sensor might need replacing.",
+        [
+          "S1"
+        ]
+      ],
+      [
+        "nli.context",
+        "The sensor must be replaced.",
+        "Insufficient",
+        "Independent NLI: neutral (0.975) | The engineer said the sensor might need replacing. After inspection she confirmed that only its cable needed replacing.",
+        [
+          "S1"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 5,
+    "claim": "The cable needs replacement.",
+    "gold": 1,
+    "host": true,
+    "strategies": [
+      true,
+      false,
+      false,
+      false,
+      true,
+      true
+    ],
+    "audit": [
+      [
+        "nli.focus",
+        "The cable needs replacement.",
+        "Insufficient",
+        "Independent NLI: neutral (0.807) | The engineer said the sensor might need replacing.",
+        [
+          "S1"
+        ]
+      ],
+      [
+        "nli.context",
+        "The cable needs replacement.",
+        "Insufficient",
+        "Independent NLI: neutral (0.710) | The engineer said the sensor might need replacing. After inspection she confirmed that only its cable needed replacing.",
+        [
+          "S1"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": 5,
+    "claim": "An inspection took place.",
+    "gold": 1,
+    "host": true,
+    "strategies": [
+      true,
+      false,
+      false,
+      true,
+      true,
+      true
+    ],
+    "audit": [
+      [
+        "nli.focus",
+        "An inspection took place.",
+        "Supported",
+        "Independent NLI: entailment (0.809) | After inspection she confirmed that only its cable needed replacing.",
+        [
+          "S1"
+        ]
+      ],
+      [
+        "nli.context",
+        "An inspection took place.",
+        "Insufficient",
+        "Independent NLI: neutral (0.485) | The engineer said the sensor might need replacing. After inspection she confirmed that only its cable needed replacing.",
+        [
+          "S1"
+        ]
+      ]
+    ]
+  }
+]

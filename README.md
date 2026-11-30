@@ -150,7 +150,7 @@ The diagram describes the logical workflow, rather than a single automatic Pytho
 
 **Perception:** preserve source text, timing and recognition uncertainty; optionally review critical audio or separate speaker turns.
 
-**Semantics:** use the host assistant to judge each fact against the full source, including later corrections. Python validates the review record and its evidence before rendering. A narrow offline rule can also correct certain explicit Chinese draft/final-version submission errors. In v5.1, an optional independent multilingual NLI classifier checks accepted claims against their cited transcript segments before publication. [Model setup and limits](.agents/skills/echoquill/references/nli.md)
+**Semantics:** use the host assistant to judge each fact against the full source, including later corrections. Python validates the review record and its evidence before rendering. A narrow offline rule can also correct certain explicit Chinese draft/final-version submission errors. On main, optional local NLI flags uncertain paraphrases for review. Explicit conflicts in supported budget and assignment formats can withhold a claim. The v5.1 release uses the earlier hard gate. [Model setup and limits](.agents/skills/echoquill/references/nli.md)
 
 **Decisions:** associate related events with a decision identifier, order them by evidence position, and derive the latest supported state. A discussion does not become an approval merely because it appears near the end of a meeting.
 
@@ -201,6 +201,8 @@ A task without a progress report is `UNKNOWN`, not automatically overdue, incomp
 | [Project history](examples/project-memory/) | Task progress and decision changes across three fictional meetings. |
 
 ## Evaluation
+
+[Frozen-draft comparison of six NLI policies](benchmarks/verification/policy-results.md)
 
 [Four-arm factuality benchmark: unassisted host, v1.0, v5.0 and v5.1](benchmarks/verification/)
 

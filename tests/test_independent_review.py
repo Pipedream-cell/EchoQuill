@@ -18,13 +18,32 @@ class IndependentReviewTests(unittest.TestCase):
 
     @patch.dict(os.environ, ECHOQUILL_NLI_MODEL="test-model")
     @patch("nli.model")
-    def test_reject_even_if_host_approves(self, model):
+    def test_neutral_preserves_host_verdict(self, model):
         model.return_value.predict.return_value = ("Insufficient", "neutral")
         item, findings = verify(self.ledger, self.draft, self.item)
-        self.assertIsNone(item)
-        self.assertIn("nli.owner", [f[0] for f in findings])
-        premise, _ = model.return_value.predict.call_args_list[0].args
-        self.assertEqual(premise, "\n".join(s["raw"] for s in self.ledger["segments"] if s["id"] in self.ids))
+        self.assertIsNotNone(item)
+        self.assertIn("nli.focus", [f[0] for f in findings])
+        self.assertTrue(all(f[0] != "nli.owner" for f in findings))
+
+    @patch("nli.model")
+    def test_changed_assignment_is_not_vetoed_by_first_sentence(self, model):
+        from nli import gate
+        model.return_value.predict.return_value = ("Contradicted", "disagreement")
+        ledger = {"segments": [{"id": "S1", "raw": "Mira writes the checklist. Omar will write the checklist."}]}
+        item = {"kind": "context", "text": "Omar will write the checklist.", "evidence": [{"id":"S1"}]}
+        self.assertIs(gate("test", ledger, item, [])[0], item)
+
+    def test_explicit_approval_amount(self):
+        from nli import gate
+        ledger = {"segments": [{"id": "S1", "raw": "主持：最终批准项目预算九万元。"}]}
+        item = {"event": "approve", "text": "项目预算为 ¥80,000。", "evidence": [{"id":"S1"}]}
+        self.assertIsNone(gate("unused", ledger, item, [])[0])
+        item["text"] = "项目预算为 ¥90,000。"
+        with patch("nli.model") as m:
+            m.return_value.predict.return_value = ("Insufficient", "neutral")
+            accepted, findings = gate("test", ledger, item, [])
+        self.assertIs(accepted, item)
+        self.assertEqual(findings[0][2], "Supported")
 
     @patch.dict(os.environ, ECHOQUILL_NLI_MODEL="test-model")
     @patch("nli.model")
