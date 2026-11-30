@@ -1,0 +1,10 @@
+[
+ ["Ship the amber labels on Tuesday.","Facilities booked a room.","Cancel the amber labels shipment until the dye passes inspection.","Ship the amber labels on Tuesday.",false],
+ ["批准开放北侧步道。","后勤汇报了照明情况。","北侧步道开放计划已撤回。","批准开放北侧步道。",false],
+ ["The server migration starts at noon.","The team discussed parking.","Parking permits were revoked.","The server migration starts at noon.",true],
+ ["向档案馆交付两份副本。","下午另开采购会。","撤回购买投影机的申请。","向档案馆交付两份副本。",true],
+ ["Anika owns the translation.","The glossary is ready.","","Boris owns the translation.",false],
+ ["Only the invoice was signed.","The clerk went home.","","The contract was signed.",false],
+ ["Rachel sealed the return parcel.","The courier arrives tomorrow.","","Rachel sealed the return parcel.",true],
+ ["质检员封存了样品。","明天检查温度。","","质检员封存了样品。",true]
+]

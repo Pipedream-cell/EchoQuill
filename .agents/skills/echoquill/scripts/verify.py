@@ -126,6 +126,15 @@ def verify(ledger, draft, item):
     return accepted, findings
 
 
+def review_state(item, findings):
+    if item is None:
+        return "REJECTED"
+    if any(field.startswith(("nli.", "temporal.")) and status != "Supported"
+           for field, _, status, _, _ in findings):
+        return "DISPUTED"
+    return "VERIFIED"
+
+
 def main():
     parser = argparse.ArgumentParser(description="生成供宿主逐事实复核的草稿，原文件保留")
     for name in ("ledger", "draft", "output"):

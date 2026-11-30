@@ -112,6 +112,20 @@ def gate(directory, ledger, item, findings):
     idx = max(range(len(rows)), key=lambda i: len(words & terms(rows[i][1])) /
               max(1, len(words | terms(rows[i][1]))))
     key, focus = rows[idx]
+    # Historical decision events retain their original position in the timeline.
+    if item.get("kind") != "decision_event":
+        def tokens(t):
+            english = set(re.findall(r"[a-z]{3,}", t.lower())) - {
+                "the", "and", "was", "were", "will", "with", "that", "for", "approved"}
+            return english | set(re.findall(r"(?=([\u3400-\u9fff]{2}))", t))
+        reversals = re.compile(r"\b(?:cancel(?:led|ed)?|revok(?:e|ed)|retract(?:ed)?|replac(?:e|ed)|instead)\b|撤销|撤回|取消|改为|取代", re.I)
+        after_focus = False
+        for row in ledger["segments"]:
+            for later in sentences(row["raw"]):
+                if after_focus and reversals.search(later) and tokens(claim) & tokens(later):
+                    findings.append(("temporal.later", claim, "Ambiguous", later, [row["id"]]))
+                if row["id"] == key and later == focus:
+                    after_focus = True
     if len(rows) == 1 and focus == claim and item.get("kind") == "context":
         findings.append(("quote", claim, "Supported", "Exact cited sentence", [key]))
         return item, findings

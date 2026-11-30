@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import quote as urlquote
 
 from decisions import EVENTS, timelines
-from verify import verify
+from verify import verify, review_state
 
 MODES = {
     "meeting": ("会议纪要", {"decision": "已定事项", "context": "讨论要点", "action": "行动项", "open": "待定事项"}),
@@ -104,6 +104,7 @@ def render(ledger, draft, media_url=None):
     groups = {kind: [] for kind in kinds}
     checks = []
     events = []
+    disputed_events = set()
     flagged = []
     withheld = 0
     corrected = False
@@ -119,10 +120,13 @@ def render(ledger, draft, media_url=None):
         original = item
         original_text = text
         item, findings = verify(ledger, draft, item)
-        if item and any(field.startswith("nli.") and status != "Supported"
-                        for field, _, status, _, _ in findings):
+        state = review_state(item, findings)
+        if state == "DISPUTED":
+            cites = " **[待复核]** " + cites
             flagged.append(f"- {text}　{cites}")
-        checks.extend([f"### 条目 {number} · {kind}", ""])
+            if is_event:
+                disputed_events.add(item["decision_id"])
+        checks.extend([f"### 条目 {number} · {kind} · {state}", ""])
         for field, span, status, reason, ids in findings:
             links = "、".join(f"[{key}](#{key})" for key in ids)
             checks.append(f"- {status} · {field} · “{span}”　{reason} {links}")
@@ -166,7 +170,7 @@ def render(ledger, draft, media_url=None):
                 location = f'[{locate(row)}](#{row["id"]})'
                 history.append(f'- {location} · {label}（{state}） · 原话：“{proof["quote"]}”')
             history.append("")
-            if complete:
+            if complete and topic not in disputed_events:
                 latest = ordered[-1]
                 state, label = EVENTS[latest["event"]]
                 cites = "、".join(citation(segments[k], names) for k in dict.fromkeys(p["id"].strip() for p in latest["evidence"]))

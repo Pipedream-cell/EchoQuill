@@ -10,7 +10,7 @@ from pathlib import Path
 
 from decisions import EVENTS, TRANSITIONS
 from render import render
-from verify import verify
+from verify import verify, review_state
 
 TASK_STATES = {"in_progress": "IN_PROGRESS", "completed": "COMPLETED", "cancelled": "CANCELLED"}
 FINAL_TASK = {"COMPLETED", "CANCELLED"}
@@ -49,7 +49,7 @@ def collect(meeting, ledger, draft):
             raise ValueError("此条目的类别与追踪字段不兼容")
         else:
             continue
-        checked, _ = verify(ledger, draft, item)
+        checked, findings = verify(ledger, draft, item)
         if checked is None:
             raise ValueError(f"第 {n} 条追踪事实尚未通过复核，本次会议未入库")
         if "track_id" in item:
@@ -74,7 +74,8 @@ def collect(meeting, ledger, draft):
                  anchor["raw"].index(proof[0]["quote"]), n)
         events.append((order, dict(key=key, category=category, state=state, text=checked["text"],
                                    owner=checked.get("owner"), due=checked.get("due"), replaces=replaces,
-                                   evidence=proof)))
+                                   evidence=proof, review_state=review_state(checked, findings),
+                                   review_findings=findings)))
     return [event for _, event in sorted(events, key=lambda pair: pair[0])]
 
 
@@ -93,6 +94,8 @@ def replay(db, cutoff=None):
     tracks = {}
     changes = []
     for event in records(db, cutoff):
+        if event.get("review_state") == "DISPUTED":
+            continue
         key, category, state = event["key"], event["category"], event["state"]
         history = tracks.setdefault(key, [])
         prior = history[-1] if history else None
@@ -146,7 +149,13 @@ def ingest(db, meeting, held, ledger, draft, replace=False):
             existing = [r[0] for r in db.execute("SELECT fact FROM events WHERE meeting=? ORDER BY seq", (meeting,))]
             if previous == details and existing == facts:
                 return "already_imported"
-            if not replace:
+            # Upgrade audit metadata when re-importing the same legacy facts.
+            legacy = [json.loads(raw) for raw in existing]
+            fresh = [json.loads(raw) for raw in facts]
+            upgrade = (previous == details and all("review_state" not in f for f in legacy)
+                       and legacy == [{k:v for k,v in f.items()
+                                       if k not in ("review_state","review_findings")} for f in fresh])
+            if not replace and not upgrade:
                 raise ValueError("同一会议已存在不同记录；核对后可用 --replace 替换")
             db.execute("DELETE FROM meetings WHERE id=?", (meeting,))
         db.execute("INSERT INTO meetings VALUES(?,?,?,?)", (meeting, *details))
@@ -156,6 +165,9 @@ def ingest(db, meeting, held, ledger, draft, replace=False):
 
 
 def query(db, kind, since=None, until=None, as_of=None, owner=None, unresolved=False):
+    if kind == "disputes":
+        return [e for e in records(db, as_of) if e.get("review_state") == "DISPUTED"
+                and (not since or since <= e["held"][:10]) and (not until or e["held"][:10] <= until)]
     tracks, changes = replay(db, as_of)
     def in_range(event):
         day = event["held"][:10]
@@ -188,7 +200,7 @@ def main():
     add.add_argument("--meeting", required=True)
     add.add_argument("--at", required=True)
     add.add_argument("--replace", action="store_true")
-    for name in ("tasks", "decisions", "changes"):
+    for name in ("tasks", "decisions", "changes", "disputes"):
         cmd = commands.add_parser(name)
         for flag in ("--since", "--until", "--as-of"):
             cmd.add_argument(flag, type=lambda s: date.fromisoformat(s).isoformat())

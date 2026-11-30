@@ -36,3 +36,7 @@ python scripts/memory.py project.sqlite decisions --as-of 2026-11-27
 以项目当地时间换算“上周”“本周”的实际起止日期。since 和 until 含首尾；任务按分配日期筛选，变更按发生日期筛选，决策按最近事件日期筛选。状态默认包含数据库中所有后续证据；回答“截至某日”时加 as-of 排除该日之后的记录。若同日有相互关联的多个会议，入库时提供时分，避免仅靠编号猜顺序。
 
 tasks 的 UNKNOWN 表示分配后未见进度证据，IN_PROGRESS 表示原文明确进行中。--unresolved 同时返回这两类，作答时分开说明。COMPLETED 与 CANCELLED 都需要明确证据。changes 返回 before 与 after，可据其会议编号区分会内和跨会变更。回答时列出会议日期、来源文件、段号或时间及关键原话；没有相关记录时说明数据库覆盖范围。
+
+## 争议记录
+
+使用 `python scripts/memory.py project.sqlite disputes` 查询争议条目及核对证据。任务、决策与变更查询只回放有效事件。旧数据库保留历史视图，重新导入相同材料可补充审核状态。明确拒绝的追踪项会使本次导入整体回滚。
