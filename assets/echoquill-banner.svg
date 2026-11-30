@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="1200" height="330">
+<rect width="1200" height="330" rx="30" fill="#0e1723"/>
+<rect x="1.5" y="1.5" width="1197" height="327" rx="28.5" stroke="#304452" stroke-width="3" fill="none"/>
+<rect x="72" y="59" width="212" height="212" rx="49" fill="#182839" stroke="#415768" stroke-width="2"/>
+<g transform="translate(82 69) scale(1.92)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 36 Q41 17 73 22 Q81 50 58 66 L39 72 L28 86 L34 65 Q16 54 24 36Z" stroke="#e1edf1" stroke-width="2.5"/>
+<path d="M29 83 L65 32 M40 66 L59 62 M49 54 L45 41 M57 43 L68 42" stroke="#e1edf1" stroke-width="2.5"/>
+<path d="M14 48 H20 M80 48 H87 M83 37 H92 M80 59 H87" stroke="#83c6bc" stroke-width="2"/>
+</g>
+<path d="M326 70 V260" stroke="#344956" stroke-width="2"/>
+<text x="365" y="121" font-family="DejaVu Sans, sans-serif" font-size="23" letter-spacing="4" fill="#9ab5bd">E C H O Q U I L L</text>
+<text x="365" y="180" font-family="DejaVu Sans, sans-serif" font-size="43" font-weight="bold" fill="#eef5f7">Evidence before confidence.</text>
+<path d="M369 235.0 V241.0 M381 228.3 V247.7 M393 223.0 V253.0 M405 220.2 V255.8 M417 220.3 V255.7 M429 223.0 V253.0 M441 227.4 V248.6 M453 232.2 V243.8 M465 233.8 V242.2 M477 231.5 V244.5 M489 231.3 V244.7 M501 232.7 V243.3 M513 234.8 V241.2 M525 233.4 V242.6 M537 232.8 V243.2 M549 234.2 V241.8 M561 232.7 V243.3 M573 228.6 V247.4 M585 224.5 V251.5 M597 221.7 V254.3 M609 221.3 V254.7 M621 223.7 V252.3 M633 228.6 V247.4 M645 234.9 V241.1 M657 228.1 V247.9 M669 222.6 V253.4 M681 219.4 V256.6 M693 219.2 V256.8 M705 221.8 V254.2 M717 226.4 V249.6 M729 231.8 V244.2 M741 233.5 V242.5 M753 230.3 V245.7 M765 229.3 V246.7 M777 230.2 V245.8 M789 232.3 V243.7 M801 234.6 V241.4 M813 234.2 V241.8 M825 234.5 V241.5 M837 233.3 V242.7 M849 229.9 V246.1 M861 226.2 V249.8 M873 223.5 V252.5 M885 222.7 V253.3 M897 224.6 V251.4 M909 229.0 V247.0 M921 234.8 V241.2 M933 228.2 V247.8 M945 222.5 V253.5 M957 219.0 V257.0 M969 218.5 V257.5 M981 220.9 V255.1 M993 225.6 V250.4 M1005 231.4 V244.6 M1017 233.1 V242.9 M1029 229.2 V246.8 M1041 227.4 V248.6 M1053 227.8 V248.2 M1065 229.9 V246.1 M1077 232.5 V243.5 M1089 234.5 V241.5 M1101 234.8 V241.2 M1113 234.0 V242.0" stroke="#6daea9" stroke-width="2.6" stroke-linecap="round" opacity=".72"/>
+<text x="365" y="289" font-family="DejaVu Sans, sans-serif" font-size="19" letter-spacing="2.6" fill="#9ab5bd">TRANSCRIBE  /  VERIFY  /  TRACE</text>
+</svg>
