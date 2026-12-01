@@ -72,3 +72,7 @@ python benchmarks/public-meetings/replay.py . public-input.json trial-replay.jso
 ```
 
 [Trial verdicts and model scores](priority-replay.json)
+
+## Typed evidence trial
+
+With the same v1.54 host approvals and independent model, formal notes recovered 5 of 9 supported claims (previously 0 of 9). These covered the September upper bound, the December reserve balance rate, the November dissent count, and both publication dates. The original 9 distractors and 10 additional single-detail mutations yielded zero formal claims. The model threshold remains 0.80. These are development cases from six English records. The worded policy preferences, issue-tracker referral and working-draft decision still require review. [Per-claim judgments](typed-trial.json) · [Additional mutations](typed-mutations.json)

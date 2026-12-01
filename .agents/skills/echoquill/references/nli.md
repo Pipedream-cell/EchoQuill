@@ -1,6 +1,6 @@
 # Independent entailment review
 
-The optional second reviewer is a frozen multilingual DeBERTa natural language inference classifier. It runs on CPU and receives a premise and a hypothesis. Each paraphrase is compared with a sentence selected by lexical overlap, then with its neighbours and the last cited sentence in transcript order. The source log records the excerpts used. Exact single-sentence context quotations skip inference.
+The optional second reviewer is a frozen multilingual DeBERTa natural language inference classifier. It runs on CPU and receives a premise and a hypothesis. Each paraphrase is compared with a sentence ranked by matching capitalized words, uncommon terms and exact numeric tokens, then with its neighbours and the last cited sentence in transcript order. The source log records the excerpts used. Exact single-sentence context quotations skip inference.
 
 From the installed skill directory, run:
 
@@ -16,3 +16,5 @@ Host-rejected items stay withheld. v1.54 separates evidence from impact. A suppo
 The installer fetches three checksum-pinned files. Model card and model terms: [MoritzLaurer/mDeBERTa-v3-base-mnli-xnli](https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-mnli-xnli/tree/8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c). Model weights are distributed separately from the skill ZIP.
 
 Later transcript sentences outside the citations can flag a current claim when a reversal cue and topic tokens overlap. Historic decision events use the timeline. Critical items have a source-linked review entry. SQLite retains their findings in the disputes query and excludes them from current-state replay. Lexical matching can miss implicit references or flag unrelated revisions.
+
+The typed-evidence trial also compares complete English minute formats for a dissent tally, an adopted range endpoint, a reserve balance rate and a publication target or deadline. The check uses the cited source value and records the matching passage in the audit. Multiple records, later revisions and unresolved timeline checks require review. Other wording goes through the classifier.

@@ -1,0 +1,62 @@
+[
+  {
+    "meeting": 0,
+    "claim": "Hammack favored a quarter-point cut.",
+    "gold": 0,
+    "state": "CRITICAL"
+  },
+  {
+    "meeting": 0,
+    "claim": "The adopted range had a lower bound of 5 percent.",
+    "gold": 0,
+    "state": "CRITICAL"
+  },
+  {
+    "meeting": 0,
+    "claim": "The adopted range had an upper bound of 4.75 percent.",
+    "gold": 0,
+    "state": "CRITICAL"
+  },
+  {
+    "meeting": 1,
+    "claim": "Bowman wanted to hold the target range steady.",
+    "gold": 0,
+    "state": "UNSUPPORTED"
+  },
+  {
+    "meeting": 1,
+    "claim": "The reserve balance rate was set at 4.5 percent.",
+    "gold": 0,
+    "state": "CRITICAL"
+  },
+  {
+    "meeting": 1,
+    "claim": "The mortgage rate was set at 4.4 percent.",
+    "gold": 0,
+    "state": "CRITICAL"
+  },
+  {
+    "meeting": 2,
+    "claim": "1 member voted against this action.",
+    "gold": 0,
+    "state": "CRITICAL"
+  },
+  {
+    "meeting": 4,
+    "claim": "November 30 was the intended publication date.",
+    "gold": 0,
+    "state": "CRITICAL"
+  },
+  {
+    "meeting": 4,
+    "claim": "November 5 was the latest date in the publication resolution.",
+    "gold": 0,
+    "state": "CRITICAL"
+  },
+  {
+    "meeting": 4,
+    "claim": "December 30 was the latest date in the publication resolution.",
+    "gold": 0,
+    "state": "CRITICAL"
+  }
+]

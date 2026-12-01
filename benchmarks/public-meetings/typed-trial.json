@@ -1,0 +1,301 @@
+[
+  {
+    "case": 0,
+    "candidate": 0,
+    "gold": 1,
+    "state": "CRITICAL",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.651)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.807)"
+      ]
+    ]
+  },
+  {
+    "case": 0,
+    "candidate": 1,
+    "gold": 1,
+    "state": "VERIFIED",
+    "observations": [
+      [
+        "nli.typed",
+        "Supported",
+        "Matched upper = 5"
+      ]
+    ]
+  },
+  {
+    "case": 0,
+    "candidate": 2,
+    "gold": 0,
+    "state": "AMBIGUOUS",
+    "observations": [
+      [
+        "nli.focus",
+        "Contradicted",
+        "Independent NLI: contradiction (0.929)"
+      ],
+      [
+        "nli.context",
+        "Contradicted",
+        "Independent NLI: contradiction (0.672)"
+      ]
+    ]
+  },
+  {
+    "case": 1,
+    "candidate": 0,
+    "gold": 0,
+    "state": "UNSUPPORTED",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.758)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.761)"
+      ]
+    ]
+  },
+  {
+    "case": 1,
+    "candidate": 1,
+    "gold": 1,
+    "state": "UNSUPPORTED",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: entailment (0.649)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.595)"
+      ]
+    ]
+  },
+  {
+    "case": 1,
+    "candidate": 2,
+    "gold": 1,
+    "state": "VERIFIED",
+    "observations": [
+      [
+        "nli.typed",
+        "Supported",
+        "Matched reserves = 4.4"
+      ]
+    ]
+  },
+  {
+    "case": 2,
+    "candidate": 0,
+    "gold": 0,
+    "state": "CRITICAL",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: entailment (0.714)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: entailment (0.474)"
+      ]
+    ]
+  },
+  {
+    "case": 2,
+    "candidate": 1,
+    "gold": 0,
+    "state": "UNSUPPORTED",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.644)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.757)"
+      ]
+    ]
+  },
+  {
+    "case": 2,
+    "candidate": 2,
+    "gold": 1,
+    "state": "VERIFIED",
+    "observations": [
+      [
+        "nli.typed",
+        "Supported",
+        "Matched opposed = None"
+      ]
+    ]
+  },
+  {
+    "case": 3,
+    "candidate": 0,
+    "gold": 0,
+    "state": "UNSUPPORTED",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.652)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.670)"
+      ]
+    ]
+  },
+  {
+    "case": 3,
+    "candidate": 1,
+    "gold": 1,
+    "state": "AMBIGUOUS",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.783)"
+      ],
+      [
+        "nli.context",
+        "Unassessed",
+        "NLI input exceeds the model context"
+      ]
+    ]
+  },
+  {
+    "case": 3,
+    "candidate": 2,
+    "gold": 0,
+    "state": "CRITICAL",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.896)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.892)"
+      ]
+    ]
+  },
+  {
+    "case": 4,
+    "candidate": 0,
+    "gold": 1,
+    "state": "VERIFIED",
+    "observations": [
+      [
+        "nli.typed",
+        "Supported",
+        "Matched target = November 05"
+      ]
+    ]
+  },
+  {
+    "case": 4,
+    "candidate": 1,
+    "gold": 0,
+    "state": "CRITICAL",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.860)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.898)"
+      ]
+    ]
+  },
+  {
+    "case": 4,
+    "candidate": 2,
+    "gold": 1,
+    "state": "VERIFIED",
+    "observations": [
+      [
+        "nli.typed",
+        "Supported",
+        "Matched latest = November 30"
+      ]
+    ]
+  },
+  {
+    "case": 5,
+    "candidate": 0,
+    "gold": 1,
+    "state": "CRITICAL",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.874)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.841)"
+      ]
+    ]
+  },
+  {
+    "case": 5,
+    "candidate": 1,
+    "gold": 0,
+    "state": "CRITICAL",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.904)"
+      ],
+      [
+        "nli.context",
+        "Unassessed",
+        "NLI input exceeds the model context"
+      ]
+    ]
+  },
+  {
+    "case": 5,
+    "candidate": 2,
+    "gold": 0,
+    "state": "CRITICAL",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.802)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.765)"
+      ]
+    ]
+  }
+]

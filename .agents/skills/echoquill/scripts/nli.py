@@ -1,6 +1,8 @@
 """Independent text entailment on the original cited transcript segments."""
 import json
 import re
+from collections import Counter
+from math import log1p
 from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
@@ -70,8 +72,27 @@ def sentences(text):
     return [s.strip() for s in re.split(r"(?<=[。！？!?])|(?<=\.)\s+", text) if s.strip()]
 
 
-def terms(text):
-    return set(re.findall(r"[a-z0-9]+|[\u3400-\u9fff]", text.lower()))
+def focus_index(claim, rows):
+    # Weight rare terms (often names), exact numeric values and their units.
+    # Normalize leading zeroes so that 05 and 5 share the same day token.
+    def tokens(text):
+        raw = re.findall(r"[a-z]+|[0-9]+(?:\.[0-9]+)?|[\u3400-\u9fff]", text.lower())
+        return {format(Decimal(t).normalize(), "f") if t[0].isdigit() else t for t in raw}
+
+    query = tokens(claim)
+    named = {w.lower() for w in re.findall(r"\b[A-Z][a-z]+\b", claim)} - {
+        "the", "a", "an", "only", "nobody", "no", "discussion", "voting"}
+
+    documents = [tokens(text) for _, text in rows]
+    counts = Counter(t for doc in documents for t in doc)
+    def score(i):
+        doc = documents[i]
+        shared = query & doc
+        lexical = sum(log1p(len(rows) / counts[t]) * (2 if any(c.isdigit() for c in t) else 1)
+                   for t in sorted(shared)) / (1 + 0.01 * len(doc))
+        return len(named & doc), lexical
+
+    return max(range(len(rows)), key=score)
 
 
 def gate(directory, ledger, item, findings):
@@ -108,9 +129,7 @@ def gate(directory, ledger, item, findings):
         raise ValueError("No cited source sentences")
     # Compare the most relevant sentence with its chronological context. A model
     # disagreement flags the claim for inspection, even if another window agrees.
-    words = terms(claim)
-    idx = max(range(len(rows)), key=lambda i: len(words & terms(rows[i][1])) /
-              max(1, len(words | terms(rows[i][1]))))
+    idx = focus_index(claim, rows)
     key, focus = rows[idx]
     # Historical decision events retain their original position in the timeline.
     if item.get("kind") != "decision_event":
@@ -126,6 +145,12 @@ def gate(directory, ledger, item, findings):
                     findings.append(("temporal.later", claim, "Ambiguous", later, [row["id"]]))
                 if row["id"] == key and later == focus:
                     after_focus = True
+    from minute_facts import compare
+    result = compare(item, rows, ledger["segments"])
+    if result is not None:
+        status, reason, source_id = result
+        findings.append(("nli.typed", claim, status, reason, [source_id]))
+        return item, findings
     if len(rows) == 1 and focus == claim and item.get("kind") == "context":
         findings.append(("quote", claim, "Supported", "Exact cited sentence", [key]))
         return item, findings
