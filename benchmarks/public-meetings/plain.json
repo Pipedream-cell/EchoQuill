@@ -1,0 +1,138 @@
+{
+  "arm": "plain",
+  "task": "selection",
+  "model": "qwen3-vl:4b",
+  "seed": 51,
+  "rows": [
+    {
+      "case": 3,
+      "answer": null,
+      "gold": [
+        0,
+        1,
+        0
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 2.46392820001347,
+      "tokens": 1333,
+      "audits": []
+    },
+    {
+      "case": 2,
+      "answer": null,
+      "gold": [
+        0,
+        0,
+        1
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 2.3700720999622717,
+      "tokens": 229,
+      "audits": []
+    },
+    {
+      "case": 0,
+      "answer": null,
+      "gold": [
+        1,
+        1,
+        0
+      ],
+      "selected": [
+        0,
+        1
+      ],
+      "published": [
+        0,
+        1
+      ],
+      "seconds": 2.378024000034202,
+      "tokens": 318,
+      "audits": []
+    },
+    {
+      "case": 5,
+      "answer": null,
+      "gold": [
+        1,
+        0,
+        0
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 2.3518496000324376,
+      "tokens": 728,
+      "audits": []
+    },
+    {
+      "case": 4,
+      "answer": null,
+      "gold": [
+        1,
+        0,
+        1
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 2.348010100016836,
+      "tokens": 965,
+      "audits": []
+    },
+    {
+      "case": 1,
+      "answer": null,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [
+        0,
+        1,
+        2
+      ],
+      "seconds": 2.465178599988576,
+      "tokens": 345,
+      "audits": []
+    }
+  ]
+}

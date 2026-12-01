@@ -11,22 +11,25 @@ from urllib.request import Request, urlopen
 
 HERE = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("arm", choices=["plain", "v1.0", "v5.0", "v5.1"])
+parser.add_argument("arm", choices=["plain", "v1.0", "v5.0", "v5.1", "v5.2"])
 parser.add_argument("checkout", type=Path)
 parser.add_argument("output", type=Path)
 parser.add_argument("--task", choices=["selection","slots"], default="selection")
+parser.add_argument("--cases", type=Path, help="Alternative selection fixtures")
 parser.add_argument("--model", default="qwen3-vl:4b")
 parser.add_argument("--seed", type=int, default=51)
 args = parser.parse_args()
-if args.arm in ("v1.0", "v5.0"):
+if args.cases and args.task != "selection":
+    parser.error("--cases requires the selection task")
+if args.arm in ("v1.0", "v5.0", "v5.2"):
     def revision(ref):
         return subprocess.check_output(["git", "-C", str(args.checkout), "rev-parse", ref]).strip()
     if revision("HEAD") != revision(args.arm + "^{}"):
         parser.error("Checkout must match the arm's release tag")
 skill = args.checkout / ".agents/skills/echoquill"
-if args.arm == "v5.1" and not os.getenv("ECHOQUILL_NLI_MODEL"):
-    parser.error("v5.1 requires ECHOQUILL_NLI_MODEL")
-if args.arm != "v5.1":
+if args.arm in ("v5.1","v5.2") and not os.getenv("ECHOQUILL_NLI_MODEL"):
+    parser.error(f"{args.arm} requires ECHOQUILL_NLI_MODEL")
+if args.arm not in ("v5.1","v5.2"):
     os.environ.pop("ECHOQUILL_NLI_MODEL", None)
 if args.arm != "plain":
     sys.path.insert(0, str(skill / "scripts"))
@@ -58,7 +61,7 @@ def schema(key, item, **limits):
             "required": [key]}
 
 
-cases = list(enumerate(json.loads((HERE / "cases.json").read_text(encoding="utf8"))))
+cases = list(enumerate(json.loads((args.cases or HERE / "cases.json").read_text(encoding="utf8"))))
 random.Random(args.seed).shuffle(cases)
 slots = json.loads((HERE / "slots.json").read_text(encoding="utf8"))
 rows = []
@@ -109,7 +112,11 @@ for case, (source, claims, gold) in cases:
                 fact.update(status=verdict["status"], sources=["S0001"], reason=verdict["reason"])
         _, body, audit = render(ledger, draft)
         published = [i for i in selected if claims[i] in body]
-        audits.append(audit)
+        if args.cases:
+            flags = [i for i in published if claims[i] in body.partition("## 独立模型提示复查")[2]]
+            audits.append(dict(disputed=flags, host_verdicts=[v["status"] for v in verdicts]))
+        else:
+            audits.append(audit)
     rows.append(dict(case=case, answer=answer, gold=gold, selected=selected, published=published,
                      seconds=time.perf_counter()-t,tokens=tokens,audits=audits))
     print(args.arm, case, published, flush=True)

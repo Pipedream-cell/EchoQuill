@@ -1,0 +1,198 @@
+{
+  "arm": "v5.2",
+  "task": "selection",
+  "model": "qwen3-vl:4b",
+  "seed": 51,
+  "rows": [
+    {
+      "case": 3,
+      "answer": null,
+      "gold": [
+        0,
+        1,
+        0
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [
+        1
+      ],
+      "seconds": 13.387871299986728,
+      "tokens": 12364,
+      "audits": [
+        {
+          "disputed": [
+            1
+          ],
+          "host_verdicts": [
+            "Ambiguous",
+            "Supported",
+            "Contradicted"
+          ]
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "answer": null,
+      "gold": [
+        0,
+        0,
+        1
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [
+        2
+      ],
+      "seconds": 10.610061999992467,
+      "tokens": 7949,
+      "audits": [
+        {
+          "disputed": [
+            2
+          ],
+          "host_verdicts": [
+            "Contradicted",
+            "Contradicted",
+            "Supported"
+          ]
+        }
+      ]
+    },
+    {
+      "case": 0,
+      "answer": null,
+      "gold": [
+        1,
+        1,
+        0
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [
+        0
+      ],
+      "seconds": 11.382502100022975,
+      "tokens": 8333,
+      "audits": [
+        {
+          "disputed": [
+            0
+          ],
+          "host_verdicts": [
+            "Supported",
+            "Contradicted",
+            "Contradicted"
+          ]
+        }
+      ]
+    },
+    {
+      "case": 5,
+      "answer": null,
+      "gold": [
+        1,
+        0,
+        0
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [
+        0
+      ],
+      "seconds": 12.750957600015681,
+      "tokens": 10073,
+      "audits": [
+        {
+          "disputed": [
+            0
+          ],
+          "host_verdicts": [
+            "Supported",
+            "Contradicted",
+            "Contradicted"
+          ]
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "answer": null,
+      "gold": [
+        1,
+        0,
+        1
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [
+        0,
+        2
+      ],
+      "seconds": 13.196756299992558,
+      "tokens": 11058,
+      "audits": [
+        {
+          "disputed": [
+            0,
+            2
+          ],
+          "host_verdicts": [
+            "Supported",
+            "Contradicted",
+            "Supported"
+          ]
+        }
+      ]
+    },
+    {
+      "case": 1,
+      "answer": null,
+      "gold": [
+        0,
+        1,
+        1
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "published": [
+        1,
+        2
+      ],
+      "seconds": 11.749110599979758,
+      "tokens": 8447,
+      "audits": [
+        {
+          "disputed": [
+            1,
+            2
+          ],
+          "host_verdicts": [
+            "Contradicted",
+            "Supported",
+            "Supported"
+          ]
+        }
+      ]
+    }
+  ]
+}

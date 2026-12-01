@@ -14,7 +14,7 @@ An evidence-grounded Agent Skill for meeting minutes, study notes, and decision 
 ![Local ASR](https://img.shields.io/badge/ASR-local-327d85)
 ![SQLite Optional](https://img.shields.io/badge/SQLite-optional-327d85)
 
-[Download Skill](https://github.com/Pipedream-cell/EchoQuill/releases/download/v5.2/echoquill.zip) · [Quick Start](#quick-start) · [Examples](#examples) · [Architecture](#architecture) · [Evaluation](#evaluation)
+[Download v5.2 Skill](https://github.com/Pipedream-cell/EchoQuill/releases/download/v5.2/echoquill.zip) · [Quick Start](#quick-start) · [Examples](#examples) · [Architecture](#architecture) · [Evaluation](#evaluation)
 
 </div>
 
@@ -201,6 +201,8 @@ A task without a progress report is `UNKNOWN`, not automatically overdue, incomp
 | [Project history](examples/project-memory/) | Task progress and decision changes across three fictional meetings. |
 
 ## Evaluation
+
+[Real meeting records: unassisted host, v1.0, v5.0 and v5.2](benchmarks/public-meetings/)
 
 [v5.2 temporal review and SQLite evaluation](benchmarks/verification/temporal-results.md)
 
