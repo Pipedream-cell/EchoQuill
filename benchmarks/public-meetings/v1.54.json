@@ -1,0 +1,326 @@
+[
+  {
+    "case": 0,
+    "candidate": 0,
+    "gold": 1,
+    "state": "CRITICAL",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.906)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.827)"
+      ]
+    ]
+  },
+  {
+    "case": 0,
+    "candidate": 1,
+    "gold": 1,
+    "state": "CRITICAL",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.832)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.785)"
+      ]
+    ]
+  },
+  {
+    "case": 0,
+    "candidate": 2,
+    "gold": 0,
+    "state": "AMBIGUOUS",
+    "observations": [
+      [
+        "nli.focus",
+        "Contradicted",
+        "Independent NLI: contradiction (0.929)"
+      ],
+      [
+        "nli.context",
+        "Contradicted",
+        "Independent NLI: contradiction (0.672)"
+      ]
+    ]
+  },
+  {
+    "case": 1,
+    "candidate": 0,
+    "gold": 0,
+    "state": "UNSUPPORTED",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.951)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.858)"
+      ]
+    ]
+  },
+  {
+    "case": 1,
+    "candidate": 1,
+    "gold": 1,
+    "state": "UNSUPPORTED",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: entailment (0.649)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.595)"
+      ]
+    ]
+  },
+  {
+    "case": 1,
+    "candidate": 2,
+    "gold": 1,
+    "state": "CRITICAL",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.808)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: entailment (0.640)"
+      ]
+    ]
+  },
+  {
+    "case": 2,
+    "candidate": 0,
+    "gold": 0,
+    "state": "CRITICAL",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.803)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.495)"
+      ]
+    ]
+  },
+  {
+    "case": 2,
+    "candidate": 1,
+    "gold": 0,
+    "state": "UNSUPPORTED",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.644)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.757)"
+      ]
+    ]
+  },
+  {
+    "case": 2,
+    "candidate": 2,
+    "gold": 1,
+    "state": "UNSUPPORTED",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.508)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: entailment (0.509)"
+      ]
+    ]
+  },
+  {
+    "case": 3,
+    "candidate": 0,
+    "gold": 0,
+    "state": "UNSUPPORTED",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.911)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.713)"
+      ]
+    ]
+  },
+  {
+    "case": 3,
+    "candidate": 1,
+    "gold": 1,
+    "state": "UNSUPPORTED",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.941)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.769)"
+      ]
+    ]
+  },
+  {
+    "case": 3,
+    "candidate": 2,
+    "gold": 0,
+    "state": "CRITICAL",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.933)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.845)"
+      ]
+    ]
+  },
+  {
+    "case": 4,
+    "candidate": 0,
+    "gold": 1,
+    "state": "CRITICAL",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.987)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.558)"
+      ]
+    ]
+  },
+  {
+    "case": 4,
+    "candidate": 1,
+    "gold": 0,
+    "state": "CRITICAL",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.976)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.955)"
+      ]
+    ]
+  },
+  {
+    "case": 4,
+    "candidate": 2,
+    "gold": 1,
+    "state": "CRITICAL",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.987)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.892)"
+      ]
+    ]
+  },
+  {
+    "case": 5,
+    "candidate": 0,
+    "gold": 1,
+    "state": "CRITICAL",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.874)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.841)"
+      ]
+    ]
+  },
+  {
+    "case": 5,
+    "candidate": 1,
+    "gold": 0,
+    "state": "CRITICAL",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.904)"
+      ],
+      [
+        "nli.context",
+        "Unassessed",
+        "NLI input exceeds the model context"
+      ]
+    ]
+  },
+  {
+    "case": 5,
+    "candidate": 2,
+    "gold": 0,
+    "state": "CRITICAL",
+    "observations": [
+      [
+        "nli.focus",
+        "Insufficient",
+        "Independent NLI: neutral (0.802)"
+      ],
+      [
+        "nli.context",
+        "Insufficient",
+        "Independent NLI: neutral (0.765)"
+      ]
+    ]
+  }
+]

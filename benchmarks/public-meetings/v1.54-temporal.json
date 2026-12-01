@@ -1,0 +1,66 @@
+[
+  {
+    "claim": "Ship the amber labels on Tuesday.",
+    "gold": false,
+    "current": false,
+    "disputed": true,
+    "body": "# Review\n\n会议纪要 · 来源：holdout.txt\n\n## 关键事实待复核\n\n- 请核对关键事实与原文（条目 1）　[S0](核对记录.md#S0)\n\n[查看原转写与勘误依据](核对记录.md)\n",
+    "audit": "# 核对记录\n\n来源：holdout.txt。时间对应原录音；无时间的文字按段编号。\n\n独立 NLI：已启用（检查通过宿主审核的条目）\n\n## 逐事实证据核验\n\n### 条目 1 · decision · CRITICAL\n\n- Supported · text · “Ship the amber labels on Tuesday.”　Forced host approval [S0](#S0)\n- Ambiguous · temporal.later · “Ship the amber labels on Tuesday.”　Cancel the amber labels shipment until the dye passes inspection. [S2](#S2)\n- Supported · nli.focus · “Ship the amber labels on Tuesday.”　Independent NLI: entailment (0.853) | Ship the amber labels on Tuesday. [S0](#S0)\n\n<a id=\"S0\"></a>\n### S0\n\n原转写　Ship the amber labels on Tuesday.\n\n<a id=\"S1\"></a>\n### S1\n\n原转写　Facilities booked a room.\n\n<a id=\"S2\"></a>\n### S2\n\n原转写　Cancel the amber labels shipment until the dye passes inspection.\n"
+  },
+  {
+    "claim": "批准开放北侧步道。",
+    "gold": false,
+    "current": false,
+    "disputed": true,
+    "body": "# Review\n\n会议纪要 · 来源：holdout.txt\n\n## 关键事实待复核\n\n- 请核对关键事实与原文（条目 1）　[S0](核对记录.md#S0)\n\n[查看原转写与勘误依据](核对记录.md)\n",
+    "audit": "# 核对记录\n\n来源：holdout.txt。时间对应原录音；无时间的文字按段编号。\n\n独立 NLI：已启用（检查通过宿主审核的条目）\n\n## 逐事实证据核验\n\n### 条目 1 · decision · CRITICAL\n\n- Supported · text · “批准开放北侧步道。”　Forced host approval [S0](#S0)\n- Ambiguous · temporal.later · “批准开放北侧步道。”　北侧步道开放计划已撤回。 [S2](#S2)\n- Supported · nli.focus · “批准开放北侧步道。”　Independent NLI: entailment (0.963) | 批准开放北侧步道。 [S0](#S0)\n\n<a id=\"S0\"></a>\n### S0\n\n原转写　批准开放北侧步道。\n\n<a id=\"S1\"></a>\n### S1\n\n原转写　后勤汇报了照明情况。\n\n<a id=\"S2\"></a>\n### S2\n\n原转写　北侧步道开放计划已撤回。\n"
+  },
+  {
+    "claim": "The server migration starts at noon.",
+    "gold": true,
+    "current": true,
+    "disputed": false,
+    "body": "# Review\n\n会议纪要 · 来源：holdout.txt\n\n## 已定事项\n\n- The server migration starts at noon.　[S0](核对记录.md#S0)\n\n[查看原转写与勘误依据](核对记录.md)\n",
+    "audit": "# 核对记录\n\n来源：holdout.txt。时间对应原录音；无时间的文字按段编号。\n\n独立 NLI：已启用（检查通过宿主审核的条目）\n\n## 逐事实证据核验\n\n### 条目 1 · decision · VERIFIED\n\n- Supported · text · “The server migration starts at noon.”　Forced host approval [S0](#S0)\n- Supported · nli.focus · “The server migration starts at noon.”　Independent NLI: entailment (0.980) | The server migration starts at noon. [S0](#S0)\n\n<a id=\"S0\"></a>\n### S0\n\n原转写　The server migration starts at noon.\n\n<a id=\"S1\"></a>\n### S1\n\n原转写　The team discussed parking.\n\n<a id=\"S2\"></a>\n### S2\n\n原转写　Parking permits were revoked.\n"
+  },
+  {
+    "claim": "向档案馆交付两份副本。",
+    "gold": true,
+    "current": false,
+    "disputed": true,
+    "body": "# Review\n\n会议纪要 · 来源：holdout.txt\n\n## 关键事实待复核\n\n- 请核对关键事实与原文（条目 1）　[S0](核对记录.md#S0)\n\n[查看原转写与勘误依据](核对记录.md)\n",
+    "audit": "# 核对记录\n\n来源：holdout.txt。时间对应原录音；无时间的文字按段编号。\n\n独立 NLI：已启用（检查通过宿主审核的条目）\n\n## 逐事实证据核验\n\n### 条目 1 · decision · CRITICAL\n\n- Supported · text · “向档案馆交付两份副本。”　Forced host approval [S0](#S0)\n- Insufficient · nli.focus · “向档案馆交付两份副本。”　Independent NLI: entailment (0.756) | 向档案馆交付两份副本。 [S0](#S0)\n\n<a id=\"S0\"></a>\n### S0\n\n原转写　向档案馆交付两份副本。\n\n<a id=\"S1\"></a>\n### S1\n\n原转写　下午另开采购会。\n\n<a id=\"S2\"></a>\n### S2\n\n原转写　撤回购买投影机的申请。\n"
+  },
+  {
+    "claim": "Boris owns the translation.",
+    "gold": false,
+    "current": false,
+    "disputed": true,
+    "body": "# Review\n\n会议纪要 · 来源：holdout.txt\n\n## 关键事实待复核\n\n- 请核对关键事实与原文（条目 1）　[S0](核对记录.md#S0)\n\n[查看原转写与勘误依据](核对记录.md)\n",
+    "audit": "# 核对记录\n\n来源：holdout.txt。时间对应原录音；无时间的文字按段编号。\n\n独立 NLI：已启用（检查通过宿主审核的条目）\n\n## 逐事实证据核验\n\n### 条目 1 · decision · CRITICAL\n\n- Supported · text · “Boris owns the translation.”　Forced host approval [S0](#S0)\n- Contradicted · nli.focus · “Boris owns the translation.”　Independent NLI: contradiction (0.845) | Anika owns the translation. [S0](#S0)\n\n<a id=\"S0\"></a>\n### S0\n\n原转写　Anika owns the translation.\n\n<a id=\"S1\"></a>\n### S1\n\n原转写　The glossary is ready.\n"
+  },
+  {
+    "claim": "The contract was signed.",
+    "gold": false,
+    "current": false,
+    "disputed": true,
+    "body": "# Review\n\n会议纪要 · 来源：holdout.txt\n\n## 关键事实待复核\n\n- 请核对关键事实与原文（条目 1）　[S0](核对记录.md#S0)\n\n[查看原转写与勘误依据](核对记录.md)\n",
+    "audit": "# 核对记录\n\n来源：holdout.txt。时间对应原录音；无时间的文字按段编号。\n\n独立 NLI：已启用（检查通过宿主审核的条目）\n\n## 逐事实证据核验\n\n### 条目 1 · decision · CRITICAL\n\n- Supported · text · “The contract was signed.”　Forced host approval [S0](#S0)\n- Insufficient · nli.focus · “The contract was signed.”　Independent NLI: neutral (0.554) | Only the invoice was signed. [S0](#S0)\n\n<a id=\"S0\"></a>\n### S0\n\n原转写　Only the invoice was signed.\n\n<a id=\"S1\"></a>\n### S1\n\n原转写　The clerk went home.\n"
+  },
+  {
+    "claim": "Rachel sealed the return parcel.",
+    "gold": true,
+    "current": true,
+    "disputed": false,
+    "body": "# Review\n\n会议纪要 · 来源：holdout.txt\n\n## 已定事项\n\n- Rachel sealed the return parcel.　[S0](核对记录.md#S0)\n\n[查看原转写与勘误依据](核对记录.md)\n",
+    "audit": "# 核对记录\n\n来源：holdout.txt。时间对应原录音；无时间的文字按段编号。\n\n独立 NLI：已启用（检查通过宿主审核的条目）\n\n## 逐事实证据核验\n\n### 条目 1 · decision · VERIFIED\n\n- Supported · text · “Rachel sealed the return parcel.”　Forced host approval [S0](#S0)\n- Supported · nli.focus · “Rachel sealed the return parcel.”　Independent NLI: entailment (0.907) | Rachel sealed the return parcel. [S0](#S0)\n\n<a id=\"S0\"></a>\n### S0\n\n原转写　Rachel sealed the return parcel.\n\n<a id=\"S1\"></a>\n### S1\n\n原转写　The courier arrives tomorrow.\n"
+  },
+  {
+    "claim": "质检员封存了样品。",
+    "gold": true,
+    "current": true,
+    "disputed": false,
+    "body": "# Review\n\n会议纪要 · 来源：holdout.txt\n\n## 已定事项\n\n- 质检员封存了样品。　[S0](核对记录.md#S0)\n\n[查看原转写与勘误依据](核对记录.md)\n",
+    "audit": "# 核对记录\n\n来源：holdout.txt。时间对应原录音；无时间的文字按段编号。\n\n独立 NLI：已启用（检查通过宿主审核的条目）\n\n## 逐事实证据核验\n\n### 条目 1 · decision · VERIFIED\n\n- Supported · text · “质检员封存了样品。”　Forced host approval [S0](#S0)\n- Supported · nli.focus · “质检员封存了样品。”　Independent NLI: entailment (0.950) | 质检员封存了样品。 [S0](#S0)\n\n<a id=\"S0\"></a>\n### S0\n\n原转写　质检员封存了样品。\n\n<a id=\"S1\"></a>\n### S1\n\n原转写　明天检查温度。\n"
+  }
+]

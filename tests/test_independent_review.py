@@ -60,7 +60,7 @@ class IndependentReviewTests(unittest.TestCase):
 
 
 class ReviewPriorityTests(unittest.TestCase):
-    def test_neutral_background_appears_once_with_source_and_shared_heading(self):
+    def test_unsupported_background_is_only_in_the_source_log(self):
         from render import render
         ledger = {"version": 1, "source": "test.txt", "segments": [
             {"id": "S1", "raw": "The group discussed accessibility.", "start": None, "end": None}]}
@@ -75,12 +75,11 @@ class ReviewPriorityTests(unittest.TestCase):
         with patch.dict(os.environ, ECHOQUILL_NLI_MODEL="test"), patch("nli.model") as model:
             model.return_value.predict.return_value = ("Insufficient", "neutral")
             _, body, audit = render(ledger, draft)
-        self.assertEqual(body.count("## 背景摘录 · 独立模型未能确认"), 1)
-        self.assertNotIn("[待复核]", body)
+        self.assertIn("2 项未列入正式结论", body)
         for item in items:
-            self.assertEqual(body.count(item["text"]), 1)
-            self.assertIn("S1", next(line for line in body.splitlines() if item["text"] in line))
-        self.assertEqual(audit.count(" · INCONCLUSIVE"), 2)
+            self.assertNotIn(item["text"], body)
+            self.assertIn(item["text"], audit)
+        self.assertEqual(audit.count(" · UNSUPPORTED"), 2)
 
     def test_conflicts_unassessed_inputs_and_priority_items_keep_individual_flags(self):
         from verify import review_state
@@ -97,4 +96,5 @@ class ReviewPriorityTests(unittest.TestCase):
         ]:
             with self.subTest(field=field, status=status, overrides=overrides):
                 findings = [(field, "claim", status, "reason", ["S1"])]
-                self.assertEqual(review_state(background | overrides, findings), "DISPUTED")
+                self.assertEqual(review_state(background | overrides, findings),
+                                 "CRITICAL" if overrides else "AMBIGUOUS")

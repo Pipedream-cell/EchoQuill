@@ -8,15 +8,17 @@
 
 An evidence-grounded Agent Skill for meeting minutes, study notes, and decision tracking.
 
-[![Version](https://img.shields.io/badge/version-v5.2-327d85)](https://github.com/Pipedream-cell/EchoQuill/tree/v5.2)
+[![Version](https://img.shields.io/badge/version-v1.54-327d85)](https://github.com/Pipedream-cell/EchoQuill/tree/v1.54)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-327d85)
 ![Agent Skill](https://img.shields.io/badge/Agent-Skill-327d85)
 ![Local ASR](https://img.shields.io/badge/ASR-local-327d85)
 ![SQLite Optional](https://img.shields.io/badge/SQLite-optional-327d85)
 
-[Download v5.2 Skill](https://github.com/Pipedream-cell/EchoQuill/releases/download/v5.2/echoquill.zip) · [Quick Start](#quick-start) · [Examples](#examples) · [Architecture](#architecture) · [Evaluation](#evaluation)
+[Download v1.54 Skill](https://github.com/Pipedream-cell/EchoQuill/releases/download/v1.54/echoquill.zip) · [Quick Start](#quick-start) · [Examples](#examples) · [Architecture](#architecture) · [Evaluation](#evaluation)
 
 </div>
+
+**Choose your edition.** For a lecture or a talk, v1.0 turns the recording into study notes or a short report with source references. For meetings where owners, deadlines or budgets matter, v1.54 adds risk-adaptive review. [Download the original v1.0 skill](https://github.com/Pipedream-cell/EchoQuill/releases/download/v1.0/echoquill.zip) · [v1.54 review results](benchmarks/public-meetings/v1.54.md)
 
 ---
 
@@ -79,7 +81,7 @@ The installer targets `~/.codex/skills/echoquill` by default (or the skills dire
 | Skip audio dependencies | `-TextOnly` | `--text-only` |
 | Custom skill directory | `-SkillsDir "D:\MyAssistant\skills"` | `--skills-dir "/path/to/skills"` |
 
-Alternatively, [download the v5.2 ZIP](https://github.com/Pipedream-cell/EchoQuill/releases/download/v5.2/echoquill.zip) and extract it into your assistant's skill directory, with `SKILL.md` inside the `echoquill` folder. For manual audio setup, install the pinned dependencies in the Python environment used by your assistant:
+Alternatively, [download the v1.54 ZIP](https://github.com/Pipedream-cell/EchoQuill/releases/download/v1.54/echoquill.zip) and extract it into your assistant's skill directory, with `SKILL.md` inside the `echoquill` folder. For manual audio setup, install the pinned dependencies in the Python environment used by your assistant:
 
 ```bash
 python -m pip install faster-whisper==1.2.1 av==15.1.0

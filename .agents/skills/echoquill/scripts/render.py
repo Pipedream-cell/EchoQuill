@@ -8,7 +8,8 @@ from tempfile import TemporaryDirectory
 from urllib.parse import quote as urlquote
 
 from decisions import EVENTS, timelines
-from verify import verify, review_state
+from verify import verify
+from review_policy import alert_key, disposition
 
 MODES = {
     "meeting": ("会议纪要", {"decision": "已定事项", "context": "讨论要点", "action": "行动项", "open": "待定事项"}),
@@ -104,9 +105,10 @@ def render(ledger, draft, media_url=None):
     groups = {kind: [] for kind in kinds}
     checks = []
     events = []
-    disputed_events = set()
-    flagged = []
+    flagged = {}
     background = []
+    unknown_owners = {}
+    alerted_segments = set()
     withheld = 0
     corrected = False
     for number, item in enumerate(items, 1):
@@ -121,13 +123,14 @@ def render(ledger, draft, media_url=None):
         original = item
         original_text = text
         item, findings = verify(ledger, draft, item)
-        state = review_state(item, findings)
-        if state == "DISPUTED":
-            cites = " **[待复核]** " + cites
-            flagged.append(f"- {text}　{cites}")
-            if is_event:
-                disputed_events.add(item["decision_id"])
-        checks.extend([f"### 条目 {number} · {kind} · {state}", ""])
+        state = disposition(original, item, findings)
+        if state == "CRITICAL":
+            issue = alert_key(original, findings)
+            alerted_segments.update(i for field, _, _, _, ids in findings if field == "asr.readings" for i in ids)
+            problem = next((why for field, _, _, why, _ in findings if field == "asr.readings"), None)
+            label = "请回听并比较两种转写候选" if problem else "请核对关键事实与原文"
+            flagged.setdefault(issue, [label, cites, []])[2].append(str(number))
+        checks.extend([f'<a id="review-{number}"></a>', f"### 条目 {number} · {kind} · {state}", ""])
         for field, span, status, reason, ids in findings:
             links = "、".join(f"[{key}](#{key})" for key in ids)
             checks.append(f"- {status} · {field} · “{span}”　{reason} {links}")
@@ -135,14 +138,17 @@ def render(ledger, draft, media_url=None):
             corrected = True
             checks.append(f'- Supported · 校正后 · “{item["text"]}”')
         checks.append("")
-        if state == "INCONCLUSIVE":
-            background.append(f'- {item["text"]}　{cites}')
-            continue
+        publish = state in {"VERIFIED", "CORRECTABLE"}
         if is_event:
-            events.append((original, item is not None))
+            events.append((item if publish else original, publish))
             continue
-        if item is None:
-            withheld += 1
+        if not publish:
+            if state == "AMBIGUOUS":
+                background.append(f"- 条目 {number} · 原文存在多种解读。　{cites}")
+            elif state == "UNSUPPORTED":
+                withheld += 1
+                if any(f == "owner" and status == "Insufficient" for f, _, status, _, _ in findings):
+                    unknown_owners[cites] = f"- 此处未能确认负责人。　{cites}"
             continue
         text = item["text"]
         if kind == "action":
@@ -174,7 +180,7 @@ def render(ledger, draft, media_url=None):
                 location = f'[{locate(row)}](#{row["id"]})'
                 history.append(f'- {location} · {label}（{state}） · 原话：“{proof["quote"]}”')
             history.append("")
-            if complete and topic not in disputed_events:
+            if complete:
                 latest = ordered[-1]
                 state, label = EVENTS[latest["event"]]
                 cites = "、".join(citation(segments[k], names) for k in dict.fromkeys(p["id"].strip() for p in latest["evidence"]))
@@ -210,23 +216,28 @@ def render(ledger, draft, media_url=None):
         audit.extend(["## 决策时间线", "", *history])
     audit.extend(["独立 NLI：" + ("已启用（检查通过宿主审核的条目）" if os.getenv("ECHOQUILL_NLI_MODEL") else "未启用"), ""])
     audit.extend(["## 逐事实证据核验", "", *checks])
+    if unknown_owners:
+        body.extend(["## 未明确的信息", "", *unknown_owners.values(), ""])
     if background:
-        body.extend(["## 背景摘录 · 独立模型未能确认", "", *background, ""])
+        body.extend(["## 尚有歧义", "", *background, ""])
     if flagged:
-        body.extend(["## 独立模型提示复查", "", *flagged, ""])
+        body.extend(["## 关键事实待复核", ""])
+        for label, cites, numbers in flagged.values():
+            body.append(f'- {label}（条目 {", ".join(numbers)}）　{cites} · [核验详情]({AUDIT}#review-{numbers[0]})')
+        body.append("")
     if withheld or corrected:
         body[0] = f"# {mode_name}"
     if withheld:
-        body.extend([f"有 {withheld} 项待核，详见[逐事实证据核验]({AUDIT})。", ""])
+        body.extend([f"有 {withheld} 项未列入正式结论，详见[逐事实证据核验]({AUDIT})。", ""])
     differences = [citation(row, names) for row in segments.values()
-                   if row.get("second_pass", {}).get("status") == "disagree"]
+                   if row.get("second_pass", {}).get("status") == "disagree" and row["id"] not in alerted_segments]
     if differences:
-        body.extend(["## 复识有差异，建议回听", "", "、".join(differences), ""])
+        audit.extend(["## 其余复识差异", "", "、".join(differences), ""])
     if ledger.get("origin", {}).get("second_pass", {}).get("strategy") == "task":
         pending = [citation(row, names) for row in segments.values() if row.get("second_pass", {}).get("status")
                    in {"failed", "over_budget", "time_budget", "empty"}]
         if pending:
-            body.extend(["## 关键事实待回听", "", "、".join(pending), ""])
+            audit.extend(["## 尚待复听的片段", "", "、".join(pending), ""])
     review = []
     for key, row in segments.items():
         audit.extend([f'<a id="{key}"></a>', f"### {key} · {locate(row)}" if row["start"] is not None else f"### {key}",

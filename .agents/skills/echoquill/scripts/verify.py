@@ -118,7 +118,40 @@ def review_item(ledger, draft, item):
 
 
 def verify(ledger, draft, item):
+    from nli import APPROVAL, amount
     accepted, findings = review_item(ledger, draft, item)
+    cited = {p["id"] for p in item["evidence"]}
+    rows = [r for r in ledger["segments"] if r["id"] in cited]
+    conflicts = [r for r in rows if r.get("second_pass", {}).get("status") == "disagree"]
+    if conflicts:
+        for row in conflicts:
+            readings = row["raw"] + " / " + row["second_pass"].get("text", "")
+            findings.append(("asr.readings", item["text"], "Ambiguous", readings, [row["id"]]))
+        return accepted, findings
+
+    # A single unqualified approval in the entire record permits one exact-source repair.
+    if (len(rows) == len(ledger["segments"]) == 1 and not draft.get("corrections")
+            and item["kind"] in {"context", "decision"}
+            and not any(item.get(k) for k in fields(item) if k != "text")
+            and (accepted is not None or (
+                item.get("review", {}).get("context") == fingerprint(ledger, draft, item)
+                and findings and all(f[0] == "text" for f in findings)
+                and any(f[2] == "Contradicted" for f in findings)))):
+        source = rows[0]["raw"].strip()
+        actual, proposed = APPROVAL.fullmatch(source), APPROVAL.fullmatch(item["text"].strip())
+        if (actual and proposed and amount(actual) != amount(proposed)
+                and len(item["evidence"]) == 1 and item["evidence"][0]["quote"].strip() == source):
+            candidate = dict(item, text=source)
+            # Recheck the complete replacement against the original approved statement.
+            if APPROVAL.fullmatch(candidate["text"]) and candidate["text"] == rows[0]["raw"].strip():
+                accepted = candidate
+                findings.append(("repair.amount", source, "Supported", "已按完整批准原话重验", [rows[0]["id"]]))
+    if accepted is not None and accepted["text"] != item["text"] and not any(
+            f[0] == "repair.amount" for f in findings):
+        rechecked = explicit_assignment(ledger, draft, accepted)
+        if not rechecked or not rechecked[0] or any(f[2] != "Supported" for f in rechecked[1]):
+            return None, findings
+        findings.extend(rechecked[1])
     directory = os.environ.get("ECHOQUILL_NLI_MODEL")
     if accepted is not None and directory:
         from nli import gate
@@ -126,29 +159,11 @@ def verify(ledger, draft, item):
     return accepted, findings
 
 
-# Keep explicit quantities, dates and commitments visible even when a host
-# files them under background. The item kind is the primary routing signal.
-PRIORITY_DETAIL = re.compile(
-    r"\d|[$€£¥￥%]|\b(?:percent|dollars?|yuan|million|billion|quarter|half|deadline|"
-    r"today|tomorrow|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday|"
-    r"approved?|adopted|decided|resolved|cancelled|revoked|assigned)\b|"
-    r"百分之|[零〇一二两三四五六七八九十百千万亿]+(?:元|月|日|年|点|份|万|亿)|"
-    r"(?:星期|周)[一二三四五六日天]|明天|今天|截止|批准|决定|撤回|取消|负责人", re.I)
-
-
 def review_state(item, findings):
-    if item is None:
-        return "REJECTED"
-    issues = [(field, status) for field, _, status, _, _ in findings
-              if field.startswith(("nli.", "temporal.")) and status != "Supported"]
-    if not issues:
-        return "VERIFIED"
-    if (item["kind"] == "context"
-            and not any(item.get(field) for field in fields(item) if field != "text")
-            and not PRIORITY_DETAIL.search(item["text"])
-            and all(field.startswith("nli.") and status == "Insufficient" for field, status in issues)):
-        return "INCONCLUSIVE"
-    return "DISPUTED"
+    # Compatibility for historical replay scripts. New consumers pass the original
+    # item to disposition so that a withheld critical fact keeps its importance.
+    from review_policy import disposition
+    return disposition(item, item, findings) if item is not None else "UNSUPPORTED"
 
 
 def main():

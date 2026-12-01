@@ -10,7 +10,8 @@ from pathlib import Path
 
 from decisions import EVENTS, TRANSITIONS
 from render import render
-from verify import verify, review_state
+from verify import verify
+from review_policy import disposition
 
 TASK_STATES = {"in_progress": "IN_PROGRESS", "completed": "COMPLETED", "cancelled": "CANCELLED"}
 FINAL_TASK = {"COMPLETED", "CANCELLED"}
@@ -50,14 +51,16 @@ def collect(meeting, ledger, draft):
         else:
             continue
         checked, findings = verify(ledger, draft, item)
-        if checked is None:
+        outcome = disposition(item, checked, findings)
+        if checked is None and any(f[0] == "item" for f in findings):
             raise ValueError(f"第 {n} 条追踪事实尚未通过复核，本次会议未入库")
+        stored = checked if checked is not None else item
         if "track_id" in item:
             key = identifier(item["track_id"])
         elif kind == "decision_event":
             key = f'{meeting}/{item["decision_id"]}'
         else:
-            identity = [kind, checked["text"], checked.get("owner"), item["evidence"]]
+            identity = [kind, stored["text"], stored.get("owner"), item["evidence"]]
             digest = hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()[:16]
             key = f"{meeting}/{kind}-{digest}"
         replaces = item.get("replaces")
@@ -72,9 +75,9 @@ def collect(meeting, ledger, draft):
         pos, anchor = sources[proof[0]["segment"]]
         order = (anchor["start"] if anchor["start"] is not None else pos, pos,
                  anchor["raw"].index(proof[0]["quote"]), n)
-        events.append((order, dict(key=key, category=category, state=state, text=checked["text"],
-                                   owner=checked.get("owner"), due=checked.get("due"), replaces=replaces,
-                                   evidence=proof, review_state=review_state(checked, findings),
+        events.append((order, dict(key=key, category=category, state=state, text=stored["text"],
+                                   owner=stored.get("owner"), due=stored.get("due"), replaces=replaces,
+                                   evidence=proof, review_state=outcome,
                                    review_findings=findings)))
     return [event for _, event in sorted(events, key=lambda pair: pair[0])]
 
@@ -94,7 +97,7 @@ def replay(db, cutoff=None):
     tracks = {}
     changes = []
     for event in records(db, cutoff):
-        if event.get("review_state") == "DISPUTED":
+        if event.get("review_state") not in (None, "VERIFIED", "CORRECTABLE"):
             continue
         key, category, state = event["key"], event["category"], event["state"]
         history = tracks.setdefault(key, [])
@@ -166,7 +169,7 @@ def ingest(db, meeting, held, ledger, draft, replace=False):
 
 def query(db, kind, since=None, until=None, as_of=None, owner=None, unresolved=False):
     if kind == "disputes":
-        return [e for e in records(db, as_of) if e.get("review_state") == "DISPUTED"
+        return [e for e in records(db, as_of) if e.get("review_state") not in (None, "VERIFIED", "CORRECTABLE")
                 and (not since or since <= e["held"][:10]) and (not until or e["held"][:10] <= until)]
     tracks, changes = replay(db, as_of)
     def in_range(event):

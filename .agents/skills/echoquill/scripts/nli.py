@@ -55,15 +55,15 @@ def model(directory):
 
 
 # Only unambiguous, single-budget approval statements qualify for a numeric veto.
-MONEY = r"(?:[¥￥]\s*)?(?P<number>\d+(?:,\d{3})*(?:\.\d+)?|[一二两三四五六七八九])\s*(?P<scale>万)?\s*(?:元|yuan)?"
-APPROVAL = re.compile(r"(?:(?:主持[：:]\s*)?(?:最终)?批准(?:项目)?预算(?:为)?|(?:the chair approved|the approved budget is)\s+)" + MONEY + r"[。.!！]?", re.I)
+MONEY = r"(?:[¥￥]\s*)?(?P<number>\d+(?:,\d{3})*(?:\.\d+)?|[一二两三四五六七八九十])\s*(?P<scale>万)?\s*(?:元|yuan)?"
+APPROVAL = re.compile(r"(?:(?:主持[：:]\s*)?(?:最终)?批准(?:的)?(?:项目)?预算(?:为)?|(?:the chair approved|the approved budget is)\s+)" + MONEY + r"[。.!！]?", re.I)
 BUDGET = re.compile(r"(?:项目)?预算为\s*" + MONEY + r"[。.]?")
 
 
 def amount(match):
     raw = match["number"].replace(",", "")
     digits = dict(zip("一二两三四五六七八九", "1223456789"))
-    return Decimal(digits.get(raw, raw)) * (10000 if match["scale"] else 1)
+    return Decimal(digits.get(raw, '10' if raw == '十' else raw)) * (10000 if match["scale"] else 1)
 
 
 def sentences(text):
