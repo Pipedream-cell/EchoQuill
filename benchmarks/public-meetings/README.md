@@ -55,3 +55,20 @@ python benchmarks/public-meetings/report.py
 ```
 
 The four JSON reports in this directory record the case order, selected and published candidates, review flags, host token counts and elapsed time.
+
+## Trial of review priorities
+
+We replayed the same six records against tagged v5.2 and the trial verifier, keeping the host selections fixed. Of the eight supported statements the host published, v5.2 marked all eight for individual review. The trial marked five for individual review and grouped three under a shared inconclusive-background heading. Those three included the November vote with no dissents. Each still has an evidence link. The number independently verified remained zero.
+
+We also forced host approval of all 18 candidates to test the cost of lowering alert priority. Of the nine unsupported claims, seven retained individual warnings and two moved to the inconclusive group. Both had neutral NLI judgments. One incorrectly said the target range was unchanged, and the other described an open font-sizing discussion as settled. Neither was marked verified. On the separate eight-case temporal regression set, all four unsupported decisions stayed outside trusted project memory and three of four supported decisions entered it.
+
+This replay isolates review routing. It does not measure new end-to-end latency or summary accuracy. All public-meeting candidates were represented as background items, which makes these results sensitive to the item types an assistant assigns. The six development records were used to design this change.
+
+With the inputs and verifier configured as above, reproduce the individual judgments with:
+
+```sh
+python benchmarks/public-meetings/replay.py ../eq-v52 public-input.json old-replay.json
+python benchmarks/public-meetings/replay.py . public-input.json trial-replay.json
+```
+
+[Trial verdicts and model scores](priority-replay.json)

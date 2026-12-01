@@ -57,3 +57,44 @@ class IndependentReviewTests(unittest.TestCase):
     def test_no_silent_fallback(self, _):
         with self.assertRaisesRegex(RuntimeError, "missing weights"):
             verify(self.ledger, self.draft, self.item)
+
+
+class ReviewPriorityTests(unittest.TestCase):
+    def test_neutral_background_appears_once_with_source_and_shared_heading(self):
+        from render import render
+        ledger = {"version": 1, "source": "test.txt", "segments": [
+            {"id": "S1", "raw": "The group discussed accessibility.", "start": None, "end": None}]}
+        items = [{"kind": "context", "text": text, "evidence": [
+            {"id": "S1", "quote": ledger["segments"][0]["raw"]}]}
+            for text in ("Accessibility came up.", "The group discussed access.")]
+        draft = {"title": "Notes", "mode": "meeting", "items": items, "corrections": []}
+        for item in items:
+            item["review"] = form(ledger, draft, item)
+            for fact in item["review"]["facts"]:
+                fact.update(status="Supported", sources=["S1"], reason="Host review")
+        with patch.dict(os.environ, ECHOQUILL_NLI_MODEL="test"), patch("nli.model") as model:
+            model.return_value.predict.return_value = ("Insufficient", "neutral")
+            _, body, audit = render(ledger, draft)
+        self.assertEqual(body.count("## 背景摘录 · 独立模型未能确认"), 1)
+        self.assertNotIn("[待复核]", body)
+        for item in items:
+            self.assertEqual(body.count(item["text"]), 1)
+            self.assertIn("S1", next(line for line in body.splitlines() if item["text"] in line))
+        self.assertEqual(audit.count(" · INCONCLUSIVE"), 2)
+
+    def test_conflicts_unassessed_inputs_and_priority_items_keep_individual_flags(self):
+        from verify import review_state
+        background = {"kind": "context", "text": "People discussed the plan."}
+        for field, status, overrides in [
+            ("temporal.later", "Ambiguous", {}),
+            ("nli.focus", "Contradicted", {}),
+            ("nli.context", "Unassessed", {}),
+            ("nli.focus", "Insufficient", {"kind": "decision"}),
+            ("nli.focus", "Insufficient", {"kind": "action"}),
+            ("nli.focus", "Insufficient", {"text": "The deadline is Friday."}),
+            ("nli.focus", "Insufficient", {"text": "成本为五万元。"}),
+            ("nli.focus", "Insufficient", {"progress": "completed", "track_id": "task"}),
+        ]:
+            with self.subTest(field=field, status=status, overrides=overrides):
+                findings = [(field, "claim", status, "reason", ["S1"])]
+                self.assertEqual(review_state(background | overrides, findings), "DISPUTED")

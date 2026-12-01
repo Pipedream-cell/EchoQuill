@@ -126,13 +126,29 @@ def verify(ledger, draft, item):
     return accepted, findings
 
 
+# Keep explicit quantities, dates and commitments visible even when a host
+# files them under background. The item kind is the primary routing signal.
+PRIORITY_DETAIL = re.compile(
+    r"\d|[$€£¥￥%]|\b(?:percent|dollars?|yuan|million|billion|quarter|half|deadline|"
+    r"today|tomorrow|yesterday|monday|tuesday|wednesday|thursday|friday|saturday|sunday|"
+    r"approved?|adopted|decided|resolved|cancelled|revoked|assigned)\b|"
+    r"百分之|[零〇一二两三四五六七八九十百千万亿]+(?:元|月|日|年|点|份|万|亿)|"
+    r"(?:星期|周)[一二三四五六日天]|明天|今天|截止|批准|决定|撤回|取消|负责人", re.I)
+
+
 def review_state(item, findings):
     if item is None:
         return "REJECTED"
-    if any(field.startswith(("nli.", "temporal.")) and status != "Supported"
-           for field, _, status, _, _ in findings):
-        return "DISPUTED"
-    return "VERIFIED"
+    issues = [(field, status) for field, _, status, _, _ in findings
+              if field.startswith(("nli.", "temporal.")) and status != "Supported"]
+    if not issues:
+        return "VERIFIED"
+    if (item["kind"] == "context"
+            and not any(item.get(field) for field in fields(item) if field != "text")
+            and not PRIORITY_DETAIL.search(item["text"])
+            and all(field.startswith("nli.") and status == "Insufficient" for field, status in issues)):
+        return "INCONCLUSIVE"
+    return "DISPUTED"
 
 
 def main():

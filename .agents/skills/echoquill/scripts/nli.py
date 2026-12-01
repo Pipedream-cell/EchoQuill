@@ -30,7 +30,7 @@ class EntailmentModel:
 
         pair = self.tokenizer.encode(premise, claim)
         if len(pair.ids) > self.limit:
-            return "Insufficient", "NLI input exceeds the model context"
+            return "Unassessed", "NLI input exceeds the model context"
         values = {"input_ids": pair.ids, "attention_mask": pair.attention_mask,
                   "token_type_ids": pair.type_ids}
         feed = {x.name: np.array([values[x.name]], dtype=np.int64)

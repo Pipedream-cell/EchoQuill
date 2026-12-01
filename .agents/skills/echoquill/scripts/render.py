@@ -106,6 +106,7 @@ def render(ledger, draft, media_url=None):
     events = []
     disputed_events = set()
     flagged = []
+    background = []
     withheld = 0
     corrected = False
     for number, item in enumerate(items, 1):
@@ -134,6 +135,9 @@ def render(ledger, draft, media_url=None):
             corrected = True
             checks.append(f'- Supported · 校正后 · “{item["text"]}”')
         checks.append("")
+        if state == "INCONCLUSIVE":
+            background.append(f'- {item["text"]}　{cites}')
+            continue
         if is_event:
             events.append((original, item is not None))
             continue
@@ -206,6 +210,8 @@ def render(ledger, draft, media_url=None):
         audit.extend(["## 决策时间线", "", *history])
     audit.extend(["独立 NLI：" + ("已启用（检查通过宿主审核的条目）" if os.getenv("ECHOQUILL_NLI_MODEL") else "未启用"), ""])
     audit.extend(["## 逐事实证据核验", "", *checks])
+    if background:
+        body.extend(["## 背景摘录 · 独立模型未能确认", "", *background, ""])
     if flagged:
         body.extend(["## 独立模型提示复查", "", *flagged, ""])
     if withheld or corrected:
