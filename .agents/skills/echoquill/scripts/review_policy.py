@@ -19,14 +19,14 @@ def disposition(original, checked, findings):
     if (unresolved == [("nli.focus", "Insufficient")]
             and any(f == "nli.context" and s == "Supported" for f, _, s, _, _ in findings)):
         unresolved = []
-    date_proof = next((s for f, _, s, _, _ in findings if f == "rule.publication_date"), None)
-    if date_proof == "Supported":
-        # An exact, complete source proves the field when the model abstains.
-        # Contradiction, Unassessed, timeline and ASR findings still block.
+    typed = [(f, s) for f, _, s, _, _ in findings
+             if f in {"rule.publication_date", "rule.monetary_policy"}]
+    if typed and all(s == "Supported" for _, s in typed):
+        # Verified fields can resolve abstention, not contradiction, Unassessed,
+        # timeline or ASR findings.
         unresolved = [(f, s) for f, s in unresolved
                       if not (f.startswith("nli.") and s == "Insufficient")]
-    elif date_proof == "Contradicted":
-        unresolved.append(("rule.publication_date", "Contradicted"))
+    unresolved.extend((f, s) for f, s in typed if s != "Supported")
     if checked is not None and not unresolved:
         return "CORRECTABLE" if original["text"] != checked["text"] else "VERIFIED"
     conflicts = unresolved if checked is not None else issues

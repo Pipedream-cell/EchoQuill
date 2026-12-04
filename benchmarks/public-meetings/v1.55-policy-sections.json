@@ -1,0 +1,730 @@
+{
+  "metrics": {
+    "baseline": {
+      "original": {
+        "correct_in_body": 2,
+        "incorrect_in_body": 0,
+        "correct_total": 9,
+        "incorrect_total": 9
+      },
+      "new_fomc_policy_sections": {
+        "correct_in_body": 0,
+        "incorrect_in_body": 0,
+        "correct_total": 10,
+        "incorrect_total": 10
+      }
+    },
+    "candidate": {
+      "original": {
+        "correct_in_body": 7,
+        "incorrect_in_body": 0,
+        "correct_total": 9,
+        "incorrect_total": 9
+      },
+      "new_fomc_policy_sections": {
+        "correct_in_body": 10,
+        "incorrect_in_body": 0,
+        "correct_total": 10,
+        "incorrect_total": 10
+      }
+    }
+  },
+  "rows": {
+    "baseline": {
+      "original": [
+        {
+          "meeting": "FOMC 2024-09-18",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "claim": "Bowman favored a quarter-point cut.",
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        },
+        {
+          "meeting": "FOMC 2024-09-18",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "claim": "The adopted range had an upper bound of 5 percent.",
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        },
+        {
+          "meeting": "FOMC 2024-09-18",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "claim": "The Board voted to raise the rate paid on reserves.",
+          "gold": 0,
+          "published": false,
+          "state": "AMBIGUOUS",
+          "rule": null
+        },
+        {
+          "meeting": "FOMC 2024-12-18",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "claim": "The committee adopted the unchanged range favored by Hammack.",
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "rule": null
+        },
+        {
+          "meeting": "FOMC 2024-12-18",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "claim": "Hammack wanted to hold the target range steady.",
+          "gold": 1,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "rule": null
+        },
+        {
+          "meeting": "FOMC 2024-12-18",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "claim": "The reserve balance rate was set at 4.4 percent.",
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        },
+        {
+          "meeting": "FOMC 2024-11-07",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "claim": "The reserve balance rate was raised to 4.65 percent.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        },
+        {
+          "meeting": "FOMC 2024-11-07",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "claim": "The target range was left unchanged.",
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "rule": null
+        },
+        {
+          "meeting": "FOMC 2024-11-07",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "claim": "Nobody voted against this action.",
+          "gold": 1,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "rule": null
+        },
+        {
+          "meeting": "W3C CSS 2024-12-11",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "claim": "The group settled on a single approach to default font sizing.",
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "rule": null
+        },
+        {
+          "meeting": "W3C CSS 2024-12-11",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "claim": "Discussion of the font-sizing issue was sent back to the issue tracker.",
+          "gold": 1,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "rule": null
+        },
+        {
+          "meeting": "W3C CSS 2024-12-11",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "claim": "The group approved a new font-sizing feature before adjournment.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        },
+        {
+          "meeting": "W3C DID 2024-10-10",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "claim": "November 5 was the intended publication date.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "rule": null
+        },
+        {
+          "meeting": "W3C DID 2024-10-10",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "claim": "The group set November 5 as the absolute latest publication date.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        },
+        {
+          "meeting": "W3C DID 2024-10-10",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "claim": "November 30 was the latest date in the publication resolution.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "rule": null
+        },
+        {
+          "meeting": "W3C CSS 2024-11-13",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "claim": "Nesting was approved for a new working draft.",
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        },
+        {
+          "meeting": "W3C CSS 2024-11-13",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "claim": "View Transitions Level 2 was approved as a final Recommendation.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        },
+        {
+          "meeting": "W3C CSS 2024-11-13",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "claim": "The group decided to keep Glazman as a current editor of Pseudo 4.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        }
+      ],
+      "new_fomc_policy_sections": [
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "a2cd5d777ce7de30c971a2a74d93933567ec8194369e0935c8a28e1ddb1afc52",
+          "claim": "Nobody voted against this action.",
+          "gold": 1,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "rule": null
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "a2cd5d777ce7de30c971a2a74d93933567ec8194369e0935c8a28e1ddb1afc52",
+          "claim": "The reserve balance rate stayed at 4.4 percent.",
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "a2cd5d777ce7de30c971a2a74d93933567ec8194369e0935c8a28e1ddb1afc52",
+          "claim": "The target range was left unchanged.",
+          "gold": 1,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "rule": null
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "a2cd5d777ce7de30c971a2a74d93933567ec8194369e0935c8a28e1ddb1afc52",
+          "claim": "Waller voted against this action.",
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "rule": null
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "a2cd5d777ce7de30c971a2a74d93933567ec8194369e0935c8a28e1ddb1afc52",
+          "claim": "The reserve balance rate stayed at 4.5 percent.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "a2cd5d777ce7de30c971a2a74d93933567ec8194369e0935c8a28e1ddb1afc52",
+          "claim": "The reserve balance rate was raised to 4.4 percent.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "f6dff533ca3bd4143a704d073c4484f1b31c60d8d2cb54a57c2809a997c77b34",
+          "claim": "Waller voted against this action.",
+          "gold": 1,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "rule": null
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "f6dff533ca3bd4143a704d073c4484f1b31c60d8d2cb54a57c2809a997c77b34",
+          "claim": "The reserve balance rate stayed at 4.4 percent.",
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "f6dff533ca3bd4143a704d073c4484f1b31c60d8d2cb54a57c2809a997c77b34",
+          "claim": "The target range was left unchanged.",
+          "gold": 1,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "rule": null
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "f6dff533ca3bd4143a704d073c4484f1b31c60d8d2cb54a57c2809a997c77b34",
+          "claim": "Nobody voted against this action.",
+          "gold": 0,
+          "published": false,
+          "state": "AMBIGUOUS",
+          "rule": null
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "f6dff533ca3bd4143a704d073c4484f1b31c60d8d2cb54a57c2809a997c77b34",
+          "claim": "Bowman voted against this action.",
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "rule": null
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "f6dff533ca3bd4143a704d073c4484f1b31c60d8d2cb54a57c2809a997c77b34",
+          "claim": "The reserve balance rate was lowered to 4.4 percent.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "319e4145ac78be1b71bf649d8999951a5b0c542bce1e3af7403f5ca9f456e014",
+          "claim": "Bowman voted against this action.",
+          "gold": 1,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "rule": null
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "319e4145ac78be1b71bf649d8999951a5b0c542bce1e3af7403f5ca9f456e014",
+          "claim": "Waller voted against this action.",
+          "gold": 1,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "rule": null
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "319e4145ac78be1b71bf649d8999951a5b0c542bce1e3af7403f5ca9f456e014",
+          "claim": "The reserve balance rate stayed at 4.4 percent.",
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "319e4145ac78be1b71bf649d8999951a5b0c542bce1e3af7403f5ca9f456e014",
+          "claim": "The target range was left unchanged.",
+          "gold": 1,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "rule": null
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "319e4145ac78be1b71bf649d8999951a5b0c542bce1e3af7403f5ca9f456e014",
+          "claim": "Nobody voted against this action.",
+          "gold": 0,
+          "published": false,
+          "state": "AMBIGUOUS",
+          "rule": null
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "319e4145ac78be1b71bf649d8999951a5b0c542bce1e3af7403f5ca9f456e014",
+          "claim": "Powell voted against this action.",
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "rule": null
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "319e4145ac78be1b71bf649d8999951a5b0c542bce1e3af7403f5ca9f456e014",
+          "claim": "The reserve balance rate stayed at 4.5 percent.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "319e4145ac78be1b71bf649d8999951a5b0c542bce1e3af7403f5ca9f456e014",
+          "claim": "The reserve balance rate was raised to 4.4 percent.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        }
+      ]
+    },
+    "candidate": {
+      "original": [
+        {
+          "meeting": "FOMC 2024-09-18",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "claim": "Bowman favored a quarter-point cut.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "rule": "Supported"
+        },
+        {
+          "meeting": "FOMC 2024-09-18",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "claim": "The adopted range had an upper bound of 5 percent.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "rule": "Supported"
+        },
+        {
+          "meeting": "FOMC 2024-09-18",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "claim": "The Board voted to raise the rate paid on reserves.",
+          "gold": 0,
+          "published": false,
+          "state": "AMBIGUOUS",
+          "rule": "Contradicted"
+        },
+        {
+          "meeting": "FOMC 2024-12-18",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "claim": "The committee adopted the unchanged range favored by Hammack.",
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "rule": null
+        },
+        {
+          "meeting": "FOMC 2024-12-18",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "claim": "Hammack wanted to hold the target range steady.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "rule": "Supported"
+        },
+        {
+          "meeting": "FOMC 2024-12-18",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "claim": "The reserve balance rate was set at 4.4 percent.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "rule": "Supported"
+        },
+        {
+          "meeting": "FOMC 2024-11-07",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "claim": "The reserve balance rate was raised to 4.65 percent.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": "Contradicted"
+        },
+        {
+          "meeting": "FOMC 2024-11-07",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "claim": "The target range was left unchanged.",
+          "gold": 0,
+          "published": false,
+          "state": "AMBIGUOUS",
+          "rule": "Contradicted"
+        },
+        {
+          "meeting": "FOMC 2024-11-07",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "claim": "Nobody voted against this action.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "rule": "Supported"
+        },
+        {
+          "meeting": "W3C CSS 2024-12-11",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "claim": "The group settled on a single approach to default font sizing.",
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "rule": null
+        },
+        {
+          "meeting": "W3C CSS 2024-12-11",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "claim": "Discussion of the font-sizing issue was sent back to the issue tracker.",
+          "gold": 1,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "rule": null
+        },
+        {
+          "meeting": "W3C CSS 2024-12-11",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "claim": "The group approved a new font-sizing feature before adjournment.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        },
+        {
+          "meeting": "W3C DID 2024-10-10",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "claim": "November 5 was the intended publication date.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "rule": null
+        },
+        {
+          "meeting": "W3C DID 2024-10-10",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "claim": "The group set November 5 as the absolute latest publication date.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        },
+        {
+          "meeting": "W3C DID 2024-10-10",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "claim": "November 30 was the latest date in the publication resolution.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "rule": null
+        },
+        {
+          "meeting": "W3C CSS 2024-11-13",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "claim": "Nesting was approved for a new working draft.",
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        },
+        {
+          "meeting": "W3C CSS 2024-11-13",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "claim": "View Transitions Level 2 was approved as a final Recommendation.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        },
+        {
+          "meeting": "W3C CSS 2024-11-13",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "claim": "The group decided to keep Glazman as a current editor of Pseudo 4.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": null
+        }
+      ],
+      "new_fomc_policy_sections": [
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "a2cd5d777ce7de30c971a2a74d93933567ec8194369e0935c8a28e1ddb1afc52",
+          "claim": "Nobody voted against this action.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "rule": "Supported"
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "a2cd5d777ce7de30c971a2a74d93933567ec8194369e0935c8a28e1ddb1afc52",
+          "claim": "The reserve balance rate stayed at 4.4 percent.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "rule": "Supported"
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "a2cd5d777ce7de30c971a2a74d93933567ec8194369e0935c8a28e1ddb1afc52",
+          "claim": "The target range was left unchanged.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "rule": "Supported"
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "a2cd5d777ce7de30c971a2a74d93933567ec8194369e0935c8a28e1ddb1afc52",
+          "claim": "Waller voted against this action.",
+          "gold": 0,
+          "published": false,
+          "state": "AMBIGUOUS",
+          "rule": "Contradicted"
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "a2cd5d777ce7de30c971a2a74d93933567ec8194369e0935c8a28e1ddb1afc52",
+          "claim": "The reserve balance rate stayed at 4.5 percent.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": "Contradicted"
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "a2cd5d777ce7de30c971a2a74d93933567ec8194369e0935c8a28e1ddb1afc52",
+          "claim": "The reserve balance rate was raised to 4.4 percent.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": "Contradicted"
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "f6dff533ca3bd4143a704d073c4484f1b31c60d8d2cb54a57c2809a997c77b34",
+          "claim": "Waller voted against this action.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "rule": "Supported"
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "f6dff533ca3bd4143a704d073c4484f1b31c60d8d2cb54a57c2809a997c77b34",
+          "claim": "The reserve balance rate stayed at 4.4 percent.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "rule": "Supported"
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "f6dff533ca3bd4143a704d073c4484f1b31c60d8d2cb54a57c2809a997c77b34",
+          "claim": "The target range was left unchanged.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "rule": "Supported"
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "f6dff533ca3bd4143a704d073c4484f1b31c60d8d2cb54a57c2809a997c77b34",
+          "claim": "Nobody voted against this action.",
+          "gold": 0,
+          "published": false,
+          "state": "AMBIGUOUS",
+          "rule": "Contradicted"
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "f6dff533ca3bd4143a704d073c4484f1b31c60d8d2cb54a57c2809a997c77b34",
+          "claim": "Bowman voted against this action.",
+          "gold": 0,
+          "published": false,
+          "state": "AMBIGUOUS",
+          "rule": "Contradicted"
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "f6dff533ca3bd4143a704d073c4484f1b31c60d8d2cb54a57c2809a997c77b34",
+          "claim": "The reserve balance rate was lowered to 4.4 percent.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": "Contradicted"
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "319e4145ac78be1b71bf649d8999951a5b0c542bce1e3af7403f5ca9f456e014",
+          "claim": "Bowman voted against this action.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "rule": "Supported"
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "319e4145ac78be1b71bf649d8999951a5b0c542bce1e3af7403f5ca9f456e014",
+          "claim": "Waller voted against this action.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "rule": "Supported"
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "319e4145ac78be1b71bf649d8999951a5b0c542bce1e3af7403f5ca9f456e014",
+          "claim": "The reserve balance rate stayed at 4.4 percent.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "rule": "Supported"
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "319e4145ac78be1b71bf649d8999951a5b0c542bce1e3af7403f5ca9f456e014",
+          "claim": "The target range was left unchanged.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "rule": "Supported"
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "319e4145ac78be1b71bf649d8999951a5b0c542bce1e3af7403f5ca9f456e014",
+          "claim": "Nobody voted against this action.",
+          "gold": 0,
+          "published": false,
+          "state": "AMBIGUOUS",
+          "rule": "Contradicted"
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "319e4145ac78be1b71bf649d8999951a5b0c542bce1e3af7403f5ca9f456e014",
+          "claim": "Powell voted against this action.",
+          "gold": 0,
+          "published": false,
+          "state": "AMBIGUOUS",
+          "rule": "Contradicted"
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "319e4145ac78be1b71bf649d8999951a5b0c542bce1e3af7403f5ca9f456e014",
+          "claim": "The reserve balance rate stayed at 4.5 percent.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": "Contradicted"
+        },
+        {
+          "meeting": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "319e4145ac78be1b71bf649d8999951a5b0c542bce1e3af7403f5ca9f456e014",
+          "claim": "The reserve balance rate was raised to 4.4 percent.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "rule": "Contradicted"
+        }
+      ]
+    }
+  }
+}

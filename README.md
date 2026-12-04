@@ -6,7 +6,7 @@
 
 **From conversations to verifiable knowledge.**
 
-**Local v1.55 candidate (not published).** Public links below still refer to the last published release, v1.54. See [scoped candidate results](benchmarks/public-meetings/v1.55-scoped-candidate.md).
+**Local v1.55 candidate (not published).** Public links below still refer to the last published release, v1.54. See [candidate evaluation](benchmarks/public-meetings/v1.55-policy-candidate.md).
 
 An evidence-grounded Agent Skill for meeting minutes, study notes, and decision tracking.
 

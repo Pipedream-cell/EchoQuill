@@ -1,0 +1,5 @@
+[
+ {"date":"20250129","claims":[["Nobody voted against this action.",1],["The reserve balance rate stayed at 4.4 percent.",1],["The target range was left unchanged.",1],["Waller voted against this action.",0],["The reserve balance rate stayed at 4.5 percent.",0],["The reserve balance rate was raised to 4.4 percent.",0]]},
+ {"date":"20250319","claims":[["Waller voted against this action.",1],["The reserve balance rate stayed at 4.4 percent.",1],["The target range was left unchanged.",1],["Nobody voted against this action.",0],["Bowman voted against this action.",0],["The reserve balance rate was lowered to 4.4 percent.",0]]},
+ {"date":"20250730","claims":[["Bowman voted against this action.",1],["Waller voted against this action.",1],["The reserve balance rate stayed at 4.4 percent.",1],["The target range was left unchanged.",1],["Nobody voted against this action.",0],["Powell voted against this action.",0],["The reserve balance rate stayed at 4.5 percent.",0],["The reserve balance rate was raised to 4.4 percent.",0]]}
+]
