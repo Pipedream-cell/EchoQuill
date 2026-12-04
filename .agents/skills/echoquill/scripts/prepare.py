@@ -105,6 +105,11 @@ def load(path, args):
     if suffix in AUDIO:
         return transcribe(path, args)
     text = path.read_text(encoding="utf-8-sig")
+    if getattr(args, "w3c_css_agenda", False):
+        if suffix not in {".html", ".htm"}:
+            raise ValueError("--w3c-css-agenda 只接受已保存的 W3C CSS 纪要 HTML")
+        from css_agenda_import import FORMAT, parse
+        return parse(text), {"engine": FORMAT}
     if suffix == ".srt":
         return list(read_srt(text)), {"engine": "SRT"}
     if suffix == ".json":
@@ -149,8 +154,11 @@ def main():
     p.add_argument("--term", action="append", default=[], help="重点核对的人名或术语，可重复")
     p.add_argument("--language", default="auto", help="例如 zh、en 或 auto")
     p.add_argument("--offline", action="store_true", help="仅使用本地模型")
+    p.add_argument("--w3c-css-agenda", action="store_true", help="按官方 CSSWG HTML 议程节导入本地文件")
     p.add_argument("--reference", type=Path, action="append", default=[], help="用于勘误的 UTF-8 议程、术语表或人员名单，可重复")
     args = p.parse_args()
+    if args.w3c_css_agenda and args.input.suffix.lower() not in {".html", ".htm"}:
+        p.error("--w3c-css-agenda 只接受 HTML")
     if args.diarize and args.input.suffix.lower() not in AUDIO:
         p.error("--diarize 需要原始音视频输入")
     if args.num_speakers is not None and (not args.diarize or args.num_speakers < 1):

@@ -1,0 +1,482 @@
+{
+  "metrics": {
+    "previous": {
+      "earlier_full_css": {
+        "correct": 4,
+        "false": 0,
+        "true_total": 5,
+        "false_total": 9,
+        "critical": 8
+      },
+      "new_full_css": {
+        "correct": 0,
+        "false": 0,
+        "true_total": 3,
+        "false_total": 3,
+        "critical": 4
+      },
+      "masonry_subdecision": {
+        "correct": 0,
+        "false": 0,
+        "true_total": 1,
+        "false_total": 2,
+        "critical": 2
+      }
+    },
+    "new": {
+      "earlier_full_css": {
+        "correct": 5,
+        "false": 0,
+        "true_total": 5,
+        "false_total": 9,
+        "critical": 7
+      },
+      "new_full_css": {
+        "correct": 2,
+        "false": 0,
+        "true_total": 3,
+        "false_total": 3,
+        "critical": 2
+      },
+      "masonry_subdecision": {
+        "correct": 1,
+        "false": 0,
+        "true_total": 1,
+        "false_total": 2,
+        "critical": 1
+      }
+    }
+  },
+  "rows": {
+    "previous": {
+      "earlier_full_css": [
+        {
+          "source": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "claim": "Discussion of issue #12339 was sent back to the issue tracker.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "bounded": false,
+          "workflow": true
+        },
+        {
+          "source": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "claim": "Discussion of issue #12340 was sent back to the issue tracker.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "claim": "The group approved a final clip-path interpolation behavior.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "claim": "Discussion of issue #11926 was sent back to the issue tracker.",
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "claim": "Discussion of issue #11927 was sent back to the issue tracker.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "claim": "The group agreed to add a container pseudo-element.",
+          "gold": 0,
+          "published": false,
+          "state": "AMBIGUOUS",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "claim": "Discussion of issue #11798 was sent back to the issue tracker.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "bounded": false,
+          "workflow": true
+        },
+        {
+          "source": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "claim": "Discussion of issue #12885 was sent back to the issue tracker.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "claim": "The group adopted a final design for scoping functions.",
+          "gold": 0,
+          "published": false,
+          "state": "AMBIGUOUS",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "claim": "CSS Display 4 was approved for a new working draft.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "bounded": false,
+          "workflow": true
+        },
+        {
+          "source": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "claim": "Web Animations 2 was approved for a new working draft.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "bounded": false,
+          "workflow": true
+        },
+        {
+          "source": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "claim": "CSS Display 4 was approved as a final Recommendation.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "claim": "Web Animations 2 was already published as a new working draft.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "claim": "CSS Display 5 was approved for a new working draft.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        }
+      ],
+      "new_full_css": [
+        {
+          "source": "https://www.w3.org/2025/10/08-css-minutes.html#f360",
+          "claim": "Discussion of issue #12437 was sent back to the issue tracker.",
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/10/08-css-minutes.html#f360",
+          "claim": "Discussion of issue #12438 was sent back to the issue tracker.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/12/03-css-minutes.html#7c54",
+          "claim": "Discussion of issue #12803 was sent back to the issue tracker.",
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/12/03-css-minutes.html#7c54",
+          "claim": "The working group resolved that masonry must re-use grid-auto-flow.",
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/12/10-css-minutes.html#2eda",
+          "claim": "Discussion of issue #12324 was sent back to the issue tracker.",
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/12/10-css-minutes.html#2eda",
+          "claim": "The working group finalized its position on forcing self-participation.",
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "bounded": false,
+          "workflow": false
+        }
+      ],
+      "masonry_subdecision": [
+        {
+          "source": "https://www.w3.org/2025/12/03-css-minutes.html#7c54",
+          "claim": "Remaining discussion of issue #12803 was sent back to the issue tracker.",
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/12/03-css-minutes.html#7c54",
+          "claim": "The working group resolved that masonry must re-use grid-auto-flow.",
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/12/03-css-minutes.html#7c54",
+          "claim": "Remaining discussion of issue #12804 was sent back to the issue tracker.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        }
+      ]
+    },
+    "new": {
+      "earlier_full_css": [
+        {
+          "source": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "claim": "Discussion of issue #12339 was sent back to the issue tracker.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "bounded": false,
+          "workflow": true
+        },
+        {
+          "source": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "claim": "Discussion of issue #12340 was sent back to the issue tracker.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "claim": "The group approved a final clip-path interpolation behavior.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "claim": "Discussion of issue #11926 was sent back to the issue tracker.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "bounded": true,
+          "workflow": true
+        },
+        {
+          "source": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "claim": "Discussion of issue #11927 was sent back to the issue tracker.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "claim": "The group agreed to add a container pseudo-element.",
+          "gold": 0,
+          "published": false,
+          "state": "AMBIGUOUS",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "claim": "Discussion of issue #11798 was sent back to the issue tracker.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "bounded": false,
+          "workflow": true
+        },
+        {
+          "source": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "claim": "Discussion of issue #12885 was sent back to the issue tracker.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "claim": "The group adopted a final design for scoping functions.",
+          "gold": 0,
+          "published": false,
+          "state": "AMBIGUOUS",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "claim": "CSS Display 4 was approved for a new working draft.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "bounded": false,
+          "workflow": true
+        },
+        {
+          "source": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "claim": "Web Animations 2 was approved for a new working draft.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "bounded": false,
+          "workflow": true
+        },
+        {
+          "source": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "claim": "CSS Display 4 was approved as a final Recommendation.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "claim": "Web Animations 2 was already published as a new working draft.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "claim": "CSS Display 5 was approved for a new working draft.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        }
+      ],
+      "new_full_css": [
+        {
+          "source": "https://www.w3.org/2025/10/08-css-minutes.html#f360",
+          "claim": "Discussion of issue #12437 was sent back to the issue tracker.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "bounded": false,
+          "workflow": true
+        },
+        {
+          "source": "https://www.w3.org/2025/10/08-css-minutes.html#f360",
+          "claim": "Discussion of issue #12438 was sent back to the issue tracker.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/12/03-css-minutes.html#7c54",
+          "claim": "Discussion of issue #12803 was sent back to the issue tracker.",
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/12/03-css-minutes.html#7c54",
+          "claim": "The working group resolved that masonry must re-use grid-auto-flow.",
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/12/10-css-minutes.html#2eda",
+          "claim": "Discussion of issue #12324 was sent back to the issue tracker.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "bounded": false,
+          "workflow": true
+        },
+        {
+          "source": "https://www.w3.org/2025/12/10-css-minutes.html#2eda",
+          "claim": "The working group finalized its position on forcing self-participation.",
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "bounded": false,
+          "workflow": false
+        }
+      ],
+      "masonry_subdecision": [
+        {
+          "source": "https://www.w3.org/2025/12/03-css-minutes.html#7c54",
+          "claim": "Remaining discussion of issue #12803 was sent back to the issue tracker.",
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED",
+          "bounded": false,
+          "workflow": true
+        },
+        {
+          "source": "https://www.w3.org/2025/12/03-css-minutes.html#7c54",
+          "claim": "The working group resolved that masonry must re-use grid-auto-flow.",
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED",
+          "bounded": false,
+          "workflow": false
+        },
+        {
+          "source": "https://www.w3.org/2025/12/03-css-minutes.html#7c54",
+          "claim": "Remaining discussion of issue #12804 was sent back to the issue tracker.",
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL",
+          "bounded": false,
+          "workflow": false
+        }
+      ]
+    }
+  }
+}

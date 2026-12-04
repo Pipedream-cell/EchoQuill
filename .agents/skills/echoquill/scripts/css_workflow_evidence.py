@@ -2,16 +2,18 @@
 from dataclasses import dataclass
 import re
 
+from css_agenda_import import imported_agenda
+
 SPEAKER = r"[A-Za-z][A-Za-z0-9_-]{0,39}"
 URL_OR_SLUG = r"(?:https://\s*github\.com/\s*w3c/\s*csswg-drafts/\s*issues/\s*|w3c/\s*csswg-drafts#)"
 ISSUE = re.compile(r"<github-bot> OK, I'll post this discussion to " + URL_OR_SLUG
-                   + r"(?P<id>[1-9][0-9]{0,7})\s*\.", re.I)
-BOUNDARY = re.compile(r"github-bot, (?:end topic\b|take up\b|subtopic\b)", re.I)
+                   + r"(?P<id>[1-9][0-9]{0,7})(?=\s|\.|$)(?:\s*\.)?", re.I)
+BOUNDARY = re.compile(r"github-bot[,:]\s+(?:end topic\b|take up\b|subtopic\b)", re.I)
 RETURN = re.compile(
     rf"(?<![\w<]){SPEAKER}: (?P<action>we're over time, take it back to the issue"
     r"|we'll (?:go back to the issue|take (?:it|this|that) back to (?:the )?issue)"
     r"|(?:so )?let's take (?:it|this|that) back to (?:the )?issue)"
-    r"(?=\s*(?:[.,!?…]|then\b)|\s+github-bot,|\s*$)", re.I,
+    r"(?=\s*(?:[.,!?…]|then\b)|\s+github-bot[,:]|\s*$)", re.I,
 )
 PROCEDURE_SWITCH = re.compile(
     r"\b(?:revok\w*|rescind\w*|retract\w*|supersed\w*|reopen\w*|"
@@ -20,7 +22,7 @@ PROCEDURE_SWITCH = re.compile(
     r"not (?:yet approved|(?:to )?send (?:it|this|that) back)|never approved)\b", re.I,
 )
 ISSUE_CLAIM = re.compile(
-    r"(?:The discussion|Discussion) of issue #(?P<id>[1-9][0-9]{0,7}) was sent back to the issue tracker\.",
+    r"(?:(?:The )?discussion|(?P<remaining>(?:The )?remaining discussion)) of issue #(?P<id>[1-9][0-9]{0,7}) was sent back to the issue tracker\.",
     re.I,
 )
 FONT_CLAIM = "discussion of the font-sizing issue was sent back to the issue tracker."
@@ -111,6 +113,7 @@ class ScopedCssEvidence:
     source_id: str
     reason: str
     conflicts: tuple
+    premise: str = ""
 
     def finding(self):
         if self.conflicts:
@@ -124,6 +127,17 @@ def ordered_mentions(text, wanted):
                                 for j in range(len(words)-len(wanted)+1))
 
 
+def agenda_anchor(raw):
+    anchors = list(ISSUE.finditer(raw))
+    if len(anchors) != 1 or not 4 <= anchors[0].start() <= 300:
+        return None
+    heading = " ".join(raw[:anchors[0].start()].split())
+    if (not heading or re.search(r"[<>]|https?://|\b(?:RESOLUTION|PROPOSED):", heading, re.I)
+            or QUOTED.search(heading) or re.match(rf"^{SPEAKER}:\s", heading)):
+        return None
+    return anchors[0], heading
+
+
 def explicit_agenda(raw):
     """Only signatures that give us the topic, not an arbitrary paragraph split."""
     text = " ".join(raw.split())
@@ -131,22 +145,18 @@ def explicit_agenda(raw):
     if lead and re.search(r"\bgithub:\s*" + URL_OR_SLUG + re.escape(lead[1]) + r"(?!\d)",
                           text[:280], re.I):
         return lead[1], ()
-    tag = TOPIC_TAG.match(text)
-    anchors = list(ISSUE.finditer(text))
-    if len(anchors) == 1 and 4 <= anchors[0].start() <= 300:
-        heading = text[:anchors[0].start()].strip()
-        # An ordinary short scribe heading plus the explicit bot-posted issue
-        # link also identifies the agenda (some headings have no [css-*] tag).
-        if (heading and not re.search(r"[<>]|https?://|\b(?:RESOLUTION|PROPOSED):", heading, re.I)
-                and not QUOTED.search(heading) and not re.match(rf"^{SPEAKER}:\s", heading)):
-            return anchors[0]["id"], tuple(document(t) for t in re.findall(
-                r"\[([^]]+)\]", tag[1] if tag else ""))
+    parsed = agenda_anchor(text)
+    if parsed:
+        anchor, heading = parsed
+        tag = TOPIC_TAG.match(heading)
+        return anchor["id"], tuple(document(t) for t in re.findall(
+            r"\[([^]]+)\]", tag[1] if tag else ""))
     return None
 
 
 TRAILING_BOT = re.compile(
-    r"\s*github-bot, (?:end topic|take up " + URL_OR_SLUG +
-    r"(?P<next_issue>[1-9][0-9]{0,7}))\s*$", re.I,
+    r"\s*github-bot[,:]\s+(?:end topic|take up " + URL_OR_SLUG +
+    r"(?P<next_issue>[1-9][0-9]{0,7})(?:\s+\(comment\))?)\s*$", re.I,
 )
 
 
@@ -192,6 +202,53 @@ def conflicts_after(rows, index, end, item, *, issue=None, expected=()):
     return tuple(conflicts)
 
 
+TURN = re.compile(rf"(?<![\w<]){SPEAKER}:\s+")
+EXPLICIT_HANDOFF = re.compile(
+    r"\b(?:let me (?:summarize|write up) (?:it|this|that) and go back to the issue"
+    r"|need to take (?:it|this|that) back to the issue"
+    r"|take (?:it|this|that) back to the issue and (?:write\s+out|write\s+up|compare)\b)",
+    re.I,
+)
+UNCERTAIN_ACTION = re.compile(
+    r"\b(?:if|maybe|might|should we|could we|we could|don.t|do not|did not|not going to|"
+    r"not necessary to|whether to|one option|consider|said|last meeting|previous meeting|"
+    r"only if|provided that)\b", re.I,
+)
+ADOPTED_RESOLUTION = re.compile(r"(?<!PROPOSED )(?<!DRAFT )\bRESOLUTION:", re.I)
+UNRESOLVED_PART = re.compile(
+    r"\b(?:not going to resolve today|not resolved today|remaining (?:questions?|options?|"
+    r"discussion|proposals?)|further discussion)\b", re.I,
+)
+
+
+def handbacks(section):
+    """Return verbatim, speaker-attributed commitments, not hypothetical mentions."""
+    candidates = [(m.start(),m.end()) for m in RETURN.finditer(section)]
+    turns = list(TURN.finditer(section))
+    for m in EXPLICIT_HANDOFF.finditer(section):
+        turn = next((t for t in reversed(turns) if t.end() <= m.start()), None)
+        if not turn or m.start() - turn.end() > 320:
+            continue
+        prior = section[max(turn.end(),m.start()-90):m.start()]
+        # Qualifiers in the operative clause matter; a previous complete
+        # sentence about an undecided part does not negate the directive.
+        clause = re.split(r"[.!?…]\s*",prior)[-1]
+        if UNCERTAIN_ACTION.search(clause) or QUOTED.search(clause):
+            continue
+        candidates.append((turn.start(),m.end()))
+    accepted = []
+    for start, end in candidates:
+        following = section[end:]
+        if re.match(r"\s*\?",following) or re.match(
+                r"\s*[,.;…]*\s*(?:then\s*,?\s*)?(?:only if|if|provided that)\b",following,re.I):
+            continue
+        if PROCEDURE_SWITCH.search(following):
+            continue
+        if not any(a <= start <= b and end <= b for a,b in accepted):
+            accepted.append((start,end))
+    return accepted
+
+
 def css_workflow_scope(ledger, item):
     if (item.get("kind") != "context" or len(item.get("evidence", [])) != 1
             or any(k in item for k in ("owner", "due", "track_id", "progress", "replaces"))):
@@ -211,33 +268,50 @@ def css_workflow_scope(ledger, item):
     text = item["text"]
     exact_issue = ISSUE_CLAIM.fullmatch(text)
     if exact_issue or text.lower() == FONT_CLAIM:
-        anchors = list(ISSUE.finditer(raw))
-        if len(anchors) != 1:
+        parsed = agenda_anchor(raw)
+        if parsed is None or start != 0:
             return None
-        anchor = anchors[0]
+        anchor, heading = parsed
         if exact_issue and anchor["id"] != exact_issue["id"]:
             return None
-        heading = " ".join(raw[:anchor.start()].split())
-        if start != 0 or not STYLE_TOPIC.fullmatch(heading):
+        if not exact_issue and not re.search(r"\bdefault font-size\b",heading,re.I):
             return None
-        if not exact_issue and not re.search(r"\bdefault font-size\b", heading, re.I):
+        bounds = BOUNDARY.search(raw,anchor.end())
+        trusted_end = imported_agenda(ledger,index)
+        if bounds is None and trusted_end is None:
             return None
-        bounds = BOUNDARY.search(raw, anchor.end())
-        if not bounds or bounds.end() > stop:
+        boundary_start = bounds.start() if bounds else len(raw)
+        boundary_end = bounds.end() if bounds else len(raw)
+        if boundary_end > stop:
             return None
-        section = raw[anchor.end():bounds.start()]
-        closures = list(RETURN.finditer(section))
-        if len(closures) != 1 or re.search(r"\bRESOLUTION:", section):
+        section = raw[anchor.end():boundary_start]
+        actions = handbacks(section)
+        if len(actions) != 1:
             return None
-        after_handoff = section[closures[0].end():]
-        if PROCEDURE_SWITCH.search(after_handoff) or re.match(
-                r"\s*[,.;…]*\s*(?:then\s*,?\s*)?(?:only if|if|provided that)\b", after_handoff, re.I):
+        left,right = actions[0]
+        if not bounds and len(section)-right > 650:
             return None
-        # Include the transition itself so the next agenda's new ID is not
-        # mistaken for a follow-up to the cited agenda.
-        conflicts = conflicts_after(rows, index, bounds.start(), item, issue=anchor["id"])
-        return ScopedCssEvidence(text, row["id"],
-            f"原议题 #{anchor['id']} 与明确退回指令同属一个已结束的议题。", conflicts)
+        formal = list(ADOPTED_RESOLUTION.finditer(section))
+        partial = exact_issue and exact_issue["remaining"]
+        if formal:
+            # The whole issue was not left open. Only certify an explicitly
+            # narrower remaining discussion and require textual evidence that
+            # the other option(s) were still undecided at the handback.
+            if (not partial or formal[-1].end() >= right or
+                    not UNRESOLVED_PART.search(section[formal[-1].end():right])):
+                return None
+        elif partial:
+            return None
+        conflicts = conflicts_after(rows,index,boundary_start,item,issue=anchor["id"])
+        # This is a pair of verbatim source spans. It does not replace the ledger
+        # or the follow-up scan, and is used only when the normal NLI window exceeds its limit.
+        note = section[left:right]
+        if len(note)>470:
+            return None
+        proof = raw[:anchor.end()]+" "+note
+        desc = "尚未决定的剩余讨论" if partial else "退回讨论"
+        return ScopedCssEvidence(text,row["id"],
+            f"原议题 #{anchor['id']} 与明确的{desc}指令相符。",conflicts,proof)
 
     claim = next((m for pattern in WD_CLAIMS if (m := pattern.fullmatch(text))), None)
     if claim is None:

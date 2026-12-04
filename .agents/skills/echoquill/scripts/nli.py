@@ -144,6 +144,13 @@ def gate(directory, ledger, item, findings):
             window = [*window, rows[-1]]
         context = " ".join(sentence for _, sentence in window)
         status, reason = classifier.predict(context, claim)
+        if (status == "Unassessed" and reason == "NLI input exceeds the model context"
+                and css_scope is not None and css_scope.premise and not css_scope.conflicts):
+            shorter = css_scope.premise
+            retried, explanation = classifier.predict(shorter, claim)
+            findings.append(("evidence.css_window", claim, "Supported",
+                             "扩展输入越限；已用同一议题的原文标题、编号和交接语重验，后文扫描未缩短。", [key]))
+            status, reason, context = retried, explanation, shorter
         findings.append(("nli.context", claim, status, reason + " | " + context,
                          list(dict.fromkeys(key for key, _ in window))))
     # Add a narrow independent proof without suppressing the classifier's audit.

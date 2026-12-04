@@ -1,0 +1,73 @@
+{
+  "original_stress": {
+    "correct": 9,
+    "false": 0,
+    "n_true": 9,
+    "n_false": 9,
+    "critical": 5,
+    "critical_true": 0,
+    "host_supported_true": 9,
+    "states": {
+      "VERIFIED": 9,
+      "AMBIGUOUS": 2,
+      "UNSUPPORTED": 2,
+      "CRITICAL": 5
+    }
+  },
+  "original_recorded_host": {
+    "correct": 8,
+    "false": 0,
+    "n_true": 9,
+    "n_false": 9,
+    "critical": 6,
+    "critical_true": 1,
+    "host_supported_true": 8,
+    "states": {
+      "VERIFIED": 8,
+      "CRITICAL": 6,
+      "AMBIGUOUS": 4
+    }
+  },
+  "fomc_complete": {
+    "correct": 10,
+    "false": 0,
+    "n_true": 10,
+    "n_false": 10,
+    "critical": 5,
+    "critical_true": 0,
+    "host_supported_true": 10,
+    "states": {
+      "VERIFIED": 10,
+      "AMBIGUOUS": 5,
+      "CRITICAL": 5
+    }
+  },
+  "fomc_boundary_complete": {
+    "correct": 0,
+    "false": 0,
+    "n_true": 6,
+    "n_false": 6,
+    "critical": 7,
+    "critical_true": 4,
+    "host_supported_true": 6,
+    "states": {
+      "UNSUPPORTED": 3,
+      "CRITICAL": 7,
+      "AMBIGUOUS": 2
+    }
+  },
+  "css_full_agenda_context": {
+    "correct": 4,
+    "false": 0,
+    "n_true": 5,
+    "n_false": 9,
+    "critical": 8,
+    "critical_true": 1,
+    "host_supported_true": 5,
+    "states": {
+      "VERIFIED": 4,
+      "CRITICAL": 8,
+      "AMBIGUOUS": 2
+    }
+  }
+}
