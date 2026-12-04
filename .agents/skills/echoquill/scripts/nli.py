@@ -143,7 +143,8 @@ def gate(directory, ledger, item, findings):
     # Add a narrow independent proof without suppressing the classifier's audit.
     from date_evidence import publication_date_finding
     from policy_evidence import monetary_policy_finding
-    for rule in (publication_date_finding, monetary_policy_finding):
+    from css_workflow_evidence import css_workflow_finding
+    for rule in (publication_date_finding, monetary_policy_finding, css_workflow_finding):
         if (finding := rule(ledger, item)) is not None:
             findings.append(finding)
     return item, findings

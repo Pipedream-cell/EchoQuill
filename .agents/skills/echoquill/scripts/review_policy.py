@@ -20,7 +20,7 @@ def disposition(original, checked, findings):
             and any(f == "nli.context" and s == "Supported" for f, _, s, _, _ in findings)):
         unresolved = []
     typed = [(f, s) for f, _, s, _, _ in findings
-             if f in {"rule.publication_date", "rule.monetary_policy"}]
+             if f in {"rule.publication_date", "rule.monetary_policy", "rule.css_workflow"}]
     if typed and all(s == "Supported" for _, s in typed):
         # Verified fields can resolve abstention, not contradiction, Unassessed,
         # timeline or ASR findings.
