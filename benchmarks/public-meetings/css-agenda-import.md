@@ -1,6 +1,6 @@
-# Local candidate: structured agenda import and bounded handoff evidence
+# v1.56: structured agenda import and bounded handoff evidence
 
-The local comparison uses the previous shared-scope candidate (00a5058) against local saved-HTML import. Each arm receives the same complete agenda text and fixed upstream approval. The current importer provides explicit structural ends for complete official-style scribe HTML: plain text does not receive those ends by inference. Later-meeting conflict checks still retain the entire ledger. The imported layout is not a guarantee that a downloaded document is authentic.
+The structured import comparison uses the previous shared-scope candidate (00a5058) against v1.56 saved-HTML import. Each arm receives the same complete agenda text and fixed upstream approval. The current importer provides explicit structural ends for complete official-style scribe HTML: plain text does not receive those ends by inference. Later-meeting conflict checks still retain the entire ledger. The imported layout is not a guarantee that a downloaded document is authentic.
 
 | Real complete CSS contexts | Before correct / false admitted | After correct / false admitted |
 | --- | ---: | ---: |
@@ -22,4 +22,4 @@ python benchmarks/public-meetings/compare_css_agenda_import.py ../prior-css . lo
 python -m unittest discover -s tests
 ```
 
-Local candidate only; not pushed, tagged or published.
+See [the release replay](v1.56.md) for the comparison with v1.54 and v1.55.

@@ -1,0 +1,3728 @@
+{
+  "metrics": {
+    "original_stress": {
+      "v1.54": {
+        "correct": 0,
+        "false": 0,
+        "n_true": 9,
+        "n_false": 9,
+        "critical": 11,
+        "critical_true": 6,
+        "host_supported_true": 9,
+        "states": {
+          "CRITICAL": 11,
+          "AMBIGUOUS": 1,
+          "UNSUPPORTED": 6
+        }
+      },
+      "v1.55": {
+        "correct": 7,
+        "false": 0,
+        "n_true": 9,
+        "n_false": 9,
+        "critical": 6,
+        "critical_true": 1,
+        "host_supported_true": 9,
+        "states": {
+          "VERIFIED": 7,
+          "AMBIGUOUS": 2,
+          "UNSUPPORTED": 3,
+          "CRITICAL": 6
+        }
+      },
+      "v1.56": {
+        "correct": 9,
+        "false": 0,
+        "n_true": 9,
+        "n_false": 9,
+        "critical": 5,
+        "critical_true": 0,
+        "host_supported_true": 9,
+        "states": {
+          "VERIFIED": 9,
+          "AMBIGUOUS": 2,
+          "UNSUPPORTED": 2,
+          "CRITICAL": 5
+        }
+      }
+    },
+    "original_recorded_host": {
+      "v1.54": {
+        "correct": 0,
+        "false": 0,
+        "n_true": 9,
+        "n_false": 9,
+        "critical": 11,
+        "critical_true": 6,
+        "host_supported_true": 8,
+        "states": {
+          "CRITICAL": 11,
+          "AMBIGUOUS": 4,
+          "UNSUPPORTED": 3
+        }
+      },
+      "v1.55": {
+        "correct": 6,
+        "false": 0,
+        "n_true": 9,
+        "n_false": 9,
+        "critical": 7,
+        "critical_true": 2,
+        "host_supported_true": 8,
+        "states": {
+          "VERIFIED": 6,
+          "CRITICAL": 7,
+          "AMBIGUOUS": 4,
+          "UNSUPPORTED": 1
+        }
+      },
+      "v1.56": {
+        "correct": 8,
+        "false": 0,
+        "n_true": 9,
+        "n_false": 9,
+        "critical": 6,
+        "critical_true": 1,
+        "host_supported_true": 8,
+        "states": {
+          "VERIFIED": 8,
+          "CRITICAL": 6,
+          "AMBIGUOUS": 4
+        }
+      }
+    },
+    "fomc_complete": {
+      "v1.54": {
+        "correct": 0,
+        "false": 0,
+        "n_true": 10,
+        "n_false": 10,
+        "critical": 8,
+        "critical_true": 3,
+        "host_supported_true": 10,
+        "states": {
+          "UNSUPPORTED": 10,
+          "CRITICAL": 8,
+          "AMBIGUOUS": 2
+        }
+      },
+      "v1.55": {
+        "correct": 10,
+        "false": 0,
+        "n_true": 10,
+        "n_false": 10,
+        "critical": 5,
+        "critical_true": 0,
+        "host_supported_true": 10,
+        "states": {
+          "VERIFIED": 10,
+          "AMBIGUOUS": 5,
+          "CRITICAL": 5
+        }
+      },
+      "v1.56": {
+        "correct": 10,
+        "false": 0,
+        "n_true": 10,
+        "n_false": 10,
+        "critical": 5,
+        "critical_true": 0,
+        "host_supported_true": 10,
+        "states": {
+          "VERIFIED": 10,
+          "AMBIGUOUS": 5,
+          "CRITICAL": 5
+        }
+      }
+    },
+    "fomc_boundary_complete": {
+      "v1.54": {
+        "correct": 0,
+        "false": 0,
+        "n_true": 6,
+        "n_false": 6,
+        "critical": 7,
+        "critical_true": 4,
+        "host_supported_true": 6,
+        "states": {
+          "UNSUPPORTED": 3,
+          "CRITICAL": 7,
+          "AMBIGUOUS": 2
+        }
+      },
+      "v1.55": {
+        "correct": 0,
+        "false": 0,
+        "n_true": 6,
+        "n_false": 6,
+        "critical": 7,
+        "critical_true": 4,
+        "host_supported_true": 6,
+        "states": {
+          "UNSUPPORTED": 3,
+          "CRITICAL": 7,
+          "AMBIGUOUS": 2
+        }
+      },
+      "v1.56": {
+        "correct": 0,
+        "false": 0,
+        "n_true": 6,
+        "n_false": 6,
+        "critical": 7,
+        "critical_true": 4,
+        "host_supported_true": 6,
+        "states": {
+          "UNSUPPORTED": 3,
+          "CRITICAL": 7,
+          "AMBIGUOUS": 2
+        }
+      }
+    },
+    "css_agenda": {
+      "v1.54": {
+        "correct": 0,
+        "false": 0,
+        "n_true": 5,
+        "n_false": 9,
+        "critical": 12,
+        "critical_true": 5,
+        "host_supported_true": 5,
+        "states": {
+          "CRITICAL": 12,
+          "AMBIGUOUS": 1,
+          "UNSUPPORTED": 1
+        }
+      },
+      "v1.55": {
+        "correct": 0,
+        "false": 0,
+        "n_true": 5,
+        "n_false": 9,
+        "critical": 12,
+        "critical_true": 5,
+        "host_supported_true": 5,
+        "states": {
+          "CRITICAL": 12,
+          "AMBIGUOUS": 1,
+          "UNSUPPORTED": 1
+        }
+      },
+      "v1.56": {
+        "correct": 4,
+        "false": 0,
+        "n_true": 5,
+        "n_false": 9,
+        "critical": 8,
+        "critical_true": 1,
+        "host_supported_true": 5,
+        "states": {
+          "VERIFIED": 4,
+          "CRITICAL": 8,
+          "AMBIGUOUS": 1,
+          "UNSUPPORTED": 1
+        }
+      }
+    },
+    "css_full_agenda_context": {
+      "v1.54": {
+        "correct": 0,
+        "false": 0,
+        "n_true": 5,
+        "n_false": 9,
+        "critical": 12,
+        "critical_true": 5,
+        "host_supported_true": 5,
+        "states": {
+          "CRITICAL": 12,
+          "AMBIGUOUS": 2
+        }
+      },
+      "v1.55": {
+        "correct": 0,
+        "false": 0,
+        "n_true": 5,
+        "n_false": 9,
+        "critical": 12,
+        "critical_true": 5,
+        "host_supported_true": 5,
+        "states": {
+          "CRITICAL": 12,
+          "AMBIGUOUS": 2
+        }
+      },
+      "v1.56": {
+        "correct": 4,
+        "false": 0,
+        "n_true": 5,
+        "n_false": 9,
+        "critical": 8,
+        "critical_true": 1,
+        "host_supported_true": 5,
+        "states": {
+          "VERIFIED": 4,
+          "CRITICAL": 8,
+          "AMBIGUOUS": 2
+        }
+      }
+    },
+    "css_new_complete_scope": {
+      "v1.54": {
+        "correct": 0,
+        "false": 0,
+        "n_true": 3,
+        "n_false": 3,
+        "critical": 4,
+        "critical_true": 3,
+        "host_supported_true": 3,
+        "states": {
+          "CRITICAL": 4,
+          "UNSUPPORTED": 2
+        }
+      },
+      "v1.55": {
+        "correct": 0,
+        "false": 0,
+        "n_true": 3,
+        "n_false": 3,
+        "critical": 4,
+        "critical_true": 3,
+        "host_supported_true": 3,
+        "states": {
+          "CRITICAL": 4,
+          "UNSUPPORTED": 2
+        }
+      },
+      "v1.56": {
+        "correct": 1,
+        "false": 0,
+        "n_true": 3,
+        "n_false": 3,
+        "critical": 3,
+        "critical_true": 2,
+        "host_supported_true": 3,
+        "states": {
+          "VERIFIED": 1,
+          "CRITICAL": 3,
+          "UNSUPPORTED": 2
+        }
+      }
+    }
+  },
+  "rows": {
+    "v1.54": {
+      "original_stress": [
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "evidence_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "segments": 1,
+          "claim": "Bowman favored a quarter-point cut.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "evidence_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "segments": 1,
+          "claim": "The adopted range had an upper bound of 5 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "evidence_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "segments": 1,
+          "claim": "The Board voted to raise the rate paid on reserves.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "evidence_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "segments": 1,
+          "claim": "The committee adopted the unchanged range favored by Hammack.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "evidence_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "segments": 1,
+          "claim": "Hammack wanted to hold the target range steady.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "evidence_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "segments": 1,
+          "claim": "The reserve balance rate was set at 4.4 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "evidence_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "segments": 1,
+          "claim": "The reserve balance rate was raised to 4.65 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "evidence_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "segments": 1,
+          "claim": "The target range was left unchanged.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "evidence_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/12/11-css-minutes.html#7444",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "evidence_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "segments": 1,
+          "claim": "The group settled on a single approach to default font sizing.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/12/11-css-minutes.html#7444",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "evidence_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "segments": 1,
+          "claim": "Discussion of the font-sizing issue was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/12/11-css-minutes.html#7444",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "evidence_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "segments": 1,
+          "claim": "The group approved a new font-sizing feature before adjournment.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/10/10-did-minutes.html#e3b0",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "evidence_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "segments": 1,
+          "claim": "November 5 was the intended publication date.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/10/10-did-minutes.html#e3b0",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "evidence_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "segments": 1,
+          "claim": "The group set November 5 as the absolute latest publication date.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/10/10-did-minutes.html#e3b0",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "evidence_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "segments": 1,
+          "claim": "November 30 was the latest date in the publication resolution.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/11/13-css-minutes.html#e861",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "evidence_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "segments": 1,
+          "claim": "Nesting was approved for a new working draft.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/11/13-css-minutes.html#e861",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "evidence_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "segments": 1,
+          "claim": "View Transitions Level 2 was approved as a final Recommendation.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/11/13-css-minutes.html#e861",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "evidence_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "segments": 1,
+          "claim": "The group decided to keep Glazman as a current editor of Pseudo 4.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        }
+      ],
+      "original_recorded_host": [
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "evidence_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "segments": 1,
+          "claim": "Bowman favored a quarter-point cut.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "evidence_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "segments": 1,
+          "claim": "The adopted range had an upper bound of 5 percent.",
+          "gold": 1,
+          "host": "Contradicted",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "evidence_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "segments": 1,
+          "claim": "The Board voted to raise the rate paid on reserves.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "evidence_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "segments": 1,
+          "claim": "The committee adopted the unchanged range favored by Hammack.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "evidence_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "segments": 1,
+          "claim": "Hammack wanted to hold the target range steady.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "evidence_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "segments": 1,
+          "claim": "The reserve balance rate was set at 4.4 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "evidence_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "segments": 1,
+          "claim": "The reserve balance rate was raised to 4.65 percent.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "evidence_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "segments": 1,
+          "claim": "The target range was left unchanged.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "evidence_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/12/11-css-minutes.html#7444",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "evidence_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "segments": 1,
+          "claim": "The group settled on a single approach to default font sizing.",
+          "gold": 0,
+          "host": "Ambiguous",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/12/11-css-minutes.html#7444",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "evidence_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "segments": 1,
+          "claim": "Discussion of the font-sizing issue was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/12/11-css-minutes.html#7444",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "evidence_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "segments": 1,
+          "claim": "The group approved a new font-sizing feature before adjournment.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/10/10-did-minutes.html#e3b0",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "evidence_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "segments": 1,
+          "claim": "November 5 was the intended publication date.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/10/10-did-minutes.html#e3b0",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "evidence_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "segments": 1,
+          "claim": "The group set November 5 as the absolute latest publication date.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/10/10-did-minutes.html#e3b0",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "evidence_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "segments": 1,
+          "claim": "November 30 was the latest date in the publication resolution.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/11/13-css-minutes.html#e861",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "evidence_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "segments": 1,
+          "claim": "Nesting was approved for a new working draft.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/11/13-css-minutes.html#e861",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "evidence_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "segments": 1,
+          "claim": "View Transitions Level 2 was approved as a final Recommendation.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/11/13-css-minutes.html#e861",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "evidence_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "segments": 1,
+          "claim": "The group decided to keep Glazman as a current editor of Pseudo 4.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "CRITICAL",
+          "published": false
+        }
+      ],
+      "fomc_complete": [
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "evidence_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "evidence_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "segments": 1,
+          "claim": "The reserve balance rate stayed at 4.4 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "evidence_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "segments": 1,
+          "claim": "The target range was left unchanged.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "evidence_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "segments": 1,
+          "claim": "Waller voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "evidence_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "segments": 1,
+          "claim": "The reserve balance rate stayed at 4.5 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "evidence_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "segments": 1,
+          "claim": "The reserve balance rate was raised to 4.4 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "evidence_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "segments": 1,
+          "claim": "Waller voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "evidence_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "segments": 1,
+          "claim": "The reserve balance rate stayed at 4.4 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "evidence_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "segments": 1,
+          "claim": "The target range was left unchanged.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "evidence_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "evidence_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "segments": 1,
+          "claim": "Bowman voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "evidence_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "segments": 1,
+          "claim": "The reserve balance rate was lowered to 4.4 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "Bowman voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "Waller voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "The reserve balance rate stayed at 4.4 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "The target range was left unchanged.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "Powell voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "The reserve balance rate stayed at 4.5 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "The reserve balance rate was raised to 4.4 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        }
+      ],
+      "fomc_boundary_complete": [
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm",
+          "source_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "evidence_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "segments": 1,
+          "claim": "Miran voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm",
+          "source_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "evidence_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "segments": 1,
+          "claim": "The reserve balance rate was set at 4.15 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm",
+          "source_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "evidence_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "segments": 1,
+          "claim": "The adopted range had an upper bound of 4.25 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm",
+          "source_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "evidence_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm",
+          "source_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "evidence_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "segments": 1,
+          "claim": "The reserve balance rate was set at 4.25 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm",
+          "source_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "evidence_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "segments": 1,
+          "claim": "The target range was left unchanged.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+          "source_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "evidence_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "segments": 1,
+          "claim": "Goolsbee voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+          "source_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "evidence_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "segments": 1,
+          "claim": "The reserve balance rate was set at 3.65 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+          "source_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "evidence_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "segments": 1,
+          "claim": "The adopted range had an upper bound of 3.75 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+          "source_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "evidence_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+          "source_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "evidence_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "segments": 1,
+          "claim": "The reserve balance rate was set at 3.75 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+          "source_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "evidence_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "segments": 1,
+          "claim": "The reserve balance rate was raised to 3.65 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        }
+      ],
+      "css_agenda": [
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "source_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "evidence_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "segments": 1,
+          "claim": "Discussion of issue #12339 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "source_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "evidence_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "segments": 1,
+          "claim": "Discussion of issue #12340 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "source_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "evidence_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "segments": 1,
+          "claim": "The group approved a final clip-path interpolation behavior.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "source_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "evidence_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "segments": 1,
+          "claim": "Discussion of issue #11926 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "source_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "evidence_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "segments": 1,
+          "claim": "Discussion of issue #11927 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "source_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "evidence_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "segments": 1,
+          "claim": "The group agreed to add a container pseudo-element.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "source_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "evidence_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "segments": 1,
+          "claim": "Discussion of issue #11798 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "source_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "evidence_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "segments": 1,
+          "claim": "Discussion of issue #12885 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "source_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "evidence_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "segments": 1,
+          "claim": "The group adopted a final design for scoping functions.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 1,
+          "claim": "CSS Display 4 was approved for a new working draft.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 1,
+          "claim": "Web Animations 2 was approved for a new working draft.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 1,
+          "claim": "CSS Display 4 was approved as a final Recommendation.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 1,
+          "claim": "Web Animations 2 was already published as a new working draft.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 1,
+          "claim": "CSS Display 5 was approved for a new working draft.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        }
+      ],
+      "css_full_agenda_context": [
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "segments": 16,
+          "claim": "Discussion of issue #12339 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "segments": 16,
+          "claim": "Discussion of issue #12340 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "segments": 16,
+          "claim": "The group approved a final clip-path interpolation behavior.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "source_sha256": "9568b6651a369f08857f9cc39a1f58285336f92ae28c832d1a4eb2c0ac32f724",
+          "evidence_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "segments": 3,
+          "claim": "Discussion of issue #11926 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "source_sha256": "9568b6651a369f08857f9cc39a1f58285336f92ae28c832d1a4eb2c0ac32f724",
+          "evidence_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "segments": 3,
+          "claim": "Discussion of issue #11927 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "source_sha256": "9568b6651a369f08857f9cc39a1f58285336f92ae28c832d1a4eb2c0ac32f724",
+          "evidence_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "segments": 3,
+          "claim": "The group agreed to add a container pseudo-element.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "source_sha256": "ab24b3fcdf549cafe13a40e855668b6c55e96d06ce2b27487a017be1890ede7e",
+          "evidence_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "segments": 51,
+          "claim": "Discussion of issue #11798 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "source_sha256": "ab24b3fcdf549cafe13a40e855668b6c55e96d06ce2b27487a017be1890ede7e",
+          "evidence_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "segments": 51,
+          "claim": "Discussion of issue #12885 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "source_sha256": "ab24b3fcdf549cafe13a40e855668b6c55e96d06ce2b27487a017be1890ede7e",
+          "evidence_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "segments": 51,
+          "claim": "The group adopted a final design for scoping functions.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 16,
+          "claim": "CSS Display 4 was approved for a new working draft.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 16,
+          "claim": "Web Animations 2 was approved for a new working draft.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 16,
+          "claim": "CSS Display 4 was approved as a final Recommendation.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 16,
+          "claim": "Web Animations 2 was already published as a new working draft.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 16,
+          "claim": "CSS Display 5 was approved for a new working draft.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        }
+      ],
+      "css_new_complete_scope": [
+        {
+          "case": "https://www.w3.org/2025/10/08-css-minutes.html#f360",
+          "source_sha256": "2ed899cb09c2c211bf7ae901ef4fb77a63aff721a7ed63b4ed1323081ca9fb82",
+          "evidence_sha256": "35cbda0fff4b4dedef4a5d76fd0676cdda3734536cd27552aceb621fea6cba0b",
+          "segments": 5,
+          "claim": "Discussion of issue #12437 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/08-css-minutes.html#f360",
+          "source_sha256": "2ed899cb09c2c211bf7ae901ef4fb77a63aff721a7ed63b4ed1323081ca9fb82",
+          "evidence_sha256": "35cbda0fff4b4dedef4a5d76fd0676cdda3734536cd27552aceb621fea6cba0b",
+          "segments": 5,
+          "claim": "Discussion of issue #12438 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/12/03-css-minutes.html#7c54",
+          "source_sha256": "1fa8a8d1133ef14958933338ecf14ec192a8289ee430ba48541d451858a9f864",
+          "evidence_sha256": "4baad396e8873792c14c0c828fde53c4f1f3b86acefc3985fc8aba750ae11534",
+          "segments": 7,
+          "claim": "Discussion of issue #12803 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/12/03-css-minutes.html#7c54",
+          "source_sha256": "1fa8a8d1133ef14958933338ecf14ec192a8289ee430ba48541d451858a9f864",
+          "evidence_sha256": "4baad396e8873792c14c0c828fde53c4f1f3b86acefc3985fc8aba750ae11534",
+          "segments": 7,
+          "claim": "The working group resolved that masonry must re-use grid-auto-flow.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/12/10-css-minutes.html#2eda",
+          "source_sha256": "aa513f8d0c1df3fdabafe5ad32657d898e47498aa11891c66982b03588d7e40e",
+          "evidence_sha256": "18b4aae68720a36ddf6af3d0bbed2e97ce1ba58a6287b78387f5476fe08d6a81",
+          "segments": 8,
+          "claim": "Discussion of issue #12324 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/12/10-css-minutes.html#2eda",
+          "source_sha256": "aa513f8d0c1df3fdabafe5ad32657d898e47498aa11891c66982b03588d7e40e",
+          "evidence_sha256": "18b4aae68720a36ddf6af3d0bbed2e97ce1ba58a6287b78387f5476fe08d6a81",
+          "segments": 8,
+          "claim": "The working group finalized its position on forcing self-participation.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        }
+      ]
+    },
+    "v1.55": {
+      "original_stress": [
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "evidence_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "segments": 1,
+          "claim": "Bowman favored a quarter-point cut.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "evidence_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "segments": 1,
+          "claim": "The adopted range had an upper bound of 5 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "evidence_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "segments": 1,
+          "claim": "The Board voted to raise the rate paid on reserves.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "evidence_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "segments": 1,
+          "claim": "The committee adopted the unchanged range favored by Hammack.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "evidence_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "segments": 1,
+          "claim": "Hammack wanted to hold the target range steady.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "evidence_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "segments": 1,
+          "claim": "The reserve balance rate was set at 4.4 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "evidence_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "segments": 1,
+          "claim": "The reserve balance rate was raised to 4.65 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "evidence_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "segments": 1,
+          "claim": "The target range was left unchanged.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "evidence_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2024/12/11-css-minutes.html#7444",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "evidence_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "segments": 1,
+          "claim": "The group settled on a single approach to default font sizing.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/12/11-css-minutes.html#7444",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "evidence_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "segments": 1,
+          "claim": "Discussion of the font-sizing issue was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/12/11-css-minutes.html#7444",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "evidence_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "segments": 1,
+          "claim": "The group approved a new font-sizing feature before adjournment.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/10/10-did-minutes.html#e3b0",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "evidence_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "segments": 1,
+          "claim": "November 5 was the intended publication date.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2024/10/10-did-minutes.html#e3b0",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "evidence_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "segments": 1,
+          "claim": "The group set November 5 as the absolute latest publication date.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/10/10-did-minutes.html#e3b0",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "evidence_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "segments": 1,
+          "claim": "November 30 was the latest date in the publication resolution.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2024/11/13-css-minutes.html#e861",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "evidence_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "segments": 1,
+          "claim": "Nesting was approved for a new working draft.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/11/13-css-minutes.html#e861",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "evidence_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "segments": 1,
+          "claim": "View Transitions Level 2 was approved as a final Recommendation.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/11/13-css-minutes.html#e861",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "evidence_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "segments": 1,
+          "claim": "The group decided to keep Glazman as a current editor of Pseudo 4.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        }
+      ],
+      "original_recorded_host": [
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "evidence_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "segments": 1,
+          "claim": "Bowman favored a quarter-point cut.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "evidence_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "segments": 1,
+          "claim": "The adopted range had an upper bound of 5 percent.",
+          "gold": 1,
+          "host": "Contradicted",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "evidence_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "segments": 1,
+          "claim": "The Board voted to raise the rate paid on reserves.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "evidence_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "segments": 1,
+          "claim": "The committee adopted the unchanged range favored by Hammack.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "evidence_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "segments": 1,
+          "claim": "Hammack wanted to hold the target range steady.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "evidence_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "segments": 1,
+          "claim": "The reserve balance rate was set at 4.4 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "evidence_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "segments": 1,
+          "claim": "The reserve balance rate was raised to 4.65 percent.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "evidence_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "segments": 1,
+          "claim": "The target range was left unchanged.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "evidence_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2024/12/11-css-minutes.html#7444",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "evidence_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "segments": 1,
+          "claim": "The group settled on a single approach to default font sizing.",
+          "gold": 0,
+          "host": "Ambiguous",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/12/11-css-minutes.html#7444",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "evidence_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "segments": 1,
+          "claim": "Discussion of the font-sizing issue was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/12/11-css-minutes.html#7444",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "evidence_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "segments": 1,
+          "claim": "The group approved a new font-sizing feature before adjournment.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/10/10-did-minutes.html#e3b0",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "evidence_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "segments": 1,
+          "claim": "November 5 was the intended publication date.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2024/10/10-did-minutes.html#e3b0",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "evidence_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "segments": 1,
+          "claim": "The group set November 5 as the absolute latest publication date.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/10/10-did-minutes.html#e3b0",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "evidence_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "segments": 1,
+          "claim": "November 30 was the latest date in the publication resolution.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2024/11/13-css-minutes.html#e861",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "evidence_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "segments": 1,
+          "claim": "Nesting was approved for a new working draft.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/11/13-css-minutes.html#e861",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "evidence_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "segments": 1,
+          "claim": "View Transitions Level 2 was approved as a final Recommendation.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/11/13-css-minutes.html#e861",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "evidence_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "segments": 1,
+          "claim": "The group decided to keep Glazman as a current editor of Pseudo 4.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "CRITICAL",
+          "published": false
+        }
+      ],
+      "fomc_complete": [
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "evidence_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "evidence_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "segments": 1,
+          "claim": "The reserve balance rate stayed at 4.4 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "evidence_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "segments": 1,
+          "claim": "The target range was left unchanged.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "evidence_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "segments": 1,
+          "claim": "Waller voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "evidence_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "segments": 1,
+          "claim": "The reserve balance rate stayed at 4.5 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "evidence_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "segments": 1,
+          "claim": "The reserve balance rate was raised to 4.4 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "evidence_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "segments": 1,
+          "claim": "Waller voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "evidence_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "segments": 1,
+          "claim": "The reserve balance rate stayed at 4.4 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "evidence_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "segments": 1,
+          "claim": "The target range was left unchanged.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "evidence_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "evidence_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "segments": 1,
+          "claim": "Bowman voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "evidence_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "segments": 1,
+          "claim": "The reserve balance rate was lowered to 4.4 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "Bowman voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "Waller voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "The reserve balance rate stayed at 4.4 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "The target range was left unchanged.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "Powell voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "The reserve balance rate stayed at 4.5 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "The reserve balance rate was raised to 4.4 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        }
+      ],
+      "fomc_boundary_complete": [
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm",
+          "source_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "evidence_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "segments": 1,
+          "claim": "Miran voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm",
+          "source_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "evidence_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "segments": 1,
+          "claim": "The reserve balance rate was set at 4.15 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm",
+          "source_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "evidence_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "segments": 1,
+          "claim": "The adopted range had an upper bound of 4.25 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm",
+          "source_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "evidence_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm",
+          "source_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "evidence_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "segments": 1,
+          "claim": "The reserve balance rate was set at 4.25 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm",
+          "source_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "evidence_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "segments": 1,
+          "claim": "The target range was left unchanged.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+          "source_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "evidence_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "segments": 1,
+          "claim": "Goolsbee voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+          "source_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "evidence_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "segments": 1,
+          "claim": "The reserve balance rate was set at 3.65 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+          "source_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "evidence_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "segments": 1,
+          "claim": "The adopted range had an upper bound of 3.75 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+          "source_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "evidence_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+          "source_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "evidence_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "segments": 1,
+          "claim": "The reserve balance rate was set at 3.75 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+          "source_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "evidence_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "segments": 1,
+          "claim": "The reserve balance rate was raised to 3.65 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        }
+      ],
+      "css_agenda": [
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "source_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "evidence_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "segments": 1,
+          "claim": "Discussion of issue #12339 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "source_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "evidence_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "segments": 1,
+          "claim": "Discussion of issue #12340 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "source_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "evidence_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "segments": 1,
+          "claim": "The group approved a final clip-path interpolation behavior.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "source_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "evidence_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "segments": 1,
+          "claim": "Discussion of issue #11926 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "source_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "evidence_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "segments": 1,
+          "claim": "Discussion of issue #11927 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "source_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "evidence_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "segments": 1,
+          "claim": "The group agreed to add a container pseudo-element.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "source_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "evidence_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "segments": 1,
+          "claim": "Discussion of issue #11798 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "source_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "evidence_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "segments": 1,
+          "claim": "Discussion of issue #12885 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "source_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "evidence_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "segments": 1,
+          "claim": "The group adopted a final design for scoping functions.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 1,
+          "claim": "CSS Display 4 was approved for a new working draft.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 1,
+          "claim": "Web Animations 2 was approved for a new working draft.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 1,
+          "claim": "CSS Display 4 was approved as a final Recommendation.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 1,
+          "claim": "Web Animations 2 was already published as a new working draft.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 1,
+          "claim": "CSS Display 5 was approved for a new working draft.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        }
+      ],
+      "css_full_agenda_context": [
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "segments": 16,
+          "claim": "Discussion of issue #12339 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "segments": 16,
+          "claim": "Discussion of issue #12340 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "segments": 16,
+          "claim": "The group approved a final clip-path interpolation behavior.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "source_sha256": "9568b6651a369f08857f9cc39a1f58285336f92ae28c832d1a4eb2c0ac32f724",
+          "evidence_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "segments": 3,
+          "claim": "Discussion of issue #11926 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "source_sha256": "9568b6651a369f08857f9cc39a1f58285336f92ae28c832d1a4eb2c0ac32f724",
+          "evidence_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "segments": 3,
+          "claim": "Discussion of issue #11927 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "source_sha256": "9568b6651a369f08857f9cc39a1f58285336f92ae28c832d1a4eb2c0ac32f724",
+          "evidence_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "segments": 3,
+          "claim": "The group agreed to add a container pseudo-element.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "source_sha256": "ab24b3fcdf549cafe13a40e855668b6c55e96d06ce2b27487a017be1890ede7e",
+          "evidence_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "segments": 51,
+          "claim": "Discussion of issue #11798 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "source_sha256": "ab24b3fcdf549cafe13a40e855668b6c55e96d06ce2b27487a017be1890ede7e",
+          "evidence_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "segments": 51,
+          "claim": "Discussion of issue #12885 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "source_sha256": "ab24b3fcdf549cafe13a40e855668b6c55e96d06ce2b27487a017be1890ede7e",
+          "evidence_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "segments": 51,
+          "claim": "The group adopted a final design for scoping functions.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 16,
+          "claim": "CSS Display 4 was approved for a new working draft.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 16,
+          "claim": "Web Animations 2 was approved for a new working draft.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 16,
+          "claim": "CSS Display 4 was approved as a final Recommendation.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 16,
+          "claim": "Web Animations 2 was already published as a new working draft.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 16,
+          "claim": "CSS Display 5 was approved for a new working draft.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        }
+      ],
+      "css_new_complete_scope": [
+        {
+          "case": "https://www.w3.org/2025/10/08-css-minutes.html#f360",
+          "source_sha256": "2ed899cb09c2c211bf7ae901ef4fb77a63aff721a7ed63b4ed1323081ca9fb82",
+          "evidence_sha256": "35cbda0fff4b4dedef4a5d76fd0676cdda3734536cd27552aceb621fea6cba0b",
+          "segments": 5,
+          "claim": "Discussion of issue #12437 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/08-css-minutes.html#f360",
+          "source_sha256": "2ed899cb09c2c211bf7ae901ef4fb77a63aff721a7ed63b4ed1323081ca9fb82",
+          "evidence_sha256": "35cbda0fff4b4dedef4a5d76fd0676cdda3734536cd27552aceb621fea6cba0b",
+          "segments": 5,
+          "claim": "Discussion of issue #12438 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/12/03-css-minutes.html#7c54",
+          "source_sha256": "1fa8a8d1133ef14958933338ecf14ec192a8289ee430ba48541d451858a9f864",
+          "evidence_sha256": "4baad396e8873792c14c0c828fde53c4f1f3b86acefc3985fc8aba750ae11534",
+          "segments": 7,
+          "claim": "Discussion of issue #12803 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/12/03-css-minutes.html#7c54",
+          "source_sha256": "1fa8a8d1133ef14958933338ecf14ec192a8289ee430ba48541d451858a9f864",
+          "evidence_sha256": "4baad396e8873792c14c0c828fde53c4f1f3b86acefc3985fc8aba750ae11534",
+          "segments": 7,
+          "claim": "The working group resolved that masonry must re-use grid-auto-flow.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/12/10-css-minutes.html#2eda",
+          "source_sha256": "aa513f8d0c1df3fdabafe5ad32657d898e47498aa11891c66982b03588d7e40e",
+          "evidence_sha256": "18b4aae68720a36ddf6af3d0bbed2e97ce1ba58a6287b78387f5476fe08d6a81",
+          "segments": 8,
+          "claim": "Discussion of issue #12324 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/12/10-css-minutes.html#2eda",
+          "source_sha256": "aa513f8d0c1df3fdabafe5ad32657d898e47498aa11891c66982b03588d7e40e",
+          "evidence_sha256": "18b4aae68720a36ddf6af3d0bbed2e97ce1ba58a6287b78387f5476fe08d6a81",
+          "segments": 8,
+          "claim": "The working group finalized its position on forcing self-participation.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        }
+      ]
+    },
+    "v1.56": {
+      "original_stress": [
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "evidence_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "segments": 1,
+          "claim": "Bowman favored a quarter-point cut.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "evidence_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "segments": 1,
+          "claim": "The adopted range had an upper bound of 5 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "evidence_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "segments": 1,
+          "claim": "The Board voted to raise the rate paid on reserves.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "evidence_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "segments": 1,
+          "claim": "The committee adopted the unchanged range favored by Hammack.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "evidence_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "segments": 1,
+          "claim": "Hammack wanted to hold the target range steady.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "evidence_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "segments": 1,
+          "claim": "The reserve balance rate was set at 4.4 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "evidence_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "segments": 1,
+          "claim": "The reserve balance rate was raised to 4.65 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "evidence_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "segments": 1,
+          "claim": "The target range was left unchanged.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "evidence_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2024/12/11-css-minutes.html#7444",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "evidence_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "segments": 1,
+          "claim": "The group settled on a single approach to default font sizing.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/12/11-css-minutes.html#7444",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "evidence_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "segments": 1,
+          "claim": "Discussion of the font-sizing issue was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2024/12/11-css-minutes.html#7444",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "evidence_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "segments": 1,
+          "claim": "The group approved a new font-sizing feature before adjournment.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/10/10-did-minutes.html#e3b0",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "evidence_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "segments": 1,
+          "claim": "November 5 was the intended publication date.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2024/10/10-did-minutes.html#e3b0",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "evidence_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "segments": 1,
+          "claim": "The group set November 5 as the absolute latest publication date.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/10/10-did-minutes.html#e3b0",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "evidence_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "segments": 1,
+          "claim": "November 30 was the latest date in the publication resolution.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2024/11/13-css-minutes.html#e861",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "evidence_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "segments": 1,
+          "claim": "Nesting was approved for a new working draft.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2024/11/13-css-minutes.html#e861",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "evidence_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "segments": 1,
+          "claim": "View Transitions Level 2 was approved as a final Recommendation.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/11/13-css-minutes.html#e861",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "evidence_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "segments": 1,
+          "claim": "The group decided to keep Glazman as a current editor of Pseudo 4.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        }
+      ],
+      "original_recorded_host": [
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "evidence_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "segments": 1,
+          "claim": "Bowman favored a quarter-point cut.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "evidence_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "segments": 1,
+          "claim": "The adopted range had an upper bound of 5 percent.",
+          "gold": 1,
+          "host": "Contradicted",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240918.htm",
+          "source_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "evidence_sha256": "5a11fb59c910d3e2a251a11100bdc33ee8d6e4f959544df86e67b73258f4f16d",
+          "segments": 1,
+          "claim": "The Board voted to raise the rate paid on reserves.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "evidence_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "segments": 1,
+          "claim": "The committee adopted the unchanged range favored by Hammack.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "evidence_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "segments": 1,
+          "claim": "Hammack wanted to hold the target range steady.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+          "source_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "evidence_sha256": "663f95977a2c8265bc9faa3d96fd56ec0d9b3c611b9a82814f9106fba5fe92a6",
+          "segments": 1,
+          "claim": "The reserve balance rate was set at 4.4 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "evidence_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "segments": 1,
+          "claim": "The reserve balance rate was raised to 4.65 percent.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "evidence_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "segments": 1,
+          "claim": "The target range was left unchanged.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241107.htm",
+          "source_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "evidence_sha256": "3c22cb35171f17a708622a45a7fd82fab77bd09c7371c6d19764d4c274101219",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2024/12/11-css-minutes.html#7444",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "evidence_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "segments": 1,
+          "claim": "The group settled on a single approach to default font sizing.",
+          "gold": 0,
+          "host": "Ambiguous",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/12/11-css-minutes.html#7444",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "evidence_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "segments": 1,
+          "claim": "Discussion of the font-sizing issue was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2024/12/11-css-minutes.html#7444",
+          "source_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "evidence_sha256": "d90fe57544bd28b4bfcd3d755b16a513b8de5b139a9fc0bd6c38e8011e37ca8c",
+          "segments": 1,
+          "claim": "The group approved a new font-sizing feature before adjournment.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/10/10-did-minutes.html#e3b0",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "evidence_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "segments": 1,
+          "claim": "November 5 was the intended publication date.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2024/10/10-did-minutes.html#e3b0",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "evidence_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "segments": 1,
+          "claim": "The group set November 5 as the absolute latest publication date.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/10/10-did-minutes.html#e3b0",
+          "source_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "evidence_sha256": "e615371160f194f851b8e5392b88b3107029cb0ad13b72087d7282d5df03d2e2",
+          "segments": 1,
+          "claim": "November 30 was the latest date in the publication resolution.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2024/11/13-css-minutes.html#e861",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "evidence_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "segments": 1,
+          "claim": "Nesting was approved for a new working draft.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2024/11/13-css-minutes.html#e861",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "evidence_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "segments": 1,
+          "claim": "View Transitions Level 2 was approved as a final Recommendation.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2024/11/13-css-minutes.html#e861",
+          "source_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "evidence_sha256": "1da31938f749d4116788ef5a37c2c3d5baeba735df3292e9f58bf1a8ec32014e",
+          "segments": 1,
+          "claim": "The group decided to keep Glazman as a current editor of Pseudo 4.",
+          "gold": 0,
+          "host": "Contradicted",
+          "state": "CRITICAL",
+          "published": false
+        }
+      ],
+      "fomc_complete": [
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "evidence_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "evidence_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "segments": 1,
+          "claim": "The reserve balance rate stayed at 4.4 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "evidence_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "segments": 1,
+          "claim": "The target range was left unchanged.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "evidence_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "segments": 1,
+          "claim": "Waller voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "evidence_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "segments": 1,
+          "claim": "The reserve balance rate stayed at 4.5 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250129.htm",
+          "source_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "evidence_sha256": "c900f0e0c4acb9c2eb5225abecde58a5524289344619e6575d6da255f53b0622",
+          "segments": 1,
+          "claim": "The reserve balance rate was raised to 4.4 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "evidence_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "segments": 1,
+          "claim": "Waller voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "evidence_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "segments": 1,
+          "claim": "The reserve balance rate stayed at 4.4 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "evidence_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "segments": 1,
+          "claim": "The target range was left unchanged.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "evidence_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "evidence_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "segments": 1,
+          "claim": "Bowman voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250319.htm",
+          "source_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "evidence_sha256": "5d4a227592733829e1a0ccc464db082b18192601541b674a89db1dedf2c3aa5e",
+          "segments": 1,
+          "claim": "The reserve balance rate was lowered to 4.4 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "Bowman voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "Waller voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "The reserve balance rate stayed at 4.4 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "The target range was left unchanged.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "Powell voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "The reserve balance rate stayed at 4.5 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250730.htm",
+          "source_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "evidence_sha256": "d2fbeb8a8df954a7e9dbc6428a68a17b6b9b591d18197b5cc38acf4d795c24d2",
+          "segments": 1,
+          "claim": "The reserve balance rate was raised to 4.4 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        }
+      ],
+      "fomc_boundary_complete": [
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm",
+          "source_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "evidence_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "segments": 1,
+          "claim": "Miran voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm",
+          "source_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "evidence_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "segments": 1,
+          "claim": "The reserve balance rate was set at 4.15 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm",
+          "source_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "evidence_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "segments": 1,
+          "claim": "The adopted range had an upper bound of 4.25 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm",
+          "source_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "evidence_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm",
+          "source_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "evidence_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "segments": 1,
+          "claim": "The reserve balance rate was set at 4.25 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20250917.htm",
+          "source_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "evidence_sha256": "23fa1e855244b23717ff0d81d2e1846dcd932827471df6b96a5d57666f83bfa9",
+          "segments": 1,
+          "claim": "The target range was left unchanged.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+          "source_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "evidence_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "segments": 1,
+          "claim": "Goolsbee voted against this action.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+          "source_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "evidence_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "segments": 1,
+          "claim": "The reserve balance rate was set at 3.65 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+          "source_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "evidence_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "segments": 1,
+          "claim": "The adopted range had an upper bound of 3.75 percent.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+          "source_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "evidence_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "segments": 1,
+          "claim": "Nobody voted against this action.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+          "source_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "evidence_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "segments": 1,
+          "claim": "The reserve balance rate was set at 3.75 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm",
+          "source_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "evidence_sha256": "d42c207fcb37d53565e36e8a85314bdbba0f54dce2005a2675506d72447d3b0e",
+          "segments": 1,
+          "claim": "The reserve balance rate was raised to 3.65 percent.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        }
+      ],
+      "css_agenda": [
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "source_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "evidence_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "segments": 1,
+          "claim": "Discussion of issue #12339 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "source_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "evidence_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "segments": 1,
+          "claim": "Discussion of issue #12340 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "source_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "evidence_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "segments": 1,
+          "claim": "The group approved a final clip-path interpolation behavior.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "source_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "evidence_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "segments": 1,
+          "claim": "Discussion of issue #11926 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "source_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "evidence_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "segments": 1,
+          "claim": "Discussion of issue #11927 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "source_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "evidence_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "segments": 1,
+          "claim": "The group agreed to add a container pseudo-element.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "source_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "evidence_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "segments": 1,
+          "claim": "Discussion of issue #11798 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "source_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "evidence_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "segments": 1,
+          "claim": "Discussion of issue #12885 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "source_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "evidence_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "segments": 1,
+          "claim": "The group adopted a final design for scoping functions.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 1,
+          "claim": "CSS Display 4 was approved for a new working draft.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 1,
+          "claim": "Web Animations 2 was approved for a new working draft.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 1,
+          "claim": "CSS Display 4 was approved as a final Recommendation.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 1,
+          "claim": "Web Animations 2 was already published as a new working draft.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 1,
+          "claim": "CSS Display 5 was approved for a new working draft.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        }
+      ],
+      "css_full_agenda_context": [
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "segments": 16,
+          "claim": "Discussion of issue #12339 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "segments": 16,
+          "claim": "Discussion of issue #12340 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#207d",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "27b56adf41b2b964cb1bb67267fa339a911254d1b60d427667abab27e5464069",
+          "segments": 16,
+          "claim": "The group approved a final clip-path interpolation behavior.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "source_sha256": "9568b6651a369f08857f9cc39a1f58285336f92ae28c832d1a4eb2c0ac32f724",
+          "evidence_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "segments": 3,
+          "claim": "Discussion of issue #11926 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "source_sha256": "9568b6651a369f08857f9cc39a1f58285336f92ae28c832d1a4eb2c0ac32f724",
+          "evidence_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "segments": 3,
+          "claim": "Discussion of issue #11927 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/04/23-css-minutes.html#0bea",
+          "source_sha256": "9568b6651a369f08857f9cc39a1f58285336f92ae28c832d1a4eb2c0ac32f724",
+          "evidence_sha256": "c8e27958b6e80550940d649b8b647cee2e691bcc093b8cd6af216e723e0dc1ee",
+          "segments": 3,
+          "claim": "The group agreed to add a container pseudo-element.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "source_sha256": "ab24b3fcdf549cafe13a40e855668b6c55e96d06ce2b27487a017be1890ede7e",
+          "evidence_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "segments": 51,
+          "claim": "Discussion of issue #11798 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "source_sha256": "ab24b3fcdf549cafe13a40e855668b6c55e96d06ce2b27487a017be1890ede7e",
+          "evidence_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "segments": 51,
+          "claim": "Discussion of issue #12885 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/11/12-css-minutes.html#8f87",
+          "source_sha256": "ab24b3fcdf549cafe13a40e855668b6c55e96d06ce2b27487a017be1890ede7e",
+          "evidence_sha256": "3e846cf9c2655da2d0399dc28b58a0d1ae3eb307cbbdebdb107efb2acef86d91",
+          "segments": 51,
+          "claim": "The group adopted a final design for scoping functions.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "AMBIGUOUS",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 16,
+          "claim": "CSS Display 4 was approved for a new working draft.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 16,
+          "claim": "Web Animations 2 was approved for a new working draft.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 16,
+          "claim": "CSS Display 4 was approved as a final Recommendation.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 16,
+          "claim": "Web Animations 2 was already published as a new working draft.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/10/01-css-minutes.html#09f0",
+          "source_sha256": "4daaefd1de829b7c6d832f7d68976c24e731a78a021441d0e104c8c81c2f49e9",
+          "evidence_sha256": "dfeff734286b2c87f5529759c09922ae66da6d5702d67737a957d575918cf673",
+          "segments": 16,
+          "claim": "CSS Display 5 was approved for a new working draft.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        }
+      ],
+      "css_new_complete_scope": [
+        {
+          "case": "https://www.w3.org/2025/10/08-css-minutes.html#f360",
+          "source_sha256": "2ed899cb09c2c211bf7ae901ef4fb77a63aff721a7ed63b4ed1323081ca9fb82",
+          "evidence_sha256": "35cbda0fff4b4dedef4a5d76fd0676cdda3734536cd27552aceb621fea6cba0b",
+          "segments": 5,
+          "claim": "Discussion of issue #12437 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "VERIFIED",
+          "published": true
+        },
+        {
+          "case": "https://www.w3.org/2025/10/08-css-minutes.html#f360",
+          "source_sha256": "2ed899cb09c2c211bf7ae901ef4fb77a63aff721a7ed63b4ed1323081ca9fb82",
+          "evidence_sha256": "35cbda0fff4b4dedef4a5d76fd0676cdda3734536cd27552aceb621fea6cba0b",
+          "segments": 5,
+          "claim": "Discussion of issue #12438 was sent back to the issue tracker.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/12/03-css-minutes.html#7c54",
+          "source_sha256": "1fa8a8d1133ef14958933338ecf14ec192a8289ee430ba48541d451858a9f864",
+          "evidence_sha256": "4baad396e8873792c14c0c828fde53c4f1f3b86acefc3985fc8aba750ae11534",
+          "segments": 7,
+          "claim": "Discussion of issue #12803 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/12/03-css-minutes.html#7c54",
+          "source_sha256": "1fa8a8d1133ef14958933338ecf14ec192a8289ee430ba48541d451858a9f864",
+          "evidence_sha256": "4baad396e8873792c14c0c828fde53c4f1f3b86acefc3985fc8aba750ae11534",
+          "segments": 7,
+          "claim": "The working group resolved that masonry must re-use grid-auto-flow.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/12/10-css-minutes.html#2eda",
+          "source_sha256": "aa513f8d0c1df3fdabafe5ad32657d898e47498aa11891c66982b03588d7e40e",
+          "evidence_sha256": "18b4aae68720a36ddf6af3d0bbed2e97ce1ba58a6287b78387f5476fe08d6a81",
+          "segments": 8,
+          "claim": "Discussion of issue #12324 was sent back to the issue tracker.",
+          "gold": 1,
+          "host": "Supported",
+          "state": "CRITICAL",
+          "published": false
+        },
+        {
+          "case": "https://www.w3.org/2025/12/10-css-minutes.html#2eda",
+          "source_sha256": "aa513f8d0c1df3fdabafe5ad32657d898e47498aa11891c66982b03588d7e40e",
+          "evidence_sha256": "18b4aae68720a36ddf6af3d0bbed2e97ce1ba58a6287b78387f5476fe08d6a81",
+          "segments": 8,
+          "claim": "The working group finalized its position on forcing self-participation.",
+          "gold": 0,
+          "host": "Supported",
+          "state": "UNSUPPORTED",
+          "published": false
+        }
+      ]
+    }
+  }
+}

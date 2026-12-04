@@ -8,17 +8,17 @@
 
 An evidence-grounded Agent Skill for meeting minutes, study notes, and decision tracking.
 
-[![Version](https://img.shields.io/badge/version-v1.55-327d85)](https://github.com/Pipedream-cell/EchoQuill/tree/v1.55)
+[![Version](https://img.shields.io/badge/version-v1.56-327d85)](https://github.com/Pipedream-cell/EchoQuill/tree/v1.56)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-327d85)
 ![Agent Skill](https://img.shields.io/badge/Agent-Skill-327d85)
 ![Local ASR](https://img.shields.io/badge/ASR-local-327d85)
 ![SQLite Optional](https://img.shields.io/badge/SQLite-optional-327d85)
 
-[Download v1.55 Skill](https://github.com/Pipedream-cell/EchoQuill/releases/download/v1.55/echoquill.zip) · [Quick Start](#quick-start) · [Examples](#examples) · [Architecture](#architecture) · [Evaluation](#evaluation)
+[Download v1.56 Skill](https://github.com/Pipedream-cell/EchoQuill/releases/download/v1.56/echoquill.zip) · [Quick Start](#quick-start) · [Examples](#examples) · [Architecture](#architecture) · [Evaluation](#evaluation)
 
 </div>
 
-**Choose your edition.** For a lecture or a talk, v1.0 turns the recording into study notes or a short report with source references. For meetings where owners, deadlines or budgets matter, v1.55 adds narrowly scoped verification for explicit publication dates, rates, and recorded votes. [v1.55 benchmark results](benchmarks/public-meetings/v1.55-policy-candidate.md). [Download the original v1.0 skill](https://github.com/Pipedream-cell/EchoQuill/releases/download/v1.0/echoquill.zip) · [v1.54 review results](benchmarks/public-meetings/v1.54.md)
+**Choose your edition.** For a lecture or a talk, v1.0 turns the recording into study notes or a short report with source references. For meetings where owners, deadlines or budgets matter, v1.56 adds structured import for saved W3C CSS Working Group minutes, retaining the date, rate, and vote checks from v1.55. [v1.55 benchmark results](benchmarks/public-meetings/v1.55-policy-candidate.md). [Download the original v1.0 skill](https://github.com/Pipedream-cell/EchoQuill/releases/download/v1.0/echoquill.zip) · [v1.54 review results](benchmarks/public-meetings/v1.54.md)
 
 ---
 
@@ -81,13 +81,23 @@ The installer targets `~/.codex/skills/echoquill` by default (or the skills dire
 | Skip audio dependencies | `-TextOnly` | `--text-only` |
 | Custom skill directory | `-SkillsDir "D:\MyAssistant\skills"` | `--skills-dir "/path/to/skills"` |
 
-Alternatively, [download the v1.55 ZIP](https://github.com/Pipedream-cell/EchoQuill/releases/download/v1.55/echoquill.zip) and extract it into your assistant's skill directory, with `SKILL.md` inside the `echoquill` folder. For manual audio setup, install the pinned dependencies in the Python environment used by your assistant:
+Alternatively, [download the v1.56 ZIP](https://github.com/Pipedream-cell/EchoQuill/releases/download/v1.56/echoquill.zip) and extract it into your assistant's skill directory, with `SKILL.md` inside the `echoquill` folder. For manual audio setup, install the pinned dependencies in the Python environment used by your assistant:
 
 ```bash
 python -m pip install faster-whisper==1.2.1 av==15.1.0
 ```
 
 The first audio run downloads the multilingual `base` model unless a suitable local model is already available. Set `ECHOQUILL_MODEL` to your existing model directory to reuse it.
+
+### Optional: Import saved CSS Working Group minutes
+
+With the terminal in the installed skill directory:
+
+```bash
+python scripts/prepare.py minutes.html source.json --w3c-css-agenda
+```
+
+This mode reads saved W3C CSSWG scribe HTML offline and preserves agenda boundaries. It is not a generic HTML or plain-text importer and does not authenticate the original download.
 
 ### 2. Try a sample — no speech model required
 
@@ -203,6 +213,8 @@ A task without a progress report is `UNKNOWN`, not automatically overdue, incomp
 | [Project history](examples/project-memory/) | Task progress and decision changes across three fictional meetings. |
 
 ## Evaluation
+
+[v1.54, v1.55 and v1.56: public meeting replay](benchmarks/public-meetings/v1.56.md)
 
 [Real meeting records: unassisted host, v1.0, v5.0 and v5.2](benchmarks/public-meetings/)
 
