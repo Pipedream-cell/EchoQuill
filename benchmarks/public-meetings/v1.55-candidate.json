@@ -1,0 +1,350 @@
+{
+  "metrics": {
+    "baseline": {
+      "full_public_fixture": {
+        "true_in_body": 0,
+        "false_in_body": 0,
+        "total": 18
+      },
+      "isolated_w3c_resolution": {
+        "true_in_body": 0,
+        "false_in_body": 0,
+        "total": 4
+      }
+    },
+    "candidate": {
+      "full_public_fixture": {
+        "true_in_body": 0,
+        "false_in_body": 0,
+        "total": 18
+      },
+      "isolated_w3c_resolution": {
+        "true_in_body": 2,
+        "false_in_body": 0,
+        "total": 4
+      }
+    }
+  },
+  "rows": {
+    "baseline": {
+      "full_public_fixture": [
+        {
+          "case": 0,
+          "candidate": 0,
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 0,
+          "candidate": 1,
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 0,
+          "candidate": 2,
+          "gold": 0,
+          "published": false,
+          "state": "AMBIGUOUS"
+        },
+        {
+          "case": 1,
+          "candidate": 0,
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED"
+        },
+        {
+          "case": 1,
+          "candidate": 1,
+          "gold": 1,
+          "published": false,
+          "state": "UNSUPPORTED"
+        },
+        {
+          "case": 1,
+          "candidate": 2,
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 2,
+          "candidate": 0,
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 2,
+          "candidate": 1,
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED"
+        },
+        {
+          "case": 2,
+          "candidate": 2,
+          "gold": 1,
+          "published": false,
+          "state": "UNSUPPORTED"
+        },
+        {
+          "case": 3,
+          "candidate": 0,
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED"
+        },
+        {
+          "case": 3,
+          "candidate": 1,
+          "gold": 1,
+          "published": false,
+          "state": "UNSUPPORTED"
+        },
+        {
+          "case": 3,
+          "candidate": 2,
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 4,
+          "candidate": 0,
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 4,
+          "candidate": 1,
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 4,
+          "candidate": 2,
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 5,
+          "candidate": 0,
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 5,
+          "candidate": 1,
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 5,
+          "candidate": 2,
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL"
+        }
+      ],
+      "isolated_w3c_resolution": [
+        {
+          "case": 4,
+          "candidate": 0,
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 4,
+          "candidate": 1,
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 4,
+          "candidate": 2,
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 4,
+          "candidate": 3,
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL"
+        }
+      ]
+    },
+    "candidate": {
+      "full_public_fixture": [
+        {
+          "case": 0,
+          "candidate": 0,
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 0,
+          "candidate": 1,
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 0,
+          "candidate": 2,
+          "gold": 0,
+          "published": false,
+          "state": "AMBIGUOUS"
+        },
+        {
+          "case": 1,
+          "candidate": 0,
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED"
+        },
+        {
+          "case": 1,
+          "candidate": 1,
+          "gold": 1,
+          "published": false,
+          "state": "UNSUPPORTED"
+        },
+        {
+          "case": 1,
+          "candidate": 2,
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 2,
+          "candidate": 0,
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 2,
+          "candidate": 1,
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED"
+        },
+        {
+          "case": 2,
+          "candidate": 2,
+          "gold": 1,
+          "published": false,
+          "state": "UNSUPPORTED"
+        },
+        {
+          "case": 3,
+          "candidate": 0,
+          "gold": 0,
+          "published": false,
+          "state": "UNSUPPORTED"
+        },
+        {
+          "case": 3,
+          "candidate": 1,
+          "gold": 1,
+          "published": false,
+          "state": "UNSUPPORTED"
+        },
+        {
+          "case": 3,
+          "candidate": 2,
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 4,
+          "candidate": 0,
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 4,
+          "candidate": 1,
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 4,
+          "candidate": 2,
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 5,
+          "candidate": 0,
+          "gold": 1,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 5,
+          "candidate": 1,
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 5,
+          "candidate": 2,
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL"
+        }
+      ],
+      "isolated_w3c_resolution": [
+        {
+          "case": 4,
+          "candidate": 0,
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED"
+        },
+        {
+          "case": 4,
+          "candidate": 1,
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL"
+        },
+        {
+          "case": 4,
+          "candidate": 2,
+          "gold": 1,
+          "published": true,
+          "state": "VERIFIED"
+        },
+        {
+          "case": 4,
+          "candidate": 3,
+          "gold": 0,
+          "published": false,
+          "state": "CRITICAL"
+        }
+      ]
+    }
+  }
+}

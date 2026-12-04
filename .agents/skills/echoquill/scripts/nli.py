@@ -140,4 +140,8 @@ def gate(directory, ledger, item, findings):
         status, reason = classifier.predict(context, claim)
         findings.append(("nli.context", claim, status, reason + " | " + context,
                          list(dict.fromkeys(key for key, _ in window))))
+    # Add a narrow independent proof without suppressing the classifier's audit.
+    from date_evidence import publication_date_finding
+    if (finding := publication_date_finding(ledger, item)) is not None:
+        findings.append(finding)
     return item, findings

@@ -6,6 +6,8 @@
 
 **From conversations to verifiable knowledge.**
 
+**Local v1.55 candidate (not published).** Public links below still refer to the last published release, v1.54. See [candidate test results](benchmarks/public-meetings/v1.55-candidate.md).
+
 An evidence-grounded Agent Skill for meeting minutes, study notes, and decision tracking.
 
 [![Version](https://img.shields.io/badge/version-v1.54-327d85)](https://github.com/Pipedream-cell/EchoQuill/tree/v1.54)
