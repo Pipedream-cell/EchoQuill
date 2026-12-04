@@ -6,21 +6,19 @@
 
 **From conversations to verifiable knowledge.**
 
-**Local v1.55 candidate (not published).** Public links below still refer to the last published release, v1.54. See [candidate evaluation](benchmarks/public-meetings/v1.55-policy-candidate.md).
-
 An evidence-grounded Agent Skill for meeting minutes, study notes, and decision tracking.
 
-[![Version](https://img.shields.io/badge/version-v1.54-327d85)](https://github.com/Pipedream-cell/EchoQuill/tree/v1.54)
+[![Version](https://img.shields.io/badge/version-v1.55-327d85)](https://github.com/Pipedream-cell/EchoQuill/tree/v1.55)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-327d85)
 ![Agent Skill](https://img.shields.io/badge/Agent-Skill-327d85)
 ![Local ASR](https://img.shields.io/badge/ASR-local-327d85)
 ![SQLite Optional](https://img.shields.io/badge/SQLite-optional-327d85)
 
-[Download v1.54 Skill](https://github.com/Pipedream-cell/EchoQuill/releases/download/v1.54/echoquill.zip) · [Quick Start](#quick-start) · [Examples](#examples) · [Architecture](#architecture) · [Evaluation](#evaluation)
+[Download v1.55 Skill](https://github.com/Pipedream-cell/EchoQuill/releases/download/v1.55/echoquill.zip) · [Quick Start](#quick-start) · [Examples](#examples) · [Architecture](#architecture) · [Evaluation](#evaluation)
 
 </div>
 
-**Choose your edition.** For a lecture or a talk, v1.0 turns the recording into study notes or a short report with source references. For meetings where owners, deadlines or budgets matter, v1.54 adds risk-adaptive review. [Download the original v1.0 skill](https://github.com/Pipedream-cell/EchoQuill/releases/download/v1.0/echoquill.zip) · [v1.54 review results](benchmarks/public-meetings/v1.54.md)
+**Choose your edition.** For a lecture or a talk, v1.0 turns the recording into study notes or a short report with source references. For meetings where owners, deadlines or budgets matter, v1.55 adds narrowly scoped verification for explicit publication dates, rates, and recorded votes. [v1.55 benchmark results](benchmarks/public-meetings/v1.55-policy-candidate.md). [Download the original v1.0 skill](https://github.com/Pipedream-cell/EchoQuill/releases/download/v1.0/echoquill.zip) · [v1.54 review results](benchmarks/public-meetings/v1.54.md)
 
 ---
 
@@ -83,7 +81,7 @@ The installer targets `~/.codex/skills/echoquill` by default (or the skills dire
 | Skip audio dependencies | `-TextOnly` | `--text-only` |
 | Custom skill directory | `-SkillsDir "D:\MyAssistant\skills"` | `--skills-dir "/path/to/skills"` |
 
-Alternatively, [download the v1.54 ZIP](https://github.com/Pipedream-cell/EchoQuill/releases/download/v1.54/echoquill.zip) and extract it into your assistant's skill directory, with `SKILL.md` inside the `echoquill` folder. For manual audio setup, install the pinned dependencies in the Python environment used by your assistant:
+Alternatively, [download the v1.55 ZIP](https://github.com/Pipedream-cell/EchoQuill/releases/download/v1.55/echoquill.zip) and extract it into your assistant's skill directory, with `SKILL.md` inside the `echoquill` folder. For manual audio setup, install the pinned dependencies in the Python environment used by your assistant:
 
 ```bash
 python -m pip install faster-whisper==1.2.1 av==15.1.0
