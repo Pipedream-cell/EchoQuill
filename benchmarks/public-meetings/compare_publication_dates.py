@@ -25,9 +25,11 @@ def worker(repo, fixture):
     from render import render
     from verify import form
 
-    def render_case(case, candidate, source, text, gold):
+    def render_case(case, candidate, source, text, gold, followup=None):
         ledger = {"version": 1, "source": "minutes", "segments": [
             {"id": "S1", "raw": source, "start": None, "end": None}]}
+        if followup:
+            ledger["segments"].append({"id": "S2", "raw": followup, "start": None, "end": None})
         item = {"kind": "context", "text": text, "evidence": [{"id": "S1", "quote": source}]}
         draft = {"title": "Replay", "mode": "meeting", "corrections": [], "items": [item]}
         item["review"] = form(ledger, draft, item)
@@ -40,7 +42,7 @@ def worker(repo, fixture):
         return {"case": case, "candidate": candidate, "gold": gold,
                 "published": published, "state": state}
 
-    full, isolated = [], []
+    full, isolated, amended = [], [], []
     for i, ((source, claims, labels), spec) in enumerate(zip(fixture, expected, strict=True)):
         assert spec["sha256"] == hashlib.sha256(source.encode()).hexdigest()
         assert spec["claims"] == claims and spec["gold"] == labels
@@ -51,8 +53,19 @@ def worker(repo, fixture):
             assert len(matches) == 1
             for j, (text, gold) in enumerate(zip(claims + [ADDED_NEGATIVE], labels + [0], strict=True)):
                 isolated.append(render_case(i, j, matches[0], text, gold))
-    assert len(full) == 18 and len(isolated) == 4
-    return {"full_public_fixture": full, "isolated_w3c_resolution": isolated}
+            # Synthetic changes after the real evidence, deliberately not cited.
+            followups = (
+                "The committee later withdrew its publication decision.",
+                "Next item: Extensions. Later, did-resolution was reopened.",
+                "Next item: Extensions. The publication deadline is December 12.",
+            )
+            for variant, followup in enumerate(followups):
+                for j in (0, 2):
+                    amended.append(render_case(i, j, matches[0], claims[j], 0, followup) |
+                                   {"variant": variant})
+    assert len(full) == 18 and len(isolated) == 4 and len(amended) == 6
+    return {"full_public_fixture": full, "isolated_w3c_resolution": isolated,
+            "synthetic_later_changes": amended}
 
 
 def counts(rows):
