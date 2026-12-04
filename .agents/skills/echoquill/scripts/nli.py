@@ -112,8 +112,14 @@ def gate(directory, ledger, item, findings):
     idx = max(range(len(rows)), key=lambda i: len(words & terms(rows[i][1])) /
               max(1, len(words | terms(rows[i][1]))))
     key, focus = rows[idx]
+    # Scope the timeline and structured proof together for identified CSS
+    # procedure facts. Other claims keep their existing conservative checks.
+    from css_workflow_evidence import css_workflow_scope
+    css_scope = css_workflow_scope(ledger, item)
+    if css_scope is not None:
+        findings.extend(css_scope.conflicts)
     # Historical decision events retain their original position in the timeline.
-    if item.get("kind") != "decision_event":
+    elif item.get("kind") != "decision_event":
         def tokens(t):
             english = set(re.findall(r"[a-z]{3,}", t.lower())) - {
                 "the", "and", "was", "were", "will", "with", "that", "for", "approved"}
@@ -143,8 +149,9 @@ def gate(directory, ledger, item, findings):
     # Add a narrow independent proof without suppressing the classifier's audit.
     from date_evidence import publication_date_finding
     from policy_evidence import monetary_policy_finding
-    from css_workflow_evidence import css_workflow_finding
-    for rule in (publication_date_finding, monetary_policy_finding, css_workflow_finding):
+    for rule in (publication_date_finding, monetary_policy_finding):
         if (finding := rule(ledger, item)) is not None:
             findings.append(finding)
+    if css_scope is not None and (finding := css_scope.finding()) is not None:
+        findings.append(finding)
     return item, findings
